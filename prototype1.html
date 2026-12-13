@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-<title>KUBE20 — Prototype #1 Design Lab (3 Varianter · 100 % Hyllevare)</title>
+<title>KUBE20 — Prototype #1 Studio</title>
 <link rel="stylesheet" href="mobile.css" />
 <script type="importmap">
 {
@@ -15,165 +15,224 @@
 </script>
 <style>
   :root {
-    --bg: #F6F5F1; --surface: #FFFFFF; --ink: #141414; --muted: #66645E;
-    --line: #E3E0D8; --brass: #B89B5E; --brass-soft: #F3EFE4;
-    --green: #1E6B4B; --green-soft: #E8F5EE;
+    --bg: #F5F4F0; --surface: #FFFFFF; --ink: #141414; --muted: #6B6963;
+    --line: #E6E3DC; --brass: #B8964E; --green: #1E6B4B;
   }
   * { box-sizing: border-box; margin: 0; padding: 0; }
   body {
-    font-family: -apple-system, BlinkMacSystemFont, "Inter", "Segoe UI", Roboto, sans-serif;
-    background: var(--bg); color: var(--ink); line-height: 1.5; padding-bottom: 72px;
+    font-family: -apple-system, BlinkMacSystemFont, "Inter", "Segoe UI", sans-serif;
+    background: var(--bg); color: var(--ink); line-height: 1.45;
+    -webkit-font-smoothing: antialiased; padding-bottom: 80px;
   }
   .mono { font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace; }
 
+  /* Minimal Topbar */
   header {
     position: sticky; top: 0; z-index: 40;
-    background: rgba(246,245,241,0.92); backdrop-filter: blur(12px);
+    background: rgba(245,244,240,0.88); backdrop-filter: blur(14px);
     border-bottom: 1px solid var(--line);
   }
   .nav-inner {
-    max-width: 1160px; margin: 0 auto; padding: 12px 16px;
-    display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap;
+    max-width: 1200px; margin: 0 auto; padding: 12px 20px;
+    display: flex; align-items: center; justify-content: space-between; gap: 16px;
   }
   .brand {
-    display: flex; align-items: center; gap: 10px; text-decoration: none;
-    color: var(--ink); font-weight: 700; letter-spacing: 0.08em; font-size: 14px;
+    display: flex; align-items: center; gap: 9px; text-decoration: none;
+    color: var(--ink); font-weight: 700; letter-spacing: 0.1em; font-size: 13px;
   }
-  .cube-mark { width: 14px; height: 14px; background: var(--brass); border-radius: 2px; display: inline-block; }
-  .nav-links { display: flex; gap: 8px; overflow-x: auto; max-width: 100%; scrollbar-width: none; }
+  .cube-mark { width: 12px; height: 12px; background: var(--brass); border-radius: 2px; }
+  .nav-links { display: flex; gap: 6px; overflow-x: auto; scrollbar-width: none; }
   .nav-links::-webkit-scrollbar { display: none; }
   .nav-links a {
     text-decoration: none; color: var(--muted); font-size: 13px; font-weight: 500;
-    padding: 6px 11px; border-radius: 999px; white-space: nowrap; border: 1px solid transparent;
+    padding: 5px 11px; border-radius: 999px; white-space: nowrap;
   }
-  .nav-links a:hover, .nav-links a.active { color: var(--ink); background: var(--surface); border-color: var(--line); }
+  .nav-links a:hover, .nav-links a.active { color: var(--ink); background: var(--surface); }
 
-  .wrap { max-width: 1160px; margin: 0 auto; padding: 20px 16px; }
+  .wrap { max-width: 1200px; margin: 0 auto; padding: 28px 20px 0; }
 
-  .hero {
-    background: var(--surface); border: 1px solid var(--line); border-radius: 16px;
-    padding: 20px; margin-bottom: 18px;
+  /* Clean Header Row */
+  .page-head {
+    display: flex; align-items: flex-end; justify-content: space-between;
+    gap: 16px; flex-wrap: wrap; margin-bottom: 20px;
   }
-  .eyebrow {
-    display: inline-block; font-size: 11px; font-weight: 700; letter-spacing: 0.1em;
-    text-transform: uppercase; color: var(--green); background: var(--green-soft);
-    padding: 4px 10px; border-radius: 999px; margin-bottom: 8px;
-  }
-  h1 { font-size: clamp(22px, 4.5vw, 32px); line-height: 1.18; letter-spacing: -0.02em; margin-bottom: 6px; }
-  .hero p { color: var(--muted); font-size: 14px; max-width: 780px; }
+  .page-head h1 { font-size: clamp(22px, 3vw, 28px); font-weight: 650; letter-spacing: -0.025em; }
+  .page-head p { font-size: 13.5px; color: var(--muted); margin-top: 2px; }
 
-  /* Variant Selector Cards */
-  .variants {
-    display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin-top: 16px;
+  /* Variant Segmented Control */
+  .seg {
+    display: inline-flex; background: #EAE8E1; padding: 4px; border-radius: 12px; gap: 3px;
   }
-  .vcard {
-    text-align: left; background: var(--bg); border: 2px solid var(--line); border-radius: 12px;
-    padding: 13px 14px; cursor: pointer; transition: 0.15s; color: var(--ink);
+  .seg button {
+    border: none; background: transparent; color: var(--muted); font-size: 12.5px; font-weight: 600;
+    padding: 8px 14px; border-radius: 9px; cursor: pointer; transition: 0.15s; white-space: nowrap;
   }
-  .vcard:hover { border-color: #bbb7ac; }
-  .vcard.active { background: #FFFDF8; border-color: var(--ink); box-shadow: 0 6px 18px rgba(0,0,0,0.06); }
-  .vcard .vtop { display: flex; justify-content: space-between; align-items: center; gap: 6px; margin-bottom: 4px; }
-  .vcard strong { font-size: 14.5px; }
-  .vcard .vtag { font-size: 10.5px; font-weight: 700; padding: 2px 7px; border-radius: 999px; background: var(--brass-soft); color: #755b26; }
-  .vcard .vdim { font-size: 12px; color: var(--muted); }
-  .vcard .vdesc { font-size: 12px; color: var(--muted); margin-top: 4px; }
+  .seg button span { display: block; font-size: 10.5px; font-weight: 500; opacity: 0.72; }
+  .seg button.active {
+    background: var(--surface); color: var(--ink); box-shadow: 0 2px 8px rgba(0,0,0,0.06);
+  }
 
-  /* Studio Layout: 3D Stage + Right Config Sidebar */
-  .lab-grid {
-    display: grid; grid-template-columns: 1.45fr 1fr; gap: 16px; align-items: start; margin-bottom: 24px;
+  /* Studio Split */
+  .studio {
+    display: grid; grid-template-columns: 1.65fr 1fr; gap: 18px; align-items: stretch;
   }
-  .viewer-card {
-    background: var(--surface); border: 1px solid var(--line); border-radius: 16px; overflow: hidden;
+  .stage-wrap {
+    position: relative; background: radial-gradient(circle at 50% 42%, #FAF9F6 0%, #E2DFD6 100%);
+    border: 1px solid var(--line); border-radius: 18px; overflow: hidden; min-height: 540px;
   }
-  #stage3d {
-    width: 100%; height: 500px; position: relative;
-    background: radial-gradient(circle at 50% 42%, #FAF9F5 0%, #DCD9CF 100%);
-    touch-action: none;
+  #stage3d { width: 100%; height: 100%; min-height: 540px; touch-action: none; }
+  .stage-pill {
+    position: absolute; top: 14px; left: 14px; z-index: 10;
+    background: rgba(255,255,255,0.86); backdrop-filter: blur(10px);
+    border: 1px solid rgba(0,0,0,0.06); border-radius: 999px;
+    padding: 5px 12px; font-size: 11.5px; font-weight: 600; color: var(--ink);
   }
-  .stage-badge {
-    position: absolute; top: 12px; left: 12px; z-index: 10;
-    background: rgba(255,255,255,0.92); backdrop-filter: blur(8px);
-    border: 1px solid var(--line); border-radius: 8px; padding: 6px 10px;
-    font-size: 11.5px; font-weight: 600;
+  .floating-bar {
+    position: absolute; bottom: 14px; left: 50%; transform: translateX(-50%); z-index: 10;
+    display: flex; gap: 6px; padding: 5px; border-radius: 999px;
+    background: rgba(255,255,255,0.9); backdrop-filter: blur(12px);
+    border: 1px solid rgba(0,0,0,0.08); box-shadow: 0 8px 24px rgba(0,0,0,0.08);
+    max-width: calc(100% - 24px); overflow-x: auto;
   }
-  .stage-hint {
-    position: absolute; bottom: 10px; right: 12px; z-index: 10;
-    background: rgba(20,20,20,0.72); color: #fff; border-radius: 999px;
-    padding: 4px 10px; font-size: 11px;
+  .fbtn {
+    border: none; background: transparent; color: var(--ink); font-size: 12px; font-weight: 600;
+    padding: 7px 13px; border-radius: 999px; cursor: pointer; white-space: nowrap; transition: 0.15s;
   }
-  .quick-bar {
-    display: flex; flex-wrap: wrap; gap: 8px; padding: 12px 14px;
-    border-top: 1px solid var(--line); background: #FCFBF9;
-  }
-  .ctrl-group { display: flex; gap: 4px; background: var(--bg); padding: 4px; border-radius: 9px; border: 1px solid var(--line); }
-  .cbtn {
-    border: none; background: transparent; color: var(--muted); font-size: 12px; font-weight: 600;
-    padding: 6px 10px; border-radius: 6px; cursor: pointer; white-space: nowrap;
-  }
-  .cbtn.active { background: var(--ink); color: #fff; }
+  .fbtn:hover { background: rgba(0,0,0,0.05); }
+  .fbtn.active { background: var(--ink); color: #fff; }
 
-  /* Right Configurator + Live BOM */
-  .side-card {
-    background: var(--surface); border: 1px solid var(--line); border-radius: 16px; padding: 18px;
+  /* Right Inspector Panel (Tabbed — Zero Clutter) */
+  .panel {
+    background: var(--surface); border: 1px solid var(--line); border-radius: 18px;
+    display: flex; flex-direction: column; overflow: hidden;
   }
-  .cfg-lbl { font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.08em; color: var(--muted); margin: 12px 0 6px; }
-  .cfg-lbl:first-child { margin-top: 0; }
-  .swatches { display: flex; flex-wrap: wrap; gap: 6px; }
-  .sw {
-    display: inline-flex; align-items: center; gap: 6px; padding: 6px 10px; border-radius: 8px;
-    border: 1.5px solid var(--line); background: #fff; font-size: 12px; font-weight: 600;
-    cursor: pointer; color: var(--ink);
+  .ptabs {
+    display: grid; grid-template-columns: repeat(3, 1fr);
+    border-bottom: 1px solid var(--line); background: #FAF9F6;
   }
-  .sw.active { border-color: var(--ink); background: var(--bg); }
-  .dot { width: 13px; height: 13px; border-radius: 50%; border: 1px solid rgba(0,0,0,0.2); flex-shrink: 0; }
+  .ptab {
+    border: none; background: transparent; padding: 13px 8px; font-size: 12.5px; font-weight: 600;
+    color: var(--muted); cursor: pointer; border-bottom: 2px solid transparent; transition: 0.15s;
+  }
+  .ptab.active { color: var(--ink); background: var(--surface); border-bottom-color: var(--ink); }
 
-  .bom-box {
-    margin-top: 14px; padding: 12px; border-radius: 10px;
-    background: var(--bg); border: 1px solid var(--line); font-size: 12px;
-  }
-  .bom-box h4 { font-size: 12px; text-transform: uppercase; letter-spacing: 0.06em; margin-bottom: 6px; color: var(--green); }
-  .bom-row { display: flex; justify-content: space-between; gap: 8px; padding: 4px 0; border-bottom: 1px dashed #DDD9CE; }
-  .bom-row:last-child { border-bottom: none; }
+  .pbody { padding: 20px; flex: 1; display: flex; flex-direction: column; }
+  .pane { display: none; }
+  .pane.active { display: block; }
 
+  .lbl-row {
+    display: flex; justify-content: space-between; align-items: center;
+    margin: 18px 0 9px; font-size: 11px; font-weight: 700;
+    text-transform: uppercase; letter-spacing: 0.08em; color: var(--muted);
+  }
+  .lbl-row:first-child { margin-top: 0; }
+  .lbl-val { color: var(--ink); text-transform: none; letter-spacing: 0; font-weight: 600; font-size: 12px; }
+
+  /* Clean Circular Swatches */
+  .dots { display: flex; flex-wrap: wrap; gap: 10px; }
+  .cdot {
+    width: 32px; height: 32px; border-radius: 50%; cursor: pointer;
+    border: 2px solid rgba(0,0,0,0.12); transition: transform 0.12s, box-shadow 0.12s;
+    position: relative;
+  }
+  .cdot:hover { transform: scale(1.08); }
+  .cdot.active { box-shadow: 0 0 0 2px #fff, 0 0 0 4px var(--ink); border-color: transparent; }
+
+  /* Preset Chips */
+  .presets { display: grid; grid-template-columns: repeat(2, 1fr); gap: 7px; }
+  .pchip {
+    display: flex; align-items: center; gap: 8px; padding: 8px 10px; border-radius: 10px;
+    border: 1px solid var(--line); background: #FAF9F6; font-size: 12px; font-weight: 600;
+    cursor: pointer; color: var(--ink); text-align: left; transition: 0.15s;
+  }
+  .pchip:hover { border-color: var(--ink); background: #fff; }
+  .pchip i { width: 14px; height: 14px; border-radius: 50%; display: inline-block; flex-shrink: 0; border: 1px solid rgba(0,0,0,0.15); }
+
+  /* Clean Toggle Rows for Interior */
+  .trow {
+    display: flex; align-items: center; justify-content: space-between; gap: 12px;
+    padding: 12px 0; border-bottom: 1px solid var(--line); cursor: pointer;
+  }
+  .trow:last-child { border-bottom: none; }
+  .trow strong { display: block; font-size: 13.5px; }
+  .trow span { font-size: 12px; color: var(--muted); }
+  .switch {
+    width: 40px; height: 22px; border-radius: 999px; background: #D7D4CC;
+    position: relative; flex-shrink: 0; transition: 0.2s;
+  }
+  .switch::after {
+    content: ""; position: absolute; top: 3px; left: 3px; width: 16px; height: 16px;
+    border-radius: 50%; background: #fff; transition: 0.2s; box-shadow: 0 1px 3px rgba(0,0,0,0.2);
+  }
+  .trow.on .switch { background: var(--green); }
+  .trow.on .switch::after { transform: translateX(18px); }
+
+  /* Clean BOM */
+  .bom-item { padding: 9px 0; border-bottom: 1px solid var(--line); font-size: 12.5px; }
+  .bom-item:last-child { border-bottom: none; }
+  .bom-item .k { color: var(--muted); font-size: 11px; text-transform: uppercase; letter-spacing: 0.06em; }
+  .bom-item .v { font-weight: 600; margin-top: 2px; }
+
+  .panel-foot {
+    padding: 14px 20px; border-top: 1px solid var(--line); background: #FAF9F6;
+    display: flex; gap: 8px;
+  }
   .btn {
-    display: inline-flex; align-items: center; justify-content: center; gap: 6px;
-    padding: 10px 14px; border-radius: 10px; font-size: 13px; font-weight: 600;
-    text-decoration: none; border: 1px solid var(--line); background: var(--surface);
-    color: var(--ink); min-height: 40px; cursor: pointer;
+    flex: 1; display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+    padding: 10px 12px; border-radius: 10px; font-size: 12.5px; font-weight: 600;
+    text-decoration: none; border: 1px solid var(--line); background: #fff;
+    color: var(--ink); cursor: pointer; transition: 0.15s;
   }
-  .btn-green { background: var(--green); color: #fff; border-color: var(--green); }
-  .btn-brass { background: var(--brass); color: #fff; border-color: var(--brass); }
-  .btn-dark { background: var(--ink); color: #fff; border-color: var(--ink); }
+  .btn:hover { border-color: var(--ink); }
+  .btn-primary { background: var(--ink); color: #fff; border-color: var(--ink); }
+  .btn-primary:hover { background: #2b2b2b; }
 
-  /* Gallery */
-  .sec-head { display: flex; justify-content: space-between; align-items: baseline; margin: 26px 0 12px; flex-wrap: wrap; gap: 8px; }
-  .sec-head h2 { font-size: 20px; letter-spacing: -0.01em; }
-  .sec-head span { font-size: 13px; color: var(--muted); }
+  /* Gallery Section */
+  .gal-head {
+    display: flex; align-items: center; justify-content: space-between;
+    flex-wrap: wrap; gap: 12px; margin: 44px 0 16px;
+  }
+  .gal-head h2 { font-size: 19px; font-weight: 650; letter-spacing: -0.02em; }
+  .filters { display: flex; gap: 6px; flex-wrap: wrap; }
+  .fil {
+    border: 1px solid var(--line); background: var(--surface); color: var(--muted);
+    font-size: 12px; font-weight: 600; padding: 6px 12px; border-radius: 999px; cursor: pointer;
+  }
+  .fil.active { background: var(--ink); color: #fff; border-color: var(--ink); }
 
-  .gallery { display: grid; grid-template-columns: repeat(2, 1fr); gap: 14px; }
+  .gallery { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; }
   .gcard {
     background: var(--surface); border: 1px solid var(--line); border-radius: 14px;
     overflow: hidden; cursor: pointer; transition: transform 0.15s;
   }
+  .gcard.hidden { display: none; }
   .gcard:hover { transform: translateY(-2px); }
-  .gcard img { width: 100%; aspect-ratio: 4/3; object-fit: cover; display: block; background: #ECEAE3; }
-  .gcap { padding: 12px 14px; }
-  .gcap strong { display: block; font-size: 14px; margin-bottom: 2px; }
-  .gcap span { font-size: 12px; color: var(--muted); }
+  .gcard img { width: 100%; aspect-ratio: 4/3; object-fit: cover; display: block; background: #EAE8E1; }
+  .gcap { padding: 10px 12px; font-size: 12.5px; font-weight: 600; display: flex; justify-content: space-between; align-items: center; gap: 6px; }
+  .gcap span { font-size: 11px; font-weight: 500; color: var(--muted); }
 
-  .dl-card {
-    background: var(--surface); border: 1px solid var(--line); border-radius: 16px;
-    padding: 18px 20px; margin-top: 22px;
+  /* Compact Download Bar */
+  .dl-strip {
+    margin-top: 32px; padding: 16px 20px; background: var(--surface);
+    border: 1px solid var(--line); border-radius: 14px;
+    display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 12px;
   }
-  .dl-row { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
+  .dl-strip strong { font-size: 14px; }
+  .dl-links { display: flex; flex-wrap: wrap; gap: 8px; }
+  .dl-links a {
+    font-size: 12px; font-weight: 600; text-decoration: none; color: var(--ink);
+    padding: 7px 12px; border-radius: 8px; border: 1px solid var(--line); background: #FAF9F6;
+  }
+  .dl-links a:hover { border-color: var(--ink); background: #fff; }
 
+  /* Lightbox & Toast */
   .lb {
     display: none; position: fixed; inset: 0; z-index: 100;
     background: rgba(15,15,15,0.92); align-items: center; justify-content: center;
-    padding: 16px; flex-direction: column; gap: 12px;
+    padding: 20px; flex-direction: column; gap: 12px;
   }
   .lb.open { display: flex; }
-  .lb img { max-width: 100%; max-height: 82vh; border-radius: 8px; object-fit: contain; }
+  .lb img { max-width: 100%; max-height: 82vh; border-radius: 10px; object-fit: contain; }
   .lb-cap { color: #fff; font-size: 13px; text-align: center; }
 
   .toast {
@@ -183,11 +242,15 @@
   }
   .toast.show { transform: translateX(-50%) translateY(0); }
 
-  @media (max-width: 860px) {
-    .variants { grid-template-columns: 1fr; }
-    .lab-grid { grid-template-columns: 1fr; }
+  @media (max-width: 900px) {
+    .studio { grid-template-columns: 1fr; }
+    .stage-wrap, #stage3d { min-height: 390px; }
+    .gallery { grid-template-columns: repeat(2, 1fr); }
+  }
+  @media (max-width: 560px) {
     .gallery { grid-template-columns: 1fr; }
-    #stage3d { height: 370px; }
+    .seg { width: 100%; }
+    .seg button { flex: 1; padding: 8px 6px; font-size: 11.5px; }
   }
 </style>
 </head>
@@ -197,216 +260,186 @@
   <div class="nav-inner">
     <a class="brand" href="shop.html"><span class="cube-mark"></span> KUBE20</a>
     <nav class="nav-links">
-      <a href="prototype1.html" class="active">★ Prototype #1 Lab</a>
-      <a href="prototyper.html">Bestillingsliste</a>
+      <a href="prototype1.html" class="active">Prototype #1</a>
+      <a href="prototyper.html">Handleliste</a>
       <a href="shop.html">Nettbutikk</a>
       <a href="configurator.html">Konfigurator</a>
-      <a href="splat_viewer.html">3D Splat</a>
     </nav>
   </div>
 </header>
 
 <div class="wrap">
-  <section class="hero">
-    <span class="eyebrow">Design Lab v2 · 100 % Motedis 20×20 Hyllevare</span>
-    <h1>Prototype #1 — Velg variant, farge &amp; finish</h1>
-    <p>Alle tre variantene bruker kun <strong>standard Motedis 20×20 B-type slot 6</strong>, <strong>3D-hjørnekuber</strong>, <strong>skjulte 20×20-hengsler</strong>, <strong>slankt arkitektonisk kantgrep</strong> og <strong>bakre kabelhull</strong>. Bytt variant under — kappelisten oppdateres automatisk!</p>
-
-    <div class="variants">
-      <button class="vcard active" id="vc-p1_split" onclick="setVariant('p1_split')">
-        <div class="vtop"><strong>B · P1-SPLIT (Åpen hylle + dør)</strong><span class="vtag">★ Anbefalt</span></div>
-        <div class="vdim mono">390 × 390 × 538 mm · ~2 350 kr</div>
-        <div class="vdesc">130 mm åpen natt-hylle øverst (mobil/bok + kabelhull) + 320 mm klaffdør nederst.</div>
-      </button>
-      <button class="vcard" id="vc-p1_wide" onclick="setVariant('p1_wide')">
-        <div class="vtop"><strong>C · P1-WIDE (Bred arkitektonisk)</strong><span class="vtag">USM-proporsjon</span></div>
-        <div class="vdim mono">510 × 390 × 418 mm · ~2 100 kr</div>
-        <div class="vdesc">Bredere og roligere proporsjon med 128 mm slankt grep og ekstra toppflate.</div>
-      </button>
-      <button class="vcard" id="vc-p1_cube" onclick="setVariant('p1_cube')">
-        <div class="vtop"><strong>A · P1-CUBE (Ren Kube)</strong><span class="vtag">Enklest</span></div>
-        <div class="vdim mono">390 × 390 × 418 mm · ~1 950 kr</div>
-        <div class="vdesc">12 like lange 350 mm profiler — minimal kostnad og superrask montering.</div>
-      </button>
+  <div class="page-head">
+    <div>
+      <h1>Prototype #1 — 01 Nightstand</h1>
+      <p>100 % standard Motedis 20×20 B-type hyllevare · Hjørnemonterte M6-føtter</p>
     </div>
-  </section>
-
-  <!-- INTERAKTIV 3D DESIGN LAB + LIVE KAPPELISTE -->
-  <section class="lab-grid">
-    <div class="viewer-card">
-      <div id="stage3d">
-        <div class="stage-badge mono" id="stageStatus">Laster 1:1 CAD...</div>
-        <div class="stage-hint">Dra for å rotere · Pinch/scroll for zoom</div>
-      </div>
-      <div class="quick-bar">
-        <div class="ctrl-group">
-          <button class="cbtn active" id="btnAsm" onclick="setMode('asm')">📦 Sammenmontert</button>
-          <button class="cbtn" id="btnExp" onclick="setMode('exp')">💥 Eksplodert</button>
-        </div>
-        <div class="ctrl-group">
-          <button class="cbtn active" id="btnClean" onclick="setSlotStyle('clean')">✨ Clean</button>
-          <button class="cbtn" id="btnRaw" onclick="setSlotStyle('raw')">🔩 Raw (T-spor)</button>
-        </div>
-        <div class="ctrl-group">
-          <button class="cbtn active" id="btnClosed" onclick="setDoor(false)">🚪 Lukket</button>
-          <button class="cbtn" id="btnOpen" onclick="setDoor(true)">🔓 Åpen klaff</button>
-        </div>
-      </div>
+    <div class="seg" role="tablist">
+      <button class="active" id="vc-p1_split" onclick="setVariant('p1_split')">P1-SPLIT<span>390×538 mm</span></button>
+      <button id="vc-p1_wide" onclick="setVariant('p1_wide')">P1-WIDE<span>510×418 mm</span></button>
+      <button id="vc-p1_cube" onclick="setVariant('p1_cube')">P1-CUBE<span>390×418 mm</span></button>
     </div>
-
-    <div class="side-card">
-      <div class="cfg-lbl">★ Hurtigvalg (Signatur-kombinasjoner)</div>
-      <div class="swatches" style="margin-bottom:4px;">
-        <button class="sw" onclick="applyPreset('silver','ruby','brass','clean')"><span class="dot" style="background:#B82328;"></span>USM Ruby</button>
-        <button class="sw" onclick="applyPreset('silver','cobalt','brass','clean')"><span class="dot" style="background:#1B4B8A;"></span>Cobalt Blue</button>
-        <button class="sw" onclick="applyPreset('silver','ochre','black','clean')"><span class="dot" style="background:#D89A24;"></span>Bauhaus Oker</button>
-        <button class="sw" onclick="applyPreset('silver','forest','brass','clean')"><span class="dot" style="background:#1E4D3B;"></span>Skoggrønn</button>
-        <button class="sw" onclick="applyPreset('black','terra','brass','clean')"><span class="dot" style="background:#C25232;"></span>Terracotta</button>
-        <button class="sw" onclick="applyPreset('black','oak','brass','clean')"><span class="dot" style="background:#9A714B;"></span>Sort + Eik</button>
-      </div>
-
-      <div class="cfg-lbl">1. Ramme (Motedis 20×20 B-type)</div>
-      <div class="swatches" id="swFrame">
-        <button class="sw active" data-val="silver" onclick="setFrame('silver')"><span class="dot" style="background:#CFD3D8;"></span>Natur Alu</button>
-        <button class="sw" data-val="black" onclick="setFrame('black')"><span class="dot" style="background:#1C1E22;"></span>Sort Eloksert</button>
-      </div>
-
-      <div class="cfg-lbl">2. Paneler (4 mm Alubond — Sateng lakk / Finer)</div>
-      <div class="swatches" id="swPanel">
-        <button class="sw active" data-val="ruby" onclick="setPanel('ruby')"><span class="dot" style="background:#B82328;"></span>Ruby Red</button>
-        <button class="sw" data-val="cobalt" onclick="setPanel('cobalt')"><span class="dot" style="background:#1B4B8A;"></span>Cobalt Blue</button>
-        <button class="sw" data-val="ochre" onclick="setPanel('ochre')"><span class="dot" style="background:#D89A24;"></span>Bauhaus Oker</button>
-        <button class="sw" data-val="forest" onclick="setPanel('forest')"><span class="dot" style="background:#1E4D3B;"></span>Skoggrønn</button>
-        <button class="sw" data-val="terra" onclick="setPanel('terra')"><span class="dot" style="background:#C25232;"></span>Terracotta</button>
-        <button class="sw" data-val="white" onclick="setPanel('white')"><span class="dot" style="background:#F4F2EC;"></span>Ren Hvit</button>
-        <button class="sw" data-val="sand" onclick="setPanel('sand')"><span class="dot" style="background:#DDD4C5;"></span>Varm Sand</button>
-        <button class="sw" data-val="anth" onclick="setPanel('anth')"><span class="dot" style="background:#26292E;"></span>Grafitt</button>
-        <button class="sw" data-val="alu" onclick="setPanel('alu')"><span class="dot" style="background:#C4C8CD;"></span>Børstet Alu</button>
-        <button class="sw" data-val="oak" onclick="setPanel('oak')"><span class="dot" style="background:#9A714B;"></span>Røykt Eik</button>
-      </div>
-
-      <div class="cfg-lbl">3. Slankt grep &amp; hjørnekube-hetter</div>
-      <div class="swatches" id="swAccent">
-        <button class="sw active" data-val="brass" onclick="setAccent('brass')"><span class="dot" style="background:#C29D54;"></span>Børstet Messing</button>
-        <button class="sw" data-val="black" onclick="setAccent('black')"><span class="dot" style="background:#1A1B1D;"></span>Matt Sort</button>
-        <button class="sw" data-val="silver" onclick="setAccent('silver')"><span class="dot" style="background:#C8CCD0;"></span>Sølv Alu</button>
-      </div>
-
-      <div class="cfg-lbl">4. Innredning i skapet (åpner døren automatisk!)</div>
-      <div class="swatches" id="swInterior">
-        <button class="sw active" id="int-valet" onclick="toggleInterior('valet')">⌚ Uttrekkbar Valet-skuff</button>
-        <button class="sw active" id="int-shelf" onclick="toggleInterior('shelf')">📚 Midthylle</button>
-        <button class="sw active" id="int-charger" onclick="toggleInterior('charger')">⚡ USB-C Ladeboks</button>
-        <button class="sw active" id="int-led" onclick="toggleInterior('led')">💡 2700K Sensor-LED</button>
-      </div>
-
-      <div class="bom-box" id="bomBox"></div>
-
-      <div style="display:flex;flex-wrap:wrap;gap:8px;margin-top:12px;">
-        <button class="btn btn-dark" style="flex:1;" onclick="copyCurrentBom()">📋 Kopier kappeliste</button>
-        <a class="btn btn-green" style="flex:1;" href="prototyper.html">🛒 Til Motedis-liste</a>
-      </div>
-    </div>
-  </section>
-
-  <!-- FOTOREALISTISK VARIANT-GALLERI -->
-  <div class="sec-head">
-    <h2>Fotorealistiske Variant- &amp; Fargestudier (10 bilder)</h2>
-    <span>Klikk på et bilde for fullskjerm</span>
   </div>
 
-  <div class="gallery">
-    <div class="gcard" onclick="openLb('proto1_img/p1_split_ruby_clean.jpg', 'Variant B (P1-SPLIT) · USM Ruby Red (RAL 3003) + Natur Alu Clean + Slankt messinggrep')">
-      <img src="proto1_img/p1_split_ruby_clean.jpg" alt="P1-SPLIT Ruby Red Clean" loading="lazy" />
-      <div class="gcap">
-        <strong>★ NY · P1-SPLIT — USM Ruby Red (RAL 3003) &amp; Natur Alu</strong>
-        <span>Ikonisk satenglakkert rød + sølv eloksert 20×20-ramme og messingdetaljer.</span>
+  <!-- STUDIO: 3D VIEWPORT + TABBED INSPECTOR -->
+  <section class="studio">
+    <div class="stage-wrap">
+      <div class="stage-pill mono" id="stageStatus">P1-SPLIT · 390×390×538 mm</div>
+      <div id="stage3d"></div>
+      <div class="floating-bar">
+        <button class="fbtn" id="btnDoor" onclick="toggleDoor()">Åpne dør</button>
+        <button class="fbtn" id="btnExp" onclick="toggleExplode()">Eksplodert</button>
+        <button class="fbtn" id="btnRaw" onclick="toggleRaw()">Raw T-spor</button>
       </div>
     </div>
 
-    <div class="gcard" onclick="openLb('proto1_img/p1_wide_cobalt_clean.jpg', 'Variant C (P1-WIDE) · Cobalt Blue (RAL 5002) + Natur Alu Clean + 128 mm messinggrep')">
-      <img src="proto1_img/p1_wide_cobalt_clean.jpg" alt="P1-WIDE Cobalt Blue Clean" loading="lazy" />
-      <div class="gcap">
-        <strong>★ NY · P1-WIDE — Cobalt Blue (RAL 5002) &amp; Natur Alu</strong>
-        <span>510 mm bred arkitektonisk profil i dyp Klein/koboltblå sateng-Alubond.</span>
+    <aside class="panel">
+      <div class="ptabs">
+        <button class="ptab active" onclick="openTab('colors', this)">Farger</button>
+        <button class="ptab" onclick="openTab('interior', this)">Innredning</button>
+        <button class="ptab" onclick="openTab('bom', this)">Kappeliste</button>
       </div>
-    </div>
 
-    <div class="gcard" onclick="openLb('proto1_img/p1_split_sand_clean.jpg', 'Variant B (P1-SPLIT) · Varm Sand Alubond + Natur Alu Clean + Slankt messinggrep + åpen natt-hylle')">
-      <img src="proto1_img/p1_split_sand_clean.jpg" alt="P1-SPLIT Varm Sand Clean" loading="lazy" />
-      <div class="gcap">
-        <strong>★ Variant B · P1-SPLIT — Varm Sand &amp; Natur Alu (Clean)</strong>
-        <span>390×390×538 mm · 130 mm åpen natt-hylle med kabelhull + 320 mm klaffdør &amp; 96 mm messinggrep.</span>
+      <div class="pbody">
+        <!-- TAB 1: FARGER -->
+        <div class="pane active" id="pane-colors">
+          <div class="lbl-row"><span>Signatur-kombo</span></div>
+          <div class="presets">
+            <button class="pchip" onclick="applyPreset('silver','ruby','brass','clean')"><i style="background:#B82328;"></i>USM Ruby</button>
+            <button class="pchip" onclick="applyPreset('silver','cobalt','brass','clean')"><i style="background:#1B4B8A;"></i>Cobalt Blue</button>
+            <button class="pchip" onclick="applyPreset('silver','ochre','black','clean')"><i style="background:#D89A24;"></i>Bauhaus Oker</button>
+            <button class="pchip" onclick="applyPreset('silver','forest','brass','clean')"><i style="background:#1E4D3B;"></i>Skoggrønn</button>
+            <button class="pchip" onclick="applyPreset('black','terra','brass','clean')"><i style="background:#C25232;"></i>Terracotta</button>
+            <button class="pchip" onclick="applyPreset('black','oak','brass','clean')"><i style="background:#9A714B;"></i>Sort + Eik</button>
+          </div>
+
+          <div class="lbl-row"><span>Paneler (4 mm)</span><span class="lbl-val" id="lblPanel">Ruby Red</span></div>
+          <div class="dots" id="swPanel">
+            <button class="cdot active" data-val="ruby" title="Ruby Red" style="background:#B82328;" onclick="setPanel('ruby','Ruby Red')"></button>
+            <button class="cdot" data-val="cobalt" title="Cobalt Blue" style="background:#1B4B8A;" onclick="setPanel('cobalt','Cobalt Blue')"></button>
+            <button class="cdot" data-val="ochre" title="Bauhaus Oker" style="background:#D89A24;" onclick="setPanel('ochre','Bauhaus Oker')"></button>
+            <button class="cdot" data-val="forest" title="Skoggrønn" style="background:#1E4D3B;" onclick="setPanel('forest','Skoggrønn')"></button>
+            <button class="cdot" data-val="terra" title="Terracotta" style="background:#C25232;" onclick="setPanel('terra','Terracotta')"></button>
+            <button class="cdot" data-val="white" title="Ren Hvit" style="background:#F4F2EC;" onclick="setPanel('white','Ren Hvit')"></button>
+            <button class="cdot" data-val="sand" title="Varm Sand" style="background:#DDD4C5;" onclick="setPanel('sand','Varm Sand')"></button>
+            <button class="cdot" data-val="anth" title="Grafitt" style="background:#26292E;" onclick="setPanel('anth','Grafitt')"></button>
+            <button class="cdot" data-val="alu" title="Børstet Alu" style="background:#C4C8CD;" onclick="setPanel('alu','Børstet Alu')"></button>
+            <button class="cdot" data-val="oak" title="Røykt Eik" style="background:#9A714B;" onclick="setPanel('oak','Røykt Eik')"></button>
+          </div>
+
+          <div class="lbl-row"><span>20×20 Ramme</span><span class="lbl-val" id="lblFrame">Natur Alu</span></div>
+          <div class="dots" id="swFrame">
+            <button class="cdot active" data-val="silver" title="Natur Alu" style="background:#CFD3D8;" onclick="setFrame('silver','Natur Alu')"></button>
+            <button class="cdot" data-val="black" title="Sort Eloksert" style="background:#1C1E22;" onclick="setFrame('black','Sort Eloksert')"></button>
+          </div>
+
+          <div class="lbl-row"><span>Grep &amp; Hjørnehetter</span><span class="lbl-val" id="lblAccent">Børstet Messing</span></div>
+          <div class="dots" id="swAccent">
+            <button class="cdot active" data-val="brass" title="Børstet Messing" style="background:#CCA452;" onclick="setAccent('brass','Børstet Messing')"></button>
+            <button class="cdot" data-val="black" title="Matt Sort" style="background:#18191C;" onclick="setAccent('black','Matt Sort')"></button>
+            <button class="cdot" data-val="silver" title="Sølv Alu" style="background:#CFD3D8;" onclick="setAccent('silver','Sølv Alu')"></button>
+          </div>
+        </div>
+
+        <!-- TAB 2: INNREDNING -->
+        <div class="pane" id="pane-interior">
+          <div class="trow on" id="int-valet" onclick="toggleInterior('valet')">
+            <div><strong>Uttrekkbar Valet-skuff</strong><span>Eik + filt på 17 mm mini-skinner i T-sporet</span></div>
+            <div class="switch"></div>
+          </div>
+          <div class="trow on" id="int-shelf" onclick="toggleInterior('shelf')">
+            <div><strong>Justerbar midthylle</strong><span>4 mm hylle på 4 messing-pinner</span></div>
+            <div class="switch"></div>
+          </div>
+          <div class="trow on" id="int-charger" onclick="toggleInterior('charger')">
+            <div><strong>Skjult USB-C ladeboks</strong><span>Festet bak ved Ø32 mm kabelhull</span></div>
+            <div class="switch"></div>
+          </div>
+          <div class="trow on" id="int-led" onclick="toggleInterior('led')">
+            <div><strong>2700K Sensor-LED</strong><span>Tenner automatisk når døren åpnes</span></div>
+            <div class="switch"></div>
+          </div>
+        </div>
+
+        <!-- TAB 3: KAPPELISTE -->
+        <div class="pane" id="pane-bom">
+          <div id="bomBox"></div>
+        </div>
       </div>
-    </div>
 
-    <div class="gcard" onclick="openLb('proto1_img/p1_split_black_oak.jpg', 'Variant B (P1-SPLIT) · Sort Eloksert 20×20 ramme + Røykt Eik paneler + Messingdetaljer')">
-      <img src="proto1_img/p1_split_black_oak.jpg" alt="P1-SPLIT Sort Ramme og Eik" loading="lazy" />
-      <div class="gcap">
-        <strong>★ Variant B · P1-SPLIT — Sort Eloksert Ramme &amp; Røykt Eik</strong>
-        <span>Varm Frama/Kinfolk-kontrast med sort 20×20-ramme, eikefiner og slankt messinggrep.</span>
+      <div class="panel-foot">
+        <button class="btn" onclick="copyCurrentBom()">Kopier mål</button>
+        <a class="btn btn-primary" href="prototyper.html">Bestillingsliste →</a>
       </div>
-    </div>
+    </aside>
+  </section>
 
-    <div class="gcard" onclick="openLb('proto1_img/p1_wide_sage_clean.jpg', 'Variant C (P1-WIDE) · 510 mm bred · Salviegrønn Alubond + Natur Alu Clean + 128 mm messinggrep')">
-      <img src="proto1_img/p1_wide_sage_clean.jpg" alt="P1-WIDE Salviegrønn Clean" loading="lazy" />
-      <div class="gcap">
-        <strong>★ Variant C · P1-WIDE — Salviegrønn &amp; Natur Alu (510 mm bred)</strong>
-        <span>Rolig arkitektonisk USM-proporsjon med god toppflate og 128 mm slankt messinggrep.</span>
-      </div>
+  <!-- RYDDIG GALLERI MED FILTER -->
+  <div class="gal-head">
+    <h2>Studier &amp; Bilder</h2>
+    <div class="filters">
+      <button class="fil active" onclick="filterGal('all', this)">Alle (10)</button>
+      <button class="fil" onclick="filterGal('split', this)">P1-SPLIT</button>
+      <button class="fil" onclick="filterGal('wide', this)">P1-WIDE</button>
+      <button class="fil" onclick="filterGal('cube', this)">P1-CUBE</button>
+      <button class="fil" onclick="filterGal('detail', this)">Detaljer</button>
     </div>
+  </div>
 
-    <div class="gcard" onclick="openLb('proto1_img/p1_wide_alu_raw.jpg', 'Variant C (P1-WIDE) · Monokrom Børstet Alu + Raw åpent 6 mm T-spor + Matt Sort grep')">
+  <div class="gallery" id="galGrid">
+    <div class="gcard" data-cat="split" onclick="openLb('proto1_img/p1_split_ruby_clean.jpg','P1-SPLIT · USM Ruby Red + Natur Alu Clean')">
+      <img src="proto1_img/p1_split_ruby_clean.jpg" alt="P1-SPLIT Ruby Red" loading="lazy" />
+      <div class="gcap">P1-SPLIT · Ruby Red<span>Clean</span></div>
+    </div>
+    <div class="gcard" data-cat="wide" onclick="openLb('proto1_img/p1_wide_cobalt_clean.jpg','P1-WIDE · Cobalt Blue + Natur Alu Clean')">
+      <img src="proto1_img/p1_wide_cobalt_clean.jpg" alt="P1-WIDE Cobalt Blue" loading="lazy" />
+      <div class="gcap">P1-WIDE · Cobalt Blue<span>510 mm</span></div>
+    </div>
+    <div class="gcard" data-cat="split" onclick="openLb('proto1_img/p1_split_black_oak.jpg','P1-SPLIT · Sort Ramme + Røykt Eik')">
+      <img src="proto1_img/p1_split_black_oak.jpg" alt="P1-SPLIT Sort og Eik" loading="lazy" />
+      <div class="gcap">P1-SPLIT · Sort &amp; Eik<span>Clean</span></div>
+    </div>
+    <div class="gcard" data-cat="split" onclick="openLb('proto1_img/p1_split_sand_clean.jpg','P1-SPLIT · Varm Sand + Natur Alu Clean')">
+      <img src="proto1_img/p1_split_sand_clean.jpg" alt="P1-SPLIT Varm Sand" loading="lazy" />
+      <div class="gcap">P1-SPLIT · Varm Sand<span>Clean</span></div>
+    </div>
+    <div class="gcard" data-cat="wide" onclick="openLb('proto1_img/p1_wide_sage_clean.jpg','P1-WIDE · Salviegrønn + Natur Alu Clean')">
+      <img src="proto1_img/p1_wide_sage_clean.jpg" alt="P1-WIDE Salviegrønn" loading="lazy" />
+      <div class="gcap">P1-WIDE · Salviegrønn<span>510 mm</span></div>
+    </div>
+    <div class="gcard" data-cat="wide" onclick="openLb('proto1_img/p1_wide_alu_raw.jpg','P1-WIDE · Monokrom Børstet Alu + Raw T-spor')">
       <img src="proto1_img/p1_wide_alu_raw.jpg" alt="P1-WIDE Børstet Alu Raw" loading="lazy" />
-      <div class="gcap">
-        <strong>★ Variant C · P1-WIDE — Monokrom Børstet Alu (Raw T-spor)</strong>
-        <span>Galleristil med åpne 6 mm T-spor, børstede alu-paneler og matt sort kantgrep.</span>
-      </div>
+      <div class="gcap">P1-WIDE · Børstet Alu<span>Raw</span></div>
     </div>
-
-    <div class="gcard" onclick="openLb('proto1_img/proto1_white_clean.jpg', 'Variant A (P1-CUBE) · Matt Hvit Alubond + Natur Alu Clean')">
-      <img src="proto1_img/proto1_white_clean.jpg" alt="P1-CUBE Matt Hvit Clean" loading="lazy" />
-      <div class="gcap">
-        <strong>Variant A · P1-CUBE — Matt Hvit (RAL 9010) · Clean</strong>
-        <span>Klassisk 390×390×418 mm kube med 12 identiske 350 mm profiler.</span>
-      </div>
+    <div class="gcard" data-cat="cube" onclick="openLb('proto1_img/proto1_white_clean.jpg','P1-CUBE · Ren Hvit + Natur Alu Clean')">
+      <img src="proto1_img/proto1_white_clean.jpg" alt="P1-CUBE Hvit" loading="lazy" />
+      <div class="gcap">P1-CUBE · Ren Hvit<span>Clean</span></div>
     </div>
-
-    <div class="gcard" onclick="openLb('proto1_img/proto1_anthracite_raw.jpg', 'Variant A (P1-CUBE) · Matt Antrasitt (RAL 7016) + Raw åpent 6 mm T-spor')">
-      <img src="proto1_img/proto1_anthracite_raw.jpg" alt="P1-CUBE Matt Antrasitt Raw" loading="lazy" />
-      <div class="gcap">
-        <strong>Variant A · P1-CUBE — Matt Antrasitt (RAL 7016) · Raw</strong>
-        <span>Kontraststerk industriell versjon med synlige 6 mm T-spor.</span>
-      </div>
+    <div class="gcard" data-cat="cube" onclick="openLb('proto1_img/proto1_anthracite_raw.jpg','P1-CUBE · Antrasitt + Raw T-spor')">
+      <img src="proto1_img/proto1_anthracite_raw.jpg" alt="P1-CUBE Antrasitt" loading="lazy" />
+      <div class="gcap">P1-CUBE · Antrasitt<span>Raw</span></div>
     </div>
-
-    <div class="gcard" onclick="openLb('proto1_img/proto1_open_door.jpg', 'Åpen 90° klaffdør — innvendige 20×20-hengsler, klaffstøtte og magnetlås')">
-      <img src="proto1_img/proto1_open_door.jpg" alt="Åpen klaffdør interiør" loading="lazy" />
-      <div class="gcap">
-        <strong>Interiør &amp; Beslag — Åpen 90° klaffdør</strong>
-        <span>Skjulte Internal Hinge 20-hengsler, 90° klaffstøtte og kompakt magnetlås.</span>
-      </div>
+    <div class="gcard" data-cat="detail" onclick="openLb('proto1_img/proto1_open_door.jpg','Åpen 90° klaffdør · innvendige hengsler &amp; beslag')">
+      <img src="proto1_img/proto1_open_door.jpg" alt="Åpen klaffdør" loading="lazy" />
+      <div class="gcap">Åpen 90° klaffdør<span>Interiør</span></div>
     </div>
-
-    <div class="gcard" onclick="openLb('proto1_img/proto1_corner_macro.jpg', 'Nærbilde: 20×20 B-type hjørnekube, snap-in messing-hette og 2 mm skyggespalte')">
-      <img src="proto1_img/proto1_corner_macro.jpg" alt="Hjørnedetalj macro" loading="lazy" />
-      <div class="gcap">
-        <strong>Detaljstudie — 20×20 hjørnekube &amp; 2 mm dørspalte</strong>
-        <span>3D-hjørnekube med Bambu A1 snap-in messing-hetter og aluminium spordekklist.</span>
-      </div>
+    <div class="gcard" data-cat="detail" onclick="openLb('proto1_img/proto1_corner_macro.jpg','Detalj · 20×20 hjørnekube, messing-hetter &amp; 2 mm spalte')">
+      <img src="proto1_img/proto1_corner_macro.jpg" alt="Hjørnedetalj" loading="lazy" />
+      <div class="gcap">20×20 Hjørnedetalj<span>Macro</span></div>
     </div>
   </div>
 
-  <section class="dl-card">
-    <h2 style="font-size:18px;">Last ned 1:1 CAD-modeller &amp; 3D-Print STL</h2>
-    <div class="dl-row">
-      <a class="btn btn-green" href="prototyper.html">🛒 Verifisert Motedis-handleliste</a>
-      <a class="btn btn-brass" href="bestilling_prototype_0_2/Motedis_3D_Cube_SnapCap_20x20.stl" download>🖨 Bambu A1 Snap-Cap STL</a>
-      <a class="btn btn-dark" href="exports/glb/p1_split_asm.glb" download>⬇ P1-SPLIT (.GLB)</a>
-      <a class="btn" href="exports/glb/p1_wide_asm.glb" download>⬇ P1-WIDE (.GLB)</a>
-      <a class="btn" href="exports/glb/p1_cube_asm.glb" download>⬇ P1-CUBE (.GLB)</a>
+  <!-- KOMPAKT NEDLASTINGSLINJE -->
+  <div class="dl-strip">
+    <strong>CAD &amp; 3D-Print filer</strong>
+    <div class="dl-links">
+      <a href="bestilling_prototype_0_2/Motedis_3D_Cube_SnapCap_20x20.stl" download>Bambu A1 Snap-Cap (.STL)</a>
+      <a href="exports/glb/p1_split_asm.glb" download>P1-SPLIT (.GLB)</a>
+      <a href="exports/glb/p1_wide_asm.glb" download>P1-WIDE (.GLB)</a>
+      <a href="exports/glb/p1_cube_asm.glb" download>P1-CUBE (.GLB)</a>
+      <a href="bestilling_prototype_0_2/PROTOTYPE_1_STANDARD_01_NIGHTSTAND.md" download>Handleliste (.MD)</a>
     </div>
-  </section>
+  </div>
 </div>
 
 <div class="lb" id="lb" onclick="this.classList.remove('open')">
@@ -423,27 +456,27 @@ import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
 
 const BOM = {
   p1_split: {
-    title: 'Variant B · P1-SPLIT (390 × 390 × 538 mm)',
-    profiles: '4× 490 mm (stolper, M6-fot i bunn!) + 12× 350 mm',
-    connectors: '4× 3D-kuber (topp) + 12× skjulte vinkler 20×20 (bunn/hylle)',
-    panels: '3× 358×358 (topp/midt/bunn) · 3× 358×328 (nedre) · 3× 358×138 (øvre)',
-    door: '1× 346 × 316 × 4 mm (2 mm spalte) + 96 mm grep',
+    badge: 'P1-SPLIT · 390×390×538 mm',
+    profiles: '4× 490 mm (stolper, M6-fot i bunn) + 12× 350 mm',
+    connectors: '4× 3D-kuber (topp) + 12× skjulte vinkler 20×20',
+    panels: '3× 358×358 · 3× 358×328 · 3× 358×138 mm (4 mm)',
+    door: '1× 346×316×4 mm (2 mm spalte) + 96 mm grep',
     est: '~2 250 kr inkl. frakt/mva'
   },
   p1_wide: {
-    title: 'Variant C · P1-WIDE (510 × 390 × 418 mm)',
-    profiles: '4× 370 mm (stolper, M6-fot i bunn!) + 4× 470 mm + 4× 350 mm',
-    connectors: '4× 3D-kuber (topp) + 8× skjulte vinkler 20×20 (bunn)',
-    panels: '2× 478×358 (topp/bunn) · 1× 478×358 (rygg) · 2× 358×358 (sider)',
-    door: '1× 466 × 346 × 4 mm (2 mm spalte) + 128 mm grep',
+    badge: 'P1-WIDE · 510×390×418 mm',
+    profiles: '4× 370 mm (stolper, M6-fot i bunn) + 4× 470 + 4× 350 mm',
+    connectors: '4× 3D-kuber (topp) + 8× skjulte vinkler 20×20',
+    panels: '3× 478×358 · 2× 358×358 mm (4 mm)',
+    door: '1× 466×346×4 mm (2 mm spalte) + 128 mm grep',
     est: '~2 000 kr inkl. frakt/mva'
   },
   p1_cube: {
-    title: 'Variant A · P1-CUBE (390 × 390 × 418 mm)',
-    profiles: '4× 370 mm (stolper, M6-fot i bunn!) + 8× 350 mm',
-    connectors: '4× 3D-kuber (topp) + 8× skjulte vinkler 20×20 (bunn)',
-    panels: '5× 358 × 358 × 4 mm (topp/bunn/sider/rygg)',
-    door: '1× 346 × 346 × 4 mm (2 mm spalte) + 96 mm grep',
+    badge: 'P1-CUBE · 390×390×418 mm',
+    profiles: '4× 370 mm (stolper, M6-fot i bunn) + 8× 350 mm',
+    connectors: '4× 3D-kuber (topp) + 8× skjulte vinkler 20×20',
+    panels: '5× 358×358 mm (4 mm)',
+    door: '1× 346×346×4 mm (2 mm spalte) + 96 mm grep',
     est: '~1 850 kr inkl. frakt/mva'
   }
 };
@@ -462,26 +495,25 @@ const scene = new THREE.Scene();
 const pmrem = new THREE.PMREMGenerator(renderer);
 scene.environment = pmrem.fromScene(new RoomEnvironment(), 0.04).texture;
 
-const camera = new THREE.PerspectiveCamera(36, stage.clientWidth / stage.clientHeight, 0.02, 20);
+const camera = new THREE.PerspectiveCamera(35, stage.clientWidth / stage.clientHeight, 0.02, 20);
 camera.position.set(0.76, 0.54, 0.92);
 
 const controls = new OrbitControls(camera, renderer.domElement);
 controls.enableDamping = true;
-controls.target.set(0, 0.26, 0);
+controls.target.set(0, 0.27, 0);
 
 const dir = new THREE.DirectionalLight(0xffffff, 1.45);
 dir.position.set(1.6, 2.4, 1.5);
 scene.add(dir);
 scene.add(new THREE.AmbientLight(0xffffff, 0.45));
 
-// Warm 2700K automatic motion LED light inside cabinet (glows when door opens!)
 const cabLight = new THREE.PointLight(0xffcb80, 0, 0.85, 1.6);
 cabLight.position.set(0, 0.30, 0.10);
 scene.add(cabLight);
 
 const floor = new THREE.Mesh(
   new THREE.CircleGeometry(0.75, 48),
-  new THREE.MeshStandardMaterial({ color: 0xe6e3da, roughness: 0.9, metalness: 0.0 })
+  new THREE.MeshStandardMaterial({ color: 0xe6e3da, roughness: 0.92, metalness: 0.0 })
 );
 floor.rotation.x = -Math.PI / 2;
 floor.position.y = -0.001;
@@ -502,21 +534,21 @@ let doorTargetRot = 0;
 const interior = { valet: true, shelf: true, charger: true, led: true };
 
 const PANEL_STYLES = {
-  ruby:   { hex: 0xB82328, rough: 0.26, metal: 0.06 },
-  cobalt: { hex: 0x1B4B8A, rough: 0.26, metal: 0.06 },
-  ochre:  { hex: 0xD89A24, rough: 0.28, metal: 0.05 },
-  forest: { hex: 0x1E4D3B, rough: 0.28, metal: 0.05 },
-  terra:  { hex: 0xC25232, rough: 0.32, metal: 0.04 },
-  white:  { hex: 0xF4F2EC, rough: 0.28, metal: 0.04 },
-  sand:   { hex: 0xDDD4C5, rough: 0.34, metal: 0.04 },
-  anth:   { hex: 0x26292E, rough: 0.30, metal: 0.08 },
-  alu:    { hex: 0xC4C8CD, rough: 0.24, metal: 0.88 },
-  oak:    { hex: 0x9A714B, rough: 0.56, metal: 0.02 },
+  ruby:   { hex: 0xB82328, rough: 0.26, metal: 0.06, name: 'Ruby Red' },
+  cobalt: { hex: 0x1B4B8A, rough: 0.26, metal: 0.06, name: 'Cobalt Blue' },
+  ochre:  { hex: 0xD89A24, rough: 0.28, metal: 0.05, name: 'Bauhaus Oker' },
+  forest: { hex: 0x1E4D3B, rough: 0.28, metal: 0.05, name: 'Skoggrønn' },
+  terra:  { hex: 0xC25232, rough: 0.32, metal: 0.04, name: 'Terracotta' },
+  white:  { hex: 0xF4F2EC, rough: 0.28, metal: 0.04, name: 'Ren Hvit' },
+  sand:   { hex: 0xDDD4C5, rough: 0.34, metal: 0.04, name: 'Varm Sand' },
+  anth:   { hex: 0x26292E, rough: 0.30, metal: 0.08, name: 'Grafitt' },
+  alu:    { hex: 0xC4C8CD, rough: 0.24, metal: 0.88, name: 'Børstet Alu' },
+  oak:    { hex: 0x9A714B, rough: 0.56, metal: 0.02, name: 'Røykt Eik' },
 };
 const ACCENT_STYLES = {
-  brass:  { hex: 0xCCA452, rough: 0.22, metal: 0.94 },
-  black:  { hex: 0x18191C, rough: 0.32, metal: 0.68 },
-  silver: { hex: 0xCFD3D8, rough: 0.22, metal: 0.92 },
+  brass:  { hex: 0xCCA452, rough: 0.22, metal: 0.94, name: 'Børstet Messing' },
+  black:  { hex: 0x18191C, rough: 0.32, metal: 0.68, name: 'Matt Sort' },
+  silver: { hex: 0xCFD3D8, rough: 0.22, metal: 0.92, name: 'Sølv Alu' },
 };
 
 function applyMaterials(root) {
@@ -529,17 +561,12 @@ function applyMaterials(root) {
 
   root.traverse(obj => {
     if (!obj.isMesh) return;
-    if (obj.name.startsWith('CoverStrip_')) {
-      obj.visible = (curSlot === 'clean');
-    } else if (obj.name.startsWith('Interior_Shelf_')) {
-      obj.visible = interior.shelf;
-    } else if (obj.name.startsWith('Interior_Valet_')) {
-      obj.visible = interior.valet;
-    } else if (obj.name.startsWith('Interior_Charger_')) {
-      obj.visible = interior.charger;
-    } else if (obj.name.startsWith('Interior_LED_')) {
-      obj.visible = interior.led;
-    }
+    if (obj.name.startsWith('CoverStrip_')) obj.visible = (curSlot === 'clean');
+    else if (obj.name.startsWith('Interior_Shelf_')) obj.visible = interior.shelf;
+    else if (obj.name.startsWith('Interior_Valet_')) obj.visible = interior.valet;
+    else if (obj.name.startsWith('Interior_Charger_')) obj.visible = interior.charger;
+    else if (obj.name.startsWith('Interior_LED_')) obj.visible = interior.led;
+
     const mn = (obj.material && obj.material.name) || '';
     if (mn.includes('Interior_LED')) {
       obj.material.emissive = new THREE.Color(0xffc978);
@@ -567,18 +594,17 @@ function applyMaterials(root) {
 function renderBom() {
   const b = BOM[curVariant];
   document.getElementById('bomBox').innerHTML = `
-    <h4>${b.title}</h4>
-    <div class="bom-row"><span>20×20 Profiler</span><strong class="mono">${b.profiles}</strong></div>
-    <div class="bom-row"><span>Koblinger</span><span>${b.connectors}</span></div>
-    <div class="bom-row"><span>4 mm Paneler</span><span class="mono" style="text-align:right;">${b.panels}</span></div>
-    <div class="bom-row"><span>Frontdør</span><strong class="mono">${b.door}</strong></div>
-    <div class="bom-row"><span>Est. total</span><strong class="mono">${b.est}</strong></div>
+    <div class="bom-item"><div class="k">20×20 Profiler (M6 begge ender)</div><div class="v mono">${b.profiles}</div></div>
+    <div class="bom-item"><div class="k">Koblinger</div><div class="v">${b.connectors}</div></div>
+    <div class="bom-item"><div class="k">Faste paneler (4 mm)</div><div class="v mono">${b.panels}</div></div>
+    <div class="bom-item"><div class="k">Frontdør</div><div class="v mono">${b.door}</div></div>
+    <div class="bom-item"><div class="k">Estimert byggkost</div><div class="v mono" style="color:var(--green);">${b.est}</div></div>
   `;
 }
 
 function loadActive() {
   const key = `${curVariant}_${curMode}`;
-  statusEl.textContent = 'Laster 1:1 CAD...';
+  statusEl.textContent = 'Laster...';
   if (activeRoot) activeRoot.visible = false;
 
   const finish = (root) => {
@@ -589,7 +615,7 @@ function loadActive() {
     controls.target.set(0, ty, 0);
     const d = curMode === 'exp' ? 1.18 : (curVariant === 'p1_split' ? 0.92 : 0.84);
     camera.position.set(d * 0.82, ty + d * 0.34, d);
-    statusEl.textContent = BOM[curVariant].title;
+    statusEl.textContent = BOM[curVariant].badge;
   };
 
   if (cache[key]) { finish(cache[key]); return; }
@@ -600,69 +626,96 @@ function loadActive() {
   });
 }
 
+window.openTab = (name, el) => {
+  document.querySelectorAll('.ptab').forEach(t => t.classList.remove('active'));
+  document.querySelectorAll('.pane').forEach(p => p.classList.remove('active'));
+  el.classList.add('active');
+  document.getElementById(`pane-${name}`).classList.add('active');
+  if (name === 'interior' && !doorOpen) window.toggleDoor();
+};
+
 window.setVariant = (v) => {
   curVariant = v;
-  document.querySelectorAll('.vcard').forEach(c => c.classList.remove('active'));
+  document.querySelectorAll('.seg button').forEach(b => b.classList.remove('active'));
   document.getElementById(`vc-${v}`).classList.add('active');
   renderBom();
   loadActive();
 };
-window.setMode = (m) => {
-  curMode = m;
-  document.getElementById('btnAsm').classList.toggle('active', m === 'asm');
-  document.getElementById('btnExp').classList.toggle('active', m === 'exp');
+
+window.toggleDoor = () => {
+  doorOpen = !doorOpen;
+  doorTargetRot = doorOpen ? THREE.MathUtils.degToRad(85) : 0;
+  const b = document.getElementById('btnDoor');
+  b.classList.toggle('active', doorOpen);
+  b.textContent = doorOpen ? 'Lukk dør' : 'Åpne dør';
+  applyMaterials(activeRoot);
+};
+
+window.toggleExplode = () => {
+  curMode = curMode === 'asm' ? 'exp' : 'asm';
+  document.getElementById('btnExp').classList.toggle('active', curMode === 'exp');
   loadActive();
 };
-window.setSlotStyle = (s) => {
-  curSlot = s;
-  document.getElementById('btnClean').classList.toggle('active', s === 'clean');
-  document.getElementById('btnRaw').classList.toggle('active', s === 'raw');
+
+window.toggleRaw = () => {
+  curSlot = curSlot === 'clean' ? 'raw' : 'clean';
+  document.getElementById('btnRaw').classList.toggle('active', curSlot === 'raw');
   applyMaterials(activeRoot);
 };
-window.setDoor = (open) => {
-  doorOpen = open;
-  doorTargetRot = open ? THREE.MathUtils.degToRad(85) : 0;
-  document.getElementById('btnClosed').classList.toggle('active', !open);
-  document.getElementById('btnOpen').classList.toggle('active', open);
+
+window.setPanel = (p, label) => {
+  curPanel = p;
+  document.querySelectorAll('#swPanel .cdot').forEach(b => b.classList.toggle('active', b.dataset.val === p));
+  document.getElementById('lblPanel').textContent = label || PANEL_STYLES[p].name;
   applyMaterials(activeRoot);
 };
+
+window.setFrame = (f, label) => {
+  curFrame = f;
+  document.querySelectorAll('#swFrame .cdot').forEach(b => b.classList.toggle('active', b.dataset.val === f));
+  document.getElementById('lblFrame').textContent = label || (f === 'silver' ? 'Natur Alu' : 'Sort Eloksert');
+  applyMaterials(activeRoot);
+};
+
+window.setAccent = (a, label) => {
+  curAccent = a;
+  document.querySelectorAll('#swAccent .cdot').forEach(b => b.classList.toggle('active', b.dataset.val === a));
+  document.getElementById('lblAccent').textContent = label || ACCENT_STYLES[a].name;
+  applyMaterials(activeRoot);
+};
+
+window.applyPreset = (frame, panel, accent, slot) => {
+  setFrame(frame); setPanel(panel); setAccent(accent);
+  curSlot = slot;
+  document.getElementById('btnRaw').classList.toggle('active', curSlot === 'raw');
+  applyMaterials(activeRoot);
+};
+
 window.toggleInterior = (key) => {
   interior[key] = !interior[key];
-  document.getElementById(`int-${key}`).classList.toggle('active', interior[key]);
-  if (!doorOpen) setDoor(true);
+  document.getElementById(`int-${key}`).classList.toggle('on', interior[key]);
+  if (!doorOpen) toggleDoor();
   applyMaterials(activeRoot);
 };
-window.setFrame = (f) => {
-  curFrame = f;
-  document.querySelectorAll('#swFrame .sw').forEach(b => b.classList.toggle('active', b.dataset.val === f));
-  applyMaterials(activeRoot);
-};
-window.setPanel = (p) => {
-  curPanel = p;
-  document.querySelectorAll('#swPanel .sw').forEach(b => b.classList.toggle('active', b.dataset.val === p));
-  applyMaterials(activeRoot);
-};
-window.setAccent = (a) => {
-  curAccent = a;
-  document.querySelectorAll('#swAccent .sw').forEach(b => b.classList.toggle('active', b.dataset.val === a));
-  applyMaterials(activeRoot);
-};
-window.applyPreset = (frame, panel, accent, slot) => {
-  setFrame(frame);
-  setPanel(panel);
-  setAccent(accent);
-  setSlotStyle(slot);
-};
-window.copyCurrentBom = () => {
-  const b = BOM[curVariant];
-  const txt = `${b.title}\n- Profiler (20x20 B-type slot 6, M6 begge ender): ${b.profiles}\n- Koblinger: ${b.connectors}\n- 4 mm Paneler: ${b.panels}\n- Frontdør: ${b.door}\n- Ramme: ${curFrame} | Paneler: ${curPanel} | Grep/hetter: ${curAccent} | Spor: ${curSlot}`;
-  navigator.clipboard.writeText(txt).then(() => {
-    const t = document.getElementById('toast');
-    t.textContent = 'Kappeliste kopiert!';
-    t.classList.add('show');
-    setTimeout(() => t.classList.remove('show'), 2200);
+
+window.filterGal = (cat, el) => {
+  document.querySelectorAll('.fil').forEach(f => f.classList.remove('active'));
+  el.classList.add('active');
+  document.querySelectorAll('#galGrid .gcard').forEach(c => {
+    c.classList.toggle('hidden', cat !== 'all' && c.dataset.cat !== cat);
   });
 };
+
+window.copyCurrentBom = () => {
+  const b = BOM[curVariant];
+  const txt = `${b.badge}\n- Profiler: ${b.profiles}\n- Koblinger: ${b.connectors}\n- Paneler: ${b.panels}\n- Dør: ${b.door}\n- Finish: ${curFrame} ramme, ${PANEL_STYLES[curPanel].name}, ${ACCENT_STYLES[curAccent].name}, ${curSlot}`;
+  navigator.clipboard.writeText(txt).then(() => {
+    const t = document.getElementById('toast');
+    t.classList.add('show');
+    setTimeout(() => t.classList.remove('show'), 2000);
+  });
+};
+
 window.openLb = (src, cap) => {
   document.getElementById('lbImg').src = src;
   document.getElementById('lbCap').textContent = cap;
