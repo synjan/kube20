@@ -255,20 +255,34 @@
     </div>
 
     <div class="side-card">
-      <div class="cfg-lbl">1. Ramme (Motedis 20×20 B-type)</div>
-      <div class="swatches" id="swFrame">
-        <button class="sw active" data-val="silver" onclick="setFrame('silver')"><span class="dot" style="background:#C6C9CE;"></span>Natur Alu</button>
-        <button class="sw" data-val="black" onclick="setFrame('black')"><span class="dot" style="background:#1E2023;"></span>Sort Eloksert</button>
+      <div class="cfg-lbl">★ Hurtigvalg (Signatur-kombinasjoner)</div>
+      <div class="swatches" style="margin-bottom:4px;">
+        <button class="sw" onclick="applyPreset('silver','ruby','brass','clean')"><span class="dot" style="background:#B82328;"></span>USM Ruby</button>
+        <button class="sw" onclick="applyPreset('silver','cobalt','brass','clean')"><span class="dot" style="background:#1B4B8A;"></span>Cobalt Blue</button>
+        <button class="sw" onclick="applyPreset('silver','ochre','black','clean')"><span class="dot" style="background:#D89A24;"></span>Bauhaus Oker</button>
+        <button class="sw" onclick="applyPreset('silver','forest','brass','clean')"><span class="dot" style="background:#1E4D3B;"></span>Skoggrønn</button>
+        <button class="sw" onclick="applyPreset('black','terra','brass','clean')"><span class="dot" style="background:#C25232;"></span>Terracotta</button>
+        <button class="sw" onclick="applyPreset('black','oak','brass','clean')"><span class="dot" style="background:#9A714B;"></span>Sort + Eik</button>
       </div>
 
-      <div class="cfg-lbl">2. Paneler (4 mm Alubond / Finer)</div>
+      <div class="cfg-lbl">1. Ramme (Motedis 20×20 B-type)</div>
+      <div class="swatches" id="swFrame">
+        <button class="sw active" data-val="silver" onclick="setFrame('silver')"><span class="dot" style="background:#CFD3D8;"></span>Natur Alu</button>
+        <button class="sw" data-val="black" onclick="setFrame('black')"><span class="dot" style="background:#1C1E22;"></span>Sort Eloksert</button>
+      </div>
+
+      <div class="cfg-lbl">2. Paneler (4 mm Alubond — Sateng lakk / Finer)</div>
       <div class="swatches" id="swPanel">
-        <button class="sw active" data-val="sand" onclick="setPanel('sand')"><span class="dot" style="background:#D8D0C2;"></span>Varm Sand</button>
-        <button class="sw" data-val="white" onclick="setPanel('white')"><span class="dot" style="background:#EFECE6;"></span>Matt Hvit</button>
-        <button class="sw" data-val="sage" onclick="setPanel('sage')"><span class="dot" style="background:#7A8476;"></span>Salviegrønn</button>
-        <button class="sw" data-val="anth" onclick="setPanel('anth')"><span class="dot" style="background:#303338;"></span>Antrasitt</button>
-        <button class="sw" data-val="alu" onclick="setPanel('alu')"><span class="dot" style="background:#BFC3C7;"></span>Børstet Alu</button>
-        <button class="sw" data-val="oak" onclick="setPanel('oak')"><span class="dot" style="background:#9A7652;"></span>Røykt Eik</button>
+        <button class="sw active" data-val="ruby" onclick="setPanel('ruby')"><span class="dot" style="background:#B82328;"></span>Ruby Red</button>
+        <button class="sw" data-val="cobalt" onclick="setPanel('cobalt')"><span class="dot" style="background:#1B4B8A;"></span>Cobalt Blue</button>
+        <button class="sw" data-val="ochre" onclick="setPanel('ochre')"><span class="dot" style="background:#D89A24;"></span>Bauhaus Oker</button>
+        <button class="sw" data-val="forest" onclick="setPanel('forest')"><span class="dot" style="background:#1E4D3B;"></span>Skoggrønn</button>
+        <button class="sw" data-val="terra" onclick="setPanel('terra')"><span class="dot" style="background:#C25232;"></span>Terracotta</button>
+        <button class="sw" data-val="white" onclick="setPanel('white')"><span class="dot" style="background:#F4F2EC;"></span>Ren Hvit</button>
+        <button class="sw" data-val="sand" onclick="setPanel('sand')"><span class="dot" style="background:#DDD4C5;"></span>Varm Sand</button>
+        <button class="sw" data-val="anth" onclick="setPanel('anth')"><span class="dot" style="background:#26292E;"></span>Grafitt</button>
+        <button class="sw" data-val="alu" onclick="setPanel('alu')"><span class="dot" style="background:#C4C8CD;"></span>Børstet Alu</button>
+        <button class="sw" data-val="oak" onclick="setPanel('oak')"><span class="dot" style="background:#9A714B;"></span>Røykt Eik</button>
       </div>
 
       <div class="cfg-lbl">3. Slankt grep &amp; hjørnekube-hetter</div>
@@ -289,11 +303,27 @@
 
   <!-- FOTOREALISTISK VARIANT-GALLERI -->
   <div class="sec-head">
-    <h2>Fotorealistiske Variant-studier (8 bilder)</h2>
+    <h2>Fotorealistiske Variant- &amp; Fargestudier (10 bilder)</h2>
     <span>Klikk på et bilde for fullskjerm</span>
   </div>
 
   <div class="gallery">
+    <div class="gcard" onclick="openLb('proto1_img/p1_split_ruby_clean.jpg', 'Variant B (P1-SPLIT) · USM Ruby Red (RAL 3003) + Natur Alu Clean + Slankt messinggrep')">
+      <img src="proto1_img/p1_split_ruby_clean.jpg" alt="P1-SPLIT Ruby Red Clean" loading="lazy" />
+      <div class="gcap">
+        <strong>★ NY · P1-SPLIT — USM Ruby Red (RAL 3003) &amp; Natur Alu</strong>
+        <span>Ikonisk satenglakkert rød + sølv eloksert 20×20-ramme og messingdetaljer.</span>
+      </div>
+    </div>
+
+    <div class="gcard" onclick="openLb('proto1_img/p1_wide_cobalt_clean.jpg', 'Variant C (P1-WIDE) · Cobalt Blue (RAL 5002) + Natur Alu Clean + 128 mm messinggrep')">
+      <img src="proto1_img/p1_wide_cobalt_clean.jpg" alt="P1-WIDE Cobalt Blue Clean" loading="lazy" />
+      <div class="gcap">
+        <strong>★ NY · P1-WIDE — Cobalt Blue (RAL 5002) &amp; Natur Alu</strong>
+        <span>510 mm bred arkitektonisk profil i dyp Klein/koboltblå sateng-Alubond.</span>
+      </div>
+    </div>
+
     <div class="gcard" onclick="openLb('proto1_img/p1_split_sand_clean.jpg', 'Variant B (P1-SPLIT) · Varm Sand Alubond + Natur Alu Clean + Slankt messinggrep + åpen natt-hylle')">
       <img src="proto1_img/p1_split_sand_clean.jpg" alt="P1-SPLIT Varm Sand Clean" loading="lazy" />
       <div class="gcap">
@@ -386,27 +416,27 @@ import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
 const BOM = {
   p1_split: {
     title: 'Variant B · P1-SPLIT (390 × 390 × 538 mm)',
-    profiles: '4× 470 mm + 12× 350 mm (tot. 6,08 m)',
-    connectors: '8× 3D-kuber + 4× vinkel/T-kobling 20×20 (midt-hylle)',
+    profiles: '4× 490 mm (stolper, M6-fot i bunn!) + 12× 350 mm',
+    connectors: '4× 3D-kuber (topp) + 12× skjulte vinkler 20×20 (bunn/hylle)',
     panels: '3× 358×358 (topp/midt/bunn) · 3× 358×328 (nedre) · 3× 358×138 (øvre)',
     door: '1× 346 × 316 × 4 mm (2 mm spalte) + 96 mm grep',
-    est: '~2 350 kr inkl. frakt/mva'
+    est: '~2 250 kr inkl. frakt/mva'
   },
   p1_wide: {
     title: 'Variant C · P1-WIDE (510 × 390 × 418 mm)',
-    profiles: '4× 470 mm + 8× 350 mm (tot. 4,68 m)',
-    connectors: '8× 3D-kuber (20×20 B-type slot 6)',
+    profiles: '4× 370 mm (stolper, M6-fot i bunn!) + 4× 470 mm + 4× 350 mm',
+    connectors: '4× 3D-kuber (topp) + 8× skjulte vinkler 20×20 (bunn)',
     panels: '2× 478×358 (topp/bunn) · 1× 478×358 (rygg) · 2× 358×358 (sider)',
     door: '1× 466 × 346 × 4 mm (2 mm spalte) + 128 mm grep',
-    est: '~2 100 kr inkl. frakt/mva'
+    est: '~2 000 kr inkl. frakt/mva'
   },
   p1_cube: {
     title: 'Variant A · P1-CUBE (390 × 390 × 418 mm)',
-    profiles: '12× 350 mm (tot. 4,20 m — alle like lange!)',
-    connectors: '8× 3D-kuber (20×20 B-type slot 6)',
+    profiles: '4× 370 mm (stolper, M6-fot i bunn!) + 8× 350 mm',
+    connectors: '4× 3D-kuber (topp) + 8× skjulte vinkler 20×20 (bunn)',
     panels: '5× 358 × 358 × 4 mm (topp/bunn/sider/rygg)',
     door: '1× 346 × 346 × 4 mm (2 mm spalte) + 96 mm grep',
-    est: '~1 950 kr inkl. frakt/mva'
+    est: '~1 850 kr inkl. frakt/mva'
   }
 };
 
@@ -417,7 +447,7 @@ const renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true });
 renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
 renderer.setSize(stage.clientWidth, stage.clientHeight);
 renderer.toneMapping = THREE.ACESFilmicToneMapping;
-renderer.toneMappingExposure = 1.06;
+renderer.toneMappingExposure = 1.14;
 stage.appendChild(renderer.domElement);
 
 const scene = new THREE.Scene();
@@ -451,23 +481,27 @@ let activeRoot = null;
 let curVariant = 'p1_split';
 let curMode = 'asm';
 let curFrame = 'silver';
-let curPanel = 'sand';
+let curPanel = 'ruby';
 let curAccent = 'brass';
 let curSlot = 'clean';
 let doorTargetRot = 0;
 
 const PANEL_STYLES = {
-  sand:  { hex: 0xD8D0C2, rough: 0.44, metal: 0.04 },
-  white: { hex: 0xEFECE6, rough: 0.40, metal: 0.04 },
-  sage:  { hex: 0x7A8476, rough: 0.48, metal: 0.04 },
-  anth:  { hex: 0x2F3237, rough: 0.46, metal: 0.06 },
-  alu:   { hex: 0xBFC3C7, rough: 0.28, metal: 0.86 },
-  oak:   { hex: 0x8F6B48, rough: 0.62, metal: 0.02 },
+  ruby:   { hex: 0xB82328, rough: 0.26, metal: 0.06 },
+  cobalt: { hex: 0x1B4B8A, rough: 0.26, metal: 0.06 },
+  ochre:  { hex: 0xD89A24, rough: 0.28, metal: 0.05 },
+  forest: { hex: 0x1E4D3B, rough: 0.28, metal: 0.05 },
+  terra:  { hex: 0xC25232, rough: 0.32, metal: 0.04 },
+  white:  { hex: 0xF4F2EC, rough: 0.28, metal: 0.04 },
+  sand:   { hex: 0xDDD4C5, rough: 0.34, metal: 0.04 },
+  anth:   { hex: 0x26292E, rough: 0.30, metal: 0.08 },
+  alu:    { hex: 0xC4C8CD, rough: 0.24, metal: 0.88 },
+  oak:    { hex: 0x9A714B, rough: 0.56, metal: 0.02 },
 };
 const ACCENT_STYLES = {
-  brass:  { hex: 0xC29D54, rough: 0.25, metal: 0.92 },
-  black:  { hex: 0x1A1B1E, rough: 0.38, metal: 0.65 },
-  silver: { hex: 0xC6C9CE, rough: 0.26, metal: 0.90 },
+  brass:  { hex: 0xCCA452, rough: 0.22, metal: 0.94 },
+  black:  { hex: 0x18191C, rough: 0.32, metal: 0.68 },
+  silver: { hex: 0xCFD3D8, rough: 0.22, metal: 0.92 },
 };
 
 function applyMaterials(root) {
@@ -578,6 +612,12 @@ window.setAccent = (a) => {
   curAccent = a;
   document.querySelectorAll('#swAccent .sw').forEach(b => b.classList.toggle('active', b.dataset.val === a));
   applyMaterials(activeRoot);
+};
+window.applyPreset = (frame, panel, accent, slot) => {
+  setFrame(frame);
+  setPanel(panel);
+  setAccent(accent);
+  setSlotStyle(slot);
 };
 window.copyCurrentBom = () => {
   const b = BOM[curVariant];
