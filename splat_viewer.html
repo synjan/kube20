@@ -127,6 +127,7 @@ async function loadModel(filePath, rotArr) {
     stage.innerHTML = '';
   }
 
+  const isPly = filePath.toLowerCase().endsWith('.ply');
   viewer = new GaussianSplats3D.Viewer({
     rootElement: stage,
     cameraUp: [0, 1, 0],
@@ -135,15 +136,27 @@ async function loadModel(filePath, rotArr) {
     sharedMemoryForWorkers: false,
     gpuAcceleratedSort: false,
     antialiased: true,
-    sphericalHarmonicsDegree: 2,
+    sphericalHarmonicsDegree: isPly ? 2 : 0,
     sceneRevealMode: GaussianSplats3D.SceneRevealMode.Gradual,
   });
 
+  let blobUrl = null;
   try {
-    const fmt = filePath.toLowerCase().endsWith('.ply')
+    let sourceUrl = filePath;
+    if (!isPly) {
+      // GitHub Pages sends gzip Content-Length < decompressed bytes, which breaks SplatLoader's ArrayBuffer sizing.
+      // Pre-fetching into a Blob URL gives SplatLoader the exact decompressed bytes.
+      const res = await fetch(filePath);
+      if (!res.ok) throw new Error(`HTTP ${res.status} for ${filePath}`);
+      const buf = await res.arrayBuffer();
+      blobUrl = URL.createObjectURL(new Blob([buf], { type: 'application/octet-stream' }));
+      sourceUrl = blobUrl;
+    }
+
+    const fmt = isPly
       ? GaussianSplats3D.SceneFormat.Ply
       : GaussianSplats3D.SceneFormat.Splat;
-    await viewer.addSplatScene(filePath, {
+    await viewer.addSplatScene(sourceUrl, {
       format: fmt,
       splatAlphaRemovalThreshold: 5,
       showLoadingUI: true,
@@ -152,13 +165,12 @@ async function loadModel(filePath, rotArr) {
       scale: [1, 1, 1],
     });
     viewer.start();
-    stMsg.textContent = 'Klar · Full EWA Anti-Aliasing';
+    stMsg.textContent = isPly ? 'Klar · ULTRA SH2 + EWA Anti-Aliasing' : 'Klar · Full EWA Anti-Aliasing';
   } catch (err) {
-    console.warn('Fallback to .splat:', err);
-    stMsg.textContent = 'Laster fallback .splat...';
-    if (!filePath.endsWith('.splat')) {
-      loadModel('exports/splats/03_MediaBench_Hero_RTX.splat', [0, 0, 0, 1]);
-    }
+    console.error('Splat load error:', err);
+    stMsg.textContent = 'Kunne ikke laste modell: ' + (err?.message || err);
+  } finally {
+    if (blobUrl) URL.revokeObjectURL(blobUrl);
   }
 }
 
