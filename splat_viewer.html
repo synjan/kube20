@@ -93,8 +93,8 @@
   </div>
   <div class="hud-body">
     <div class="model-btns" id="modelBtns">
-      <button class="mbtn active" data-file="exports/splats/03_MediaBench_Hero_ULTRA.ply" data-rot="[-0.7071,0,0,0.7071]">
-        <span>✦ 03 MediaBench (ULTRA SH3)</span><span class="sub mono">RTX 3090</span>
+      <button class="mbtn active" data-file="exports/splats/03_MediaBench_Hero_ULTRA.ply" data-rot="[-0.7071068,0,0,0.7071068]">
+        <span>✦ 03 MediaBench (ULTRA SH2)</span><span class="sub mono">128k · 19 MB</span>
       </button>
       <button class="mbtn" data-file="exports/splats/03_MediaBench_Hero_RTX.splat" data-rot="[0,0,0,1]">
         <span>03 MediaBench (Rask .splat)</span><span class="sub mono">0.8 MB</span>
@@ -140,8 +140,8 @@ async function loadModel(filePath, rotArr) {
   });
 
   try {
-    await viewer.addSplatScene(filePath + '?v=3', {
-      splatAlphaRemovalThreshold: 12,
+    await viewer.addSplatScene(filePath + '?v=4', {
+      splatAlphaRemovalThreshold: 5,
       showLoadingUI: true,
       position: [0, 0, 0],
       rotation: rotArr,
