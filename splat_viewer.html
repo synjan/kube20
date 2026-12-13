@@ -140,7 +140,11 @@ async function loadModel(filePath, rotArr) {
   });
 
   try {
-    await viewer.addSplatScene(filePath + '?v=4', {
+    const fmt = filePath.toLowerCase().endsWith('.ply')
+      ? GaussianSplats3D.SceneFormat.Ply
+      : GaussianSplats3D.SceneFormat.Splat;
+    await viewer.addSplatScene(filePath, {
+      format: fmt,
       splatAlphaRemovalThreshold: 5,
       showLoadingUI: true,
       position: [0, 0, 0],
