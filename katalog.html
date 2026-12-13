@@ -1,0 +1,677 @@
+<!DOCTYPE html>
+<html lang="no">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ALUMOBEL — Modulær Møbelserie i Aluminium (10×10 · 20×20 · 30×30)</title>
+  <script type="module" src="https://ajax.googleapis.com/ajax/libs/model-viewer/3.5.0/model-viewer.min.js"></script>
+  <style>
+    :root {
+      --bg: #f5f4f0;
+      --surface: #ffffff;
+      --surface-alt: #eceae4;
+      --ink: #181c20;
+      --muted: #5a646e;
+      --line: #d8d5cd;
+      --brass: #b08a4c;
+      --slate: #243b53;
+      --olive: #3a4f3c;
+      --accent: #181c20;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Inter", "Helvetica Neue", sans-serif;
+      background: var(--bg);
+      color: var(--ink);
+      line-height: 1.5;
+      -webkit-font-smoothing: antialiased;
+    }
+    .mono { font-family: "SF Mono", "JetBrains Mono", ui-monospace, monospace; }
+
+    /* Top Nav */
+    header {
+      position: sticky; top: 0; z-index: 50;
+      background: rgba(245, 244, 240, 0.92);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--line);
+      padding: 14px 32px;
+      display: flex; align-items: center; justify-content: space-between;
+    }
+    .brand { font-weight: 700; letter-spacing: 0.16em; font-size: 14px; display: flex; align-items: center; gap: 10px; }
+    .brand-cube { width: 14px; height: 14px; background: var(--brass); border-radius: 2px; display: inline-block; }
+    nav { display: flex; gap: 24px; font-size: 13px; font-weight: 500; }
+    nav a { color: var(--muted); text-decoration: none; transition: color 0.15s; }
+    nav a:hover { color: var(--ink); }
+
+    /* Sections */
+    section { max-width: 1380px; margin: 0 auto; padding: 64px 32px; }
+    h1 { font-size: clamp(32px, 4.5vw, 54px); font-weight: 600; letter-spacing: -0.025em; line-height: 1.08; }
+    h2 { font-size: 28px; font-weight: 600; letter-spacing: -0.02em; margin-bottom: 8px; }
+    .subtitle { color: var(--muted); font-size: 15px; max-width: 680px; margin-bottom: 32px; }
+
+    /* Hero */
+    .hero {
+      display: grid; grid-template-columns: 1fr 1.25fr; gap: 40px; align-items: center;
+      padding-top: 48px; padding-bottom: 48px;
+    }
+    .hero-tag {
+      display: inline-block; font-size: 11px; letter-spacing: 0.12em; text-transform: uppercase;
+      color: var(--brass); font-weight: 700; margin-bottom: 14px;
+    }
+    .hero p { color: var(--muted); margin: 18px 0 28px; font-size: 16px; }
+    .hero-stats {
+      display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px;
+      border-top: 1px solid var(--line); padding-top: 20px; margin-top: 28px;
+    }
+    .stat-val { font-size: 22px; font-weight: 600; }
+    .stat-lbl { font-size: 12px; color: var(--muted); }
+    .hero-img {
+      width: 100%; border-radius: 6px; overflow: hidden; box-shadow: 0 20px 50px rgba(0,0,0,0.10);
+      border: 1px solid var(--line);
+    }
+    .hero-img img { width: 100%; display: block; }
+
+    .btn {
+      display: inline-flex; align-items: center; gap: 8px;
+      padding: 11px 20px; border-radius: 4px; font-size: 13px; font-weight: 600;
+      text-decoration: none; cursor: pointer; border: 1px solid var(--ink);
+      transition: all 0.15s;
+    }
+    .btn-primary { background: var(--ink); color: #fff; }
+    .btn-primary:hover { background: #2f363d; }
+    .btn-ghost { background: transparent; color: var(--ink); }
+    .btn-ghost:hover { background: var(--surface-alt); }
+    .btn-row { display: flex; gap: 12px; flex-wrap: wrap; }
+
+    /* 3D Viewer Studio */
+    .studio-grid {
+      display: grid; grid-template-columns: 310px 1fr 340px; gap: 20px;
+      background: var(--surface); border: 1px solid var(--line); border-radius: 8px;
+      overflow: hidden; min-height: 620px;
+    }
+    .catalog-sidebar {
+      border-right: 1px solid var(--line); background: #faf9f6;
+      display: flex; flex-direction: column; max-height: 680px;
+    }
+    .filter-bar {
+      padding: 14px; border-bottom: 1px solid var(--line); display: flex; gap: 6px; flex-wrap: wrap;
+    }
+    .chip {
+      padding: 5px 10px; font-size: 11px; font-weight: 600; border-radius: 3px;
+      border: 1px solid var(--line); background: #fff; cursor: pointer; color: var(--muted);
+    }
+    .chip.active { background: var(--ink); color: #fff; border-color: var(--ink); }
+    .model-list { overflow-y: auto; flex: 1; }
+    .model-item {
+      padding: 12px 16px; border-bottom: 1px solid #eceae4; cursor: pointer;
+      display: flex; justify-content: space-between; align-items: center; transition: background 0.12s;
+    }
+    .model-item:hover { background: #f0eee8; }
+    .model-item.active { background: #e6e3da; border-left: 3px solid var(--brass); }
+    .model-name { font-size: 13px; font-weight: 600; }
+    .model-meta { font-size: 11px; color: var(--muted); }
+    .model-price { font-size: 12px; font-weight: 600; white-space: nowrap; }
+
+    .viewer-stage {
+      position: relative; background: radial-gradient(circle at 50% 40%, #f6f5f1 0%, #d4d1c9 100%);
+      display: flex; flex-direction: column;
+    }
+    model-viewer {
+      width: 100%; height: 100%; min-height: 580px; --poster-color: transparent;
+    }
+    .viewer-hint {
+      position: absolute; bottom: 14px; left: 50%; transform: translateX(-50%);
+      background: rgba(24,28,32,0.75); color: #fff; font-size: 11px; padding: 5px 12px;
+      border-radius: 20px; pointer-events: none;
+    }
+
+    .spec-panel {
+      border-left: 1px solid var(--line); padding: 22px; background: #fff;
+      display: flex; flex-direction: column; justify-content: space-between;
+    }
+    .spec-badge {
+      display: inline-block; font-size: 11px; font-weight: 700; padding: 3px 8px;
+      background: var(--surface-alt); border-radius: 3px; color: var(--slate); margin-bottom: 10px;
+    }
+    .price-big { font-size: 30px; font-weight: 700; letter-spacing: -0.02em; margin: 6px 0 2px; }
+    .price-compare { font-size: 12px; color: var(--olive); font-weight: 600; margin-bottom: 18px; }
+    .spec-table { width: 100%; border-collapse: collapse; font-size: 12.5px; margin: 12px 0 18px; }
+    .spec-table td { padding: 7px 0; border-bottom: 1px solid #eeece6; }
+    .spec-table td:last-child { text-align: right; font-weight: 600; }
+    .bom-box {
+      background: #f8f7f4; border: 1px solid var(--line); border-radius: 5px;
+      padding: 12px; font-size: 11.5px; margin-bottom: 16px;
+    }
+    .bom-box h4 { font-size: 11px; text-transform: uppercase; letter-spacing: 0.08em; color: var(--muted); margin-bottom: 6px; }
+
+    /* Custom Configurator */
+    .config-grid {
+      display: grid; grid-template-columns: 380px 1fr; gap: 28px;
+      background: var(--surface); border: 1px solid var(--line); border-radius: 8px; padding: 28px;
+    }
+    .ctrl-group { margin-bottom: 18px; }
+    .ctrl-group label { display: flex; justify-content: space-between; font-size: 12px; font-weight: 600; margin-bottom: 6px; }
+    .ctrl-group input[type="range"] { width: 100%; accent-color: var(--ink); }
+    .swatches { display: flex; gap: 8px; flex-wrap: wrap; }
+    .swatch {
+      padding: 7px 12px; font-size: 12px; border: 1px solid var(--line); border-radius: 4px;
+      cursor: pointer; background: #fff; display: flex; align-items: center; gap: 7px;
+    }
+    .swatch.active { border-color: var(--ink); background: var(--surface-alt); font-weight: 600; }
+    .dot { width: 12px; height: 12px; border-radius: 2px; border: 1px solid rgba(0,0,0,0.2); }
+    .preview-canvas-wrap {
+      display: flex; flex-direction: column; justify-content: space-between; gap: 20px;
+    }
+    #configSvg {
+      width: 100%; height: 360px; background: #f8f7f4; border: 1px solid var(--line); border-radius: 6px;
+    }
+    .live-metrics {
+      display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px;
+    }
+    .metric-card {
+      background: #f8f7f4; border: 1px solid var(--line); border-radius: 6px; padding: 14px;
+    }
+    .metric-card .k { font-size: 11px; color: var(--muted); text-transform: uppercase; letter-spacing: 0.06em; }
+    .metric-card .v { font-size: 20px; font-weight: 700; margin-top: 4px; }
+
+    /* Gallery */
+    .gallery-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
+    .gal-card {
+      background: #fff; border: 1px solid var(--line); border-radius: 6px; overflow: hidden;
+    }
+    .gal-card img { width: 100%; aspect-ratio: 16/9; object-fit: cover; display: block; }
+    .gal-card .cap { padding: 14px 16px; }
+    .gal-card .cap h3 { font-size: 14px; font-weight: 600; margin-bottom: 4px; }
+    .gal-card .cap p { font-size: 12.5px; color: var(--muted); }
+
+    /* Tech Drawing */
+    .drawing-wrap {
+      background: #fff; border: 1px solid var(--line); border-radius: 8px; padding: 20px;
+    }
+    .drawing-wrap img { width: 100%; display: block; border-radius: 4px; }
+
+    footer {
+      border-top: 1px solid var(--line); padding: 32px; text-align: center;
+      font-size: 12px; color: var(--muted); margin-top: 40px;
+    }
+
+    @media (max-width: 1100px) {
+      .hero, .studio-grid, .config-grid, .gallery-grid { grid-template-columns: 1fr; }
+      .live-metrics { grid-template-columns: repeat(2, 1fr); }
+    }
+  </style>
+</head>
+<body>
+
+<header>
+  <div class="brand"><span class="brand-cube"></span> ALUMOBEL SYSTEM</div>
+  <nav>
+    <a href="#catalog3d">3D-Katalog (16)</a>
+    <a href="splat_viewer.html" style="color:var(--brass);font-weight:700;">Gaussian Splat 3D ✦</a>
+    <a href="#configurator">Live Konfigurator</a>
+    <a href="#gallery">Miljøbilder</a>
+    <a href="#spec">Teknisk Tegning</a>
+  </nav>
+</header>
+
+<section class="hero">
+  <div>
+    <div class="hero-tag">10×10 · 20×20 · 30×30 mm Ekstrudert Aluminium</div>
+    <h1>Modulær arkitektur.<br/>Bygget for å vare.</h1>
+    <p>
+      En komplett kommersiell møbelserie på tre skalerte aluminiumsprofiler og én signatur-hjørnekube.
+      Fra 10×10 skrivebordsobjekter til 20×20 oppbevaring, planteromdelere og 30×30 arbeidsbord —
+      <strong>50–65 % lavere utsalgspris enn USM Haller</strong> med 67 % bruttomargin.
+    </p>
+    <div class="btn-row">
+      <a class="btn btn-primary" href="#catalog3d">Utforsk 16 modeller i 3D</a>
+      <a class="btn btn-ghost" href="#configurator">Bygg egen modul</a>
+    </div>
+    <div class="hero-stats">
+      <div><div class="stat-val mono">16</div><div class="stat-lbl">Ferdige BIM/GLB-modeller</div></div>
+      <div><div class="stat-val mono">3</div><div class="stat-lbl">Standard kuttlengder (20×20)</div></div>
+      <div><div class="stat-val mono">68 %</div><div class="stat-lbl">Bruttomargin (serie)</div></div>
+    </div>
+  </div>
+  <div class="hero-img">
+    <img src="AluMobel_foto_stue.jpg" alt="AluMobel Hero Mediabenk og Bokhylle i nordisk stue" />
+  </div>
+</section>
+
+<!-- ======================================================================= -->
+<!-- 1. INTERACTIVE 3D CATALOG VIEWER (ALL 16 GLB MODELS)                    -->
+<!-- ======================================================================= -->
+<section id="catalog3d">
+  <h2>Interaktiv 3D-Katalog</h2>
+  <p class="subtitle">Velg hvilken som helst av de 16 modellene for å rotere i 360°, inspisere eksakt kutteliste (BOM), produksjonskostnad (COGS) og laste ned ferdig GLB/FBX-fil.</p>
+
+  <div class="studio-grid">
+    <div class="catalog-sidebar">
+      <div class="filter-bar" id="filterBar">
+        <button class="chip active" data-filter="all">Alle (16)</button>
+        <button class="chip" data-filter="20x20">20×20</button>
+        <button class="chip" data-filter="30x30">30×30</button>
+        <button class="chip" data-filter="10x10">10×10</button>
+      </div>
+      <div class="model-list" id="modelList"></div>
+    </div>
+
+    <div class="viewer-stage">
+      <model-viewer
+        id="mv"
+        src="exports/glb/03_MediaBench_Hero.glb?v=2"
+        camera-controls
+        auto-rotate
+        auto-rotate-delay="1800"
+        shadow-intensity="1.15"
+        shadow-softness="0.75"
+        tone-mapping="neutral"
+        exposure="1.05"
+        environment-image="legacy"
+        camera-orbit="32deg 70deg auto"
+      ></model-viewer>
+      <div class="viewer-hint">Dra for å rotere · Scroll for å zoome</div>
+    </div>
+
+    <div class="spec-panel" id="specPanel">
+      <div>
+        <span class="spec-badge mono" id="spSeries">20×20 mm</span>
+        <h3 id="spTitle" style="font-size:20px;font-weight:600;">03 MediaBench Hero</h3>
+        <div class="price-big mono" id="spRetail">10 990 kr</div>
+        <div class="price-compare" id="spCompare">USM Haller ca. 26 500 kr (-59 %)</div>
+
+        <table class="spec-table">
+          <tr><td>Utvendige mål</td><td class="mono" id="spDims">—</td></tr>
+          <tr><td>COGS Småserie (eks. mva)</td><td class="mono" id="spCogsSb">—</td></tr>
+          <tr><td>COGS Serie 500+ (eks. mva)</td><td class="mono" id="spCogsSer">—</td></tr>
+          <tr><td>Bruttomargin (serie)</td><td class="mono" id="spMargin">—</td></tr>
+          <tr><td>Totalt aluminium</td><td class="mono" id="spMeters">—</td></tr>
+          <tr><td>Signatur-hjørnekuber</td><td class="mono" id="spCubes">—</td></tr>
+        </table>
+
+        <div class="bom-box">
+          <h4>Profil-kutteliste (BOM)</h4>
+          <div class="mono" id="spCuts" style="color:var(--ink);">—</div>
+        </div>
+      </div>
+
+      <div class="btn-row">
+        <a class="btn btn-primary" id="dlGlb" href="#" download style="flex:1;justify-content:center;">Last ned .GLB</a>
+        <a class="btn btn-ghost" id="dlFbx" href="#" download style="flex:1;justify-content:center;">Last ned .FBX</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ======================================================================= -->
+<!-- 2. LIVE CUSTOM MODULAR CONFIGURATOR + REALTIME BOM & PRICE              -->
+<!-- ======================================================================= -->
+<section id="configurator">
+  <h2>Live Modul-Konfigurator (20×20 mm)</h2>
+  <p class="subtitle">Konfigurer din egen hylle, skjenk eller romdeler – kutteliste, produksjonskost og utsalgspris beregnes i sanntid.</p>
+
+  <div class="config-grid">
+    <div>
+      <div class="ctrl-group">
+        <label><span>Breddemoduler (à 350 mm)</span><span class="mono" id="lblCols">3 stk</span></label>
+        <input type="range" id="inCols" min="1" max="5" value="3" />
+      </div>
+      <div class="ctrl-group">
+        <label><span>Høydemoduler (à 350 mm)</span><span class="mono" id="lblRows">2 stk</span></label>
+        <input type="range" id="inRows" min="1" max="5" value="2" />
+      </div>
+      <div class="ctrl-group">
+        <label><span>Klaffedører / Skuffer</span><span class="mono" id="lblDoors">2 stk</span></label>
+        <input type="range" id="inDoors" min="0" max="10" value="2" />
+      </div>
+      <div class="ctrl-group">
+        <label><span>Integrerte plantepotter (topp)</span><span class="mono" id="lblPlants">2 stk</span></label>
+        <input type="range" id="inPlants" min="0" max="5" value="2" />
+      </div>
+
+      <div class="ctrl-group">
+        <label><span>Aluminiumsprofil</span></label>
+        <div class="swatches" id="swFrame">
+          <div class="swatch active" data-val="silver"><span class="dot" style="background:#b9bec3"></span>Sølv Matt</div>
+          <div class="swatch" data-val="black"><span class="dot" style="background:#1c1e22"></span>Sort Eloks.</div>
+          <div class="swatch" data-val="raw"><span class="dot" style="background:#9ca1a6"></span>Raw T-spor</div>
+        </div>
+      </div>
+
+      <div class="ctrl-group">
+        <label><span>Signatur-hjørnekube</span></label>
+        <div class="swatches" id="swCube">
+          <div class="swatch active" data-val="brass"><span class="dot" style="background:#b9914c"></span>Messing</div>
+          <div class="swatch" data-val="steel"><span class="dot" style="background:#888e94"></span>Stål</div>
+          <div class="swatch" data-val="black"><span class="dot" style="background:#1c1e22"></span>Sort</div>
+        </div>
+      </div>
+
+      <div class="ctrl-group">
+        <label><span>Frontfarge</span></label>
+        <div class="swatches" id="swDoor">
+          <div class="swatch active" data-val="#cfa984"><span class="dot" style="background:#cfa984"></span>Eik</div>
+          <div class="swatch" data-val="#2e4661"><span class="dot" style="background:#2e4661"></span>Skiferblå</div>
+          <div class="swatch" data-val="#495e49"><span class="dot" style="background:#495e49"></span>Oliven</div>
+          <div class="swatch" data-val="#a8482f"><span class="dot" style="background:#a8482f"></span>Terrakotta</div>
+          <div class="swatch" data-val="#e6e3dc"><span class="dot" style="background:#e6e3dc"></span>Off-white</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="preview-canvas-wrap">
+      <svg id="configSvg" viewBox="0 0 760 360"></svg>
+      <div class="live-metrics">
+        <div class="metric-card">
+          <div class="k">Utvendig mål</div>
+          <div class="v mono" id="cfDims">1130×390×796</div>
+        </div>
+        <div class="metric-card">
+          <div class="k">20×20 profil + kuber</div>
+          <div class="v mono" id="cfBom">15.4 m · 24 stk</div>
+        </div>
+        <div class="metric-card">
+          <div class="k">COGS Serie (eks. mva)</div>
+          <div class="v mono" id="cfCogs">3 890 kr</div>
+        </div>
+        <div class="metric-card" style="background:#181c20;color:#fff;">
+          <div class="k" style="color:#b08a4c;">Anb. D2C inkl. mva</div>
+          <div class="v mono" id="cfPrice">14 990 kr</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ======================================================================= -->
+<!-- 3. PHOTOREALISTIC INTERIOR GALLERY                                      -->
+<!-- ======================================================================= -->
+<section id="gallery">
+  <h2>Fotorealistiske Miljøbilder</h2>
+  <p class="subtitle">Direkte rendret 1:1 fra 3D-geometrien i Blender — klart for katalog, nettside og B2B-pitch.</p>
+
+  <div class="gallery-grid">
+    <div class="gal-card">
+      <img src="AluMobel_foto_stue.jpg" alt="Stue" />
+      <div class="cap">
+        <h3>Nordisk Stue — 20×20 Oppbevaring</h3>
+        <p>Hero Vinyl- og Mediabenk (1480 mm) med eikedør, messingkuber og perforert bakplate foran asymmetrisk bokhylle.</p>
+      </div>
+    </div>
+    <div class="gal-card">
+      <img src="AluMobel_foto_kontor.jpg" alt="Hjemmekontor" />
+      <div class="cap">
+        <h3>Studio — 30×30 Bord &amp; 10×10 Desk-serie</h3>
+        <p>Skrivebord med linoleumsplate og filt-skjerm, 3× 10×10 skrivebordsobjekter og 3-skuffers rullekontainer på hjul.</p>
+      </div>
+    </div>
+    <div class="gal-card">
+      <img src="AluMobel_foto_showroom.jpg" alt="Showroom" />
+      <div class="cap">
+        <h3>Showroom — Planter, Møtebord &amp; Akustikk</h3>
+        <p>Sort-eloksert 30×30 møtebord i eik, 16-ruters PET-filt akustikkskjerm og romdeler med 4 integrerte plantepotter.</p>
+      </div>
+    </div>
+    <div class="gal-card">
+      <img src="AluMobel_foto_soverom.jpg" alt="Soverom" />
+      <div class="cap">
+        <h3>Boutique Soverom — 20×20 Nattbord</h3>
+        <p>Kompakt 390×390 mm nattbord med skiferblå klaffedør, stål-hjørnekuber og åpen topphylle i morgenlys.</p>
+      </div>
+    </div>
+    <div class="gal-card">
+      <img src="AluMobel_foto_lounge.jpg" alt="Lounge og Vitrine" />
+      <div class="cap">
+        <h3>Galleri Lounge — Vitrine &amp; Kaffebord</h3>
+        <p>4-etasjers herdet glassvitrine kombinert med lavt 20×20 kaffebord i glass, eik og børstet messing.</p>
+      </div>
+    </div>
+    <div class="gal-card">
+      <img src="AluMobel_foto_resepsjon.jpg" alt="Resepsjon" />
+      <div class="cap">
+        <h3>Kontorlobby — Modulær Resepsjonsdisk</h3>
+        <p>2180 mm 3-seksjons resepsjonsskranke med eik, skiferblå, messingkuber og to integrerte plantepotter.</p>
+      </div>
+    </div>
+    <div class="gal-card" style="grid-column: span 3;">
+      <img src="AluMobel_foto_detalj_kube.jpg" alt="Makrodetalj hjørnekube" style="aspect-ratio: 21/9;" />
+      <div class="cap">
+        <h3>Signaturdetaljen — 20×20 mm Profil &amp; CNC Messingkube</h3>
+        <p>Perleblåst eloksert aluminium med 0,4 mm skyggefuge (Clean) og åpent T-spor (Raw), M5 sekskant-unbrakoskrue og 4 mm pulverlakkert plate rett i sporet.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ======================================================================= -->
+<!-- 4. TECHNICAL PRODUCTION SPECIFICATION                                   -->
+<!-- ======================================================================= -->
+<section id="spec">
+  <div style="display:flex;justify-content:space-between;align-items:flex-end;flex-wrap:wrap;gap:16px;margin-bottom:24px;">
+    <div>
+      <h2>Teknisk Produksjonstegning (AM-2020-SPEC-01)</h2>
+      <p class="subtitle" style="margin-bottom:0;">Ekstruderingssnitt for 20×20 mm profil og 5-akset CNC / trykkstøpt signatur-hjørnekube med toleranser.</p>
+    </div>
+    <div class="btn-row">
+      <a class="btn btn-primary" href="technical_drawing_2020.svg" download>Last ned Tegning (.SVG)</a>
+      <a class="btn btn-ghost" href="prismodell_og_kalkyle.csv" download>Last ned Priskalkyle (.CSV)</a>
+      <a class="btn btn-ghost" href="complete_catalog_bom.json" download>Last ned BOM (.JSON)</a>
+    </div>
+  </div>
+  <div class="drawing-wrap">
+    <img src="technical_drawing_2020.svg" alt="Teknisk produksjonstegning 20x20 mm profil og hjørnekube" />
+  </div>
+</section>
+
+<footer>
+  ALUMOBEL MODULAR SYSTEM · Generert direkte fra parametrisk Blender Asset Library (`10×10`, `20×20`, `30×30 mm`)
+</footer>
+
+<script>
+const CATALOG = [
+  { id:"01_Nightstand_Clean",        file:"01_Nightstand_Clean.glb",        fbx:"01_Nightstand_Clean.fbx",        series:"20x20", dims:"390 × 390 × 621 mm",  sb:3506,  ser:1902, retail:7490,  usm:10500, gm:68, m:6.3,  cubes:12, cuts:"4×175 mm, 16×350 mm" },
+  { id:"02_Mobile_Pedestal",         file:"02_Mobile_Pedestal_Casters.glb", fbx:"02_Mobile_Pedestal_Casters.fbx", series:"20x20", dims:"390 × 390 × 667 mm",  sb:5968,  ser:3256, retail:12490, usm:13900, gm:67, m:7.7,  cubes:16, cuts:"12×175 mm, 16×350 mm" },
+  { id:"03_MediaBench_Hero",         file:"03_MediaBench_Hero.glb",         fbx:"03_MediaBench_Hero.fbx",         series:"20x20", dims:"1480 × 390 × 426 mm", sb:5311,  ser:2894, retail:10990, usm:26500, gm:67, m:11.2, cubes:16, cuts:"24×350 mm, 4×700 mm" },
+  { id:"04_SideTable_RawStudio",     file:"04_SideTable_RawStudio.glb",     fbx:"04_SideTable_RawStudio.fbx",     series:"20x20", dims:"390 × 390 × 621 mm",  sb:2500,  ser:1347, retail:4990,  usm:9800,  gm:66, m:6.3,  cubes:12, cuts:"4×175 mm, 16×350 mm" },
+  { id:"05_Plant_Credenza",          file:"05_Plant_Credenza.glb",          fbx:"05_Plant_Credenza.fbx",          series:"20x20", dims:"1110 × 390 × 796 mm", sb:7519,  ser:4124, retail:15990, usm:34000, gm:68, m:13.65,cubes:18, cuts:"27×350 mm, 6×700 mm" },
+  { id:"06_Display_Vitrine",         file:"06_Display_Vitrine.glb",         fbx:"06_Display_Vitrine.fbx",         series:"20x20", dims:"740 × 390 × 1536 mm", sb:7292,  ser:3980, retail:15490, usm:32000, gm:68, m:16.1, cubes:20, cuts:"26×350 mm, 10×700 mm" },
+  { id:"07_Architectural_Bookshelf", file:"07_Architectural_Bookshelf.glb", fbx:"07_Architectural_Bookshelf.fbx", series:"20x20", dims:"1830 × 390 × 1536 mm",sb:13870, ser:7608, retail:29490, usm:56000, gm:68, m:35.7, cubes:40, cuts:"62×350 mm, 20×700 mm" },
+  { id:"08_Plant_RoomDivider",       file:"08_Plant_RoomDivider_Black.glb", fbx:"08_Plant_RoomDivider_Black.fbx", series:"20x20", dims:"1480 × 390 × 1166 mm",sb:10384, ser:5703, retail:21990, usm:48000, gm:68, m:25.2, cubes:32, cuts:"56×350 mm, 8×700 mm" },
+  { id:"09_Workstation_Desk_3030",   file:"09_Workstation_Desk_3030.glb",   fbx:"09_Workstation_Desk_3030.fbx",   series:"30x30", dims:"1500 × 750 × 740 mm", sb:3532,  ser:2061, retail:7990,  usm:22500, gm:68, m:6.93, cubes:4,  cuts:"4×668 mm, 2×690 mm, 2×1440 mm" },
+  { id:"10_Coffee_Table_2020",       file:"10_Coffee_Table_2020.glb",       fbx:"10_Coffee_Table_2020.fbx",       series:"20x20", dims:"1050 × 680 × 400 mm", sb:3248,  ser:1872, retail:7490,  usm:14500, gm:69, m:7.95, cubes:8,  cuts:"4×338 mm, 4×640 mm, 4×1010 mm" },
+  { id:"11_Meeting_Table_3030",      file:"11_Meeting_Table_3030.glb",      fbx:"11_Meeting_Table_3030.fbx",      series:"30x30", dims:"2000 × 920 × 740 mm", sb:3780,  ser:2209, retail:8490,  usm:28500, gm:67, m:8.27, cubes:4,  cuts:"4×668 mm, 2×860 mm, 2×1940 mm" },
+  { id:"12_Reception_Desk",          file:"12_Reception_Desk_Modular.glb",  fbx:"12_Reception_Desk_Modular.fbx",  series:"20x20", dims:"2180 × 390 × 1166 mm",sb:10648, ser:5833, retail:22490, usm:68000, gm:68, m:30.8, cubes:32, cuts:"40×350 mm, 24×700 mm" },
+  { id:"12B_Acoustic_Screen",        file:"12B_Acoustic_Privacy_Screen.glb",fbx:"12B_Acoustic_Privacy_Screen.fbx",series:"20x20", dims:"1500 × 380 × 1545 mm",sb:6510,  ser:3387, retail:12990, usm:29000, gm:67, m:14.0, cubes:25, cuts:"40×350 mm" },
+  { id:"13_Desk_MonitorStand_1010",  file:"13_Desk_MonitorStand_1010.glb",  fbx:"13_Desk_MonitorStand_1010.fbx",  series:"10x10", dims:"520 × 240 × 114 mm",  sb:706,   ser:365,  retail:1390,  usm:3200,  gm:67, m:3.26, cubes:8,  cuts:"4×95 mm, 4×220 mm, 4×500 mm" },
+  { id:"14_Desk_Organizer_1010",     file:"14_Desk_Organizer_1010.glb",     fbx:"14_Desk_Organizer_1010.fbx",     series:"10x10", dims:"270 × 179 × 160 mm",  sb:1402,  ser:710,  retail:2790,  usm:2900,  gm:68, m:3.66, cubes:18, cuts:"12×65 mm, 12×120 mm, 9×160 mm" },
+  { id:"15_Desk_BookStand_1010",     file:"15_Desk_BookStand_1010.glb",     fbx:"15_Desk_BookStand_1010.fbx",     series:"10x10", dims:"279 × 199 × 210 mm",  sb:788,   ser:407,  retail:1590,  usm:2400,  gm:68, m:2.52, cubes:8,  cuts:"4×180 mm, 4×190 mm, 4×260 mm" }
+];
+
+const fmt = n => n.toString().replace(/\B(?=(\d{3})+(?!\d))/g, " ");
+let activeId = "03_MediaBench_Hero";
+let activeFilter = "all";
+
+function renderList() {
+  const list = document.getElementById("modelList");
+  list.innerHTML = "";
+  CATALOG.filter(m => activeFilter === "all" || m.series === activeFilter).forEach(m => {
+    const el = document.createElement("div");
+    el.className = "model-item" + (m.id === activeId ? " active" : "");
+    el.innerHTML = `
+      <div>
+        <div class="model-name">${m.id.replace(/_/g, " ")}</div>
+        <div class="model-meta mono">${m.series} · ${m.dims}</div>
+      </div>
+      <div class="model-price mono">${fmt(m.retail)} kr</div>`;
+    el.onclick = () => selectModel(m.id);
+    list.appendChild(el);
+  });
+}
+
+function selectModel(id) {
+  activeId = id;
+  const m = CATALOG.find(x => x.id === id);
+  if (!m) return;
+  document.getElementById("mv").src = "exports/glb/" + m.file + "?v=2";
+  document.getElementById("spSeries").textContent = m.series + " mm serie";
+  document.getElementById("spTitle").textContent = m.id.replace(/_/g, " ");
+  document.getElementById("spRetail").textContent = fmt(m.retail) + " kr";
+  const sav = Math.round((1 - m.retail / m.usm) * 100);
+  document.getElementById("spCompare").textContent = `USM Haller ca. ${fmt(m.usm)} kr (-${sav} %)`;
+  document.getElementById("spDims").textContent = m.dims;
+  document.getElementById("spCogsSb").textContent = fmt(m.sb) + " kr";
+  document.getElementById("spCogsSer").textContent = fmt(m.ser) + " kr";
+  document.getElementById("spMargin").textContent = m.gm + " %";
+  document.getElementById("spMeters").textContent = m.m + " m";
+  document.getElementById("spCubes").textContent = m.cubes + " stk";
+  document.getElementById("spCuts").textContent = m.cuts;
+  document.getElementById("dlGlb").href = "exports/glb/" + m.file;
+  document.getElementById("dlFbx").href = "exports/fbx/" + m.fbx;
+  renderList();
+}
+
+document.querySelectorAll("#filterBar .chip").forEach(btn => {
+  btn.onclick = () => {
+    document.querySelectorAll("#filterBar .chip").forEach(b => b.classList.remove("active"));
+    btn.classList.add("active");
+    activeFilter = btn.dataset.filter;
+    renderList();
+  };
+});
+
+// =========================================================================
+// LIVE MODULAR CONFIGURATOR LOGIC
+// =========================================================================
+const cfg = { cols: 3, rows: 2, doors: 2, plants: 2, frame: "silver", cube: "brass", doorColor: "#cfa984" };
+
+function bindSwatches(id, key) {
+  document.querySelectorAll(`#${id} .swatch`).forEach(el => {
+    el.onclick = () => {
+      document.querySelectorAll(`#${id} .swatch`).forEach(x => x.classList.remove("active"));
+      el.classList.add("active");
+      cfg[key] = el.dataset.val;
+      updateConfigurator();
+    };
+  });
+}
+bindSwatches("swFrame", "frame");
+bindSwatches("swCube", "cube");
+bindSwatches("swDoor", "doorColor");
+
+["inCols", "inRows", "inDoors", "inPlants"].forEach(id => {
+  document.getElementById(id).oninput = e => {
+    const v = parseInt(e.target.value, 10);
+    if (id === "inCols") cfg.cols = v;
+    if (id === "inRows") cfg.rows = v;
+    if (id === "inDoors") cfg.doors = v;
+    if (id === "inPlants") cfg.plants = v;
+    updateConfigurator();
+  };
+});
+
+function updateConfigurator() {
+  const maxCells = cfg.cols * cfg.rows;
+  if (cfg.doors > maxCells) cfg.doors = maxCells;
+  if (cfg.plants > cfg.cols) cfg.plants = cfg.cols;
+
+  document.getElementById("inDoors").max = maxCells;
+  document.getElementById("inDoors").value = cfg.doors;
+  document.getElementById("inPlants").max = cfg.cols;
+  document.getElementById("inPlants").value = cfg.plants;
+
+  document.getElementById("lblCols").textContent = cfg.cols + " stk";
+  document.getElementById("lblRows").textContent = cfg.rows + " stk";
+  document.getElementById("lblDoors").textContent = cfg.doors + " stk";
+  document.getElementById("lblPlants").textContent = cfg.plants + " stk";
+
+  // Exact BOM math for 20x20 grid (350 mm clear modules)
+  const W = cfg.cols * 370 + 20;
+  const D = 390;
+  const H = cfg.rows * 370 + 20 + 36;
+  const cubes = (cfg.cols + 1) * (cfg.rows + 1) * 2;
+  const beamsX = cfg.cols * (cfg.rows + 1) * 2;
+  const beamsZ = (cfg.cols + 1) * cfg.rows * 2;
+  const beamsY = (cfg.cols + 1) * (cfg.rows + 1);
+  const totalBeams = beamsX + beamsZ + beamsY;
+  const meters = +(totalBeams * 0.35).toFixed(2);
+  const basePanels = cfg.cols * (cfg.rows + 1) + cfg.rows * 2 + cfg.cols * cfg.rows; // shelves + sides + backs
+
+  const cogsSer = Math.round(
+    meters * 68 + cubes * 22 + basePanels * 95 + cfg.doors * 270 + cfg.plants * 290 + (cfg.cols + 1) * 2 * 35 + 145
+  );
+  const retail = Math.round((cogsSer * 3.1 * 1.25) / 500) * 500 - 10;
+
+  document.getElementById("cfDims").textContent = `${W}×${D}×${H}`;
+  document.getElementById("cfBom").textContent = `${meters} m · ${cubes} kuber`;
+  document.getElementById("cfCogs").textContent = fmt(cogsSer) + " kr";
+  document.getElementById("cfPrice").textContent = fmt(retail) + " kr";
+
+  // Render crisp architectural SVG elevation
+  const svg = document.getElementById("configSvg");
+  const frameHex = cfg.frame === "black" ? "#22262b" : (cfg.frame === "raw" ? "#9aa0a6" : "#c6cbd0");
+  const cubeHex  = cfg.cube === "brass" ? "#b9914c" : (cfg.cube === "black" ? "#1d2024" : "#80868d");
+  const cell = Math.min(58, Math.floor(245 / Math.max(cfg.rows, 1)), Math.floor(620 / Math.max(cfg.cols, 1)));
+  const p = Math.max(5, Math.round(cell * 0.095));
+  const totalW = cfg.cols * (cell + p) + p;
+  const totalH = cfg.rows * (cell + p) + p;
+  const x0 = (760 - totalW) / 2;
+  const y0 = 325 - totalH;
+
+  let s = `<line x1="60" y1="336" x2="700" y2="336" stroke="#d8d5cd" stroke-width="1.5"/>`;
+
+  // Plants on top
+  for (let c = 0; c < cfg.plants; c++) {
+    const px = x0 + p + c * (cell + p) + cell / 2;
+    const py = y0;
+    s += `<rect x="${px - cell*0.22}" y="${py + p}" width="${cell*0.44}" height="${cell*0.32}" rx="3" fill="#2e3236"/>`;
+    s += `<ellipse cx="${px - 10}" cy="${py - 14}" rx="11" ry="6" transform="rotate(-28 ${px-10} ${py-14})" fill="#4b6b4c"/>`;
+    s += `<ellipse cx="${px + 10}" cy="${py - 18}" rx="12" ry="6" transform="rotate(24 ${px+10} ${py-18})" fill="#3b593c"/>`;
+    s += `<ellipse cx="${px}" cy="${py - 26}" rx="9" ry="5" transform="rotate(-8 ${px} ${py-26})" fill="#5c7e5d"/>`;
+  }
+
+  // Cells & doors (fill bottom-up)
+  let doorsLeft = cfg.doors;
+  for (let r = cfg.rows - 1; r >= 0; r--) {
+    for (let c = 0; c < cfg.cols; c++) {
+      const cx = x0 + p + c * (cell + p);
+      const cy = y0 + p + r * (cell + p);
+      if (doorsLeft > 0) {
+        s += `<rect x="${cx + 1.5}" y="${cy + 1.5}" width="${cell - 3}" height="${cell - 3}" rx="1.5" fill="${cfg.doorColor}" stroke="rgba(0,0,0,0.12)"/>`;
+        s += `<rect x="${cx + cell*0.36}" y="${cy + 6}" width="${cell*0.28}" height="3" rx="1" fill="${cubeHex}"/>`;
+        doorsLeft--;
+      } else {
+        s += `<rect x="${cx}" y="${cy}" width="${cell}" height="${cell}" fill="#eceae4" opacity="0.65"/>`;
+      }
+    }
+  }
+
+  // Horizontal & vertical beams
+  for (let r = 0; r <= cfg.rows; r++) {
+    const ry = y0 + r * (cell + p);
+    s += `<rect x="${x0}" y="${ry}" width="${totalW}" height="${p}" fill="${frameHex}" stroke="rgba(0,0,0,0.15)" stroke-width="0.6"/>`;
+  }
+  for (let c = 0; c <= cfg.cols; c++) {
+    const cx = x0 + c * (cell + p);
+    s += `<rect x="${cx}" y="${y0}" width="${p}" height="${totalH}" fill="${frameHex}" stroke="rgba(0,0,0,0.15)" stroke-width="0.6"/>`;
+    // Leveling feet
+    s += `<rect x="${cx + p*0.2}" y="${y0 + totalH}" width="${p*0.6}" height="8" fill="${cubeHex}"/>`;
+    s += `<rect x="${cx - 1}" y="${y0 + totalH + 7}" width="${p + 2}" height="4" rx="1" fill="#222"/>`;
+  }
+
+  // Signature corner cubes
+  for (let r = 0; r <= cfg.rows; r++) {
+    for (let c = 0; c <= cfg.cols; c++) {
+      const cx = x0 + c * (cell + p);
+      const ry = y0 + r * (cell + p);
+      s += `<rect x="${cx}" y="${ry}" width="${p}" height="${p}" rx="1" fill="${cubeHex}" stroke="rgba(0,0,0,0.22)" stroke-width="0.6"/>`;
+    }
+  }
+
+  svg.innerHTML = s;
+}
+
+selectModel("03_MediaBench_Hero");
+updateConfigurator();
+</script>
+</body>
+</html>

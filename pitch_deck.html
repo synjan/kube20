@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="no">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ALUMOBEL — Investor &amp; Forhandler Pitch Deck (2026)</title>
+  <style>
+    :root {
+      --bg: #f4f3ef; --ink: #181c20; --muted: #5a646e; --line: #d6d3cb; --brass: #b08a4c; --olive: #354c37;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body { font-family: -apple-system, BlinkMacSystemFont, "Inter", sans-serif; background: #1e2227; color: var(--ink); }
+    .mono { font-family: "SF Mono", "JetBrains Mono", ui-monospace, monospace; }
+
+    .toolbar {
+      position: fixed; top: 14px; right: 20px; z-index: 100; display: flex; gap: 10px;
+    }
+    .tbtn {
+      background: #fff; color: var(--ink); border: 1px solid var(--line); padding: 8px 14px;
+      border-radius: 5px; font-size: 12px; font-weight: 600; cursor: pointer; text-decoration: none;
+      box-shadow: 0 6px 20px rgba(0,0,0,0.2);
+    }
+    .tbtn.dark { background: var(--brass); color: #fff; border-color: var(--brass); }
+
+    .slide {
+      width: 1280px; height: 720px; margin: 28px auto; background: var(--bg);
+      position: relative; overflow: hidden; padding: 54px 64px;
+      box-shadow: 0 24px 64px rgba(0,0,0,0.45);
+      display: flex; flex-direction: column; justify-content: space-between;
+      page-break-after: always;
+    }
+    .slide.dark { background: #15181c; color: #f5f4f0; }
+    .slide.dark .muted { color: #a0a8b0; }
+    .eyebrow { font-size: 11px; letter-spacing: 0.16em; text-transform: uppercase; color: var(--brass); font-weight: 700; margin-bottom: 10px; }
+    h1 { font-size: 52px; font-weight: 600; letter-spacing: -0.03em; line-height: 1.06; }
+    h2 { font-size: 34px; font-weight: 600; letter-spacing: -0.02em; line-height: 1.12; margin-bottom: 14px; }
+    .muted { color: var(--muted); font-size: 15.5px; line-height: 1.55; }
+    .grid2 { display: grid; grid-template-columns: 1fr 1.15fr; gap: 44px; align-items: center; flex: 1; }
+    .grid3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 22px; margin-top: 22px; }
+    .card { background: #fff; border: 1px solid var(--line); border-radius: 6px; padding: 22px; }
+    .slide.dark .card { background: #1e2329; border-color: #2e343d; }
+    .kpi { font-size: 38px; font-weight: 700; color: var(--brass); margin-bottom: 4px; }
+    .img-frame { width: 100%; border-radius: 6px; overflow: hidden; border: 1px solid var(--line); }
+    .img-frame img { width: 100%; display: block; object-fit: cover; }
+    table { width: 100%; border-collapse: collapse; font-size: 13px; margin-top: 16px; background: #fff; border: 1px solid var(--line); }
+    th, td { padding: 10px 14px; text-align: left; border-bottom: 1px solid #eceae4; }
+    th { background: #eae8e1; font-size: 11px; text-transform: uppercase; letter-spacing: 0.08em; color: var(--muted); }
+    .foot { display: flex; justify-content: space-between; font-size: 11px; color: var(--muted); border-top: 1px solid var(--line); padding-top: 12px; }
+    .slide.dark .foot { border-color: #2e343d; }
+
+    @media print {
+      body { background: #fff; }
+      .toolbar { display: none; }
+      .slide { margin: 0; box-shadow: none; width: 100%; height: 100vh; }
+    }
+  </style>
+</head>
+<body>
+
+<div class="toolbar">
+  <a class="tbtn" href="shop.html">← Nettbutikk</a>
+  <button class="tbtn dark" onclick="window.print()">Eksporter til PDF (Cmd+P)</button>
+</div>
+
+<!-- SLIDE 1: COVER -->
+<div class="slide dark">
+  <div class="eyebrow mono">ALUMOBEL MODULAR SYSTEM · PITCH DECK 2026</div>
+  <div class="grid2">
+    <div>
+      <h1>Arkitektoniske modulmøbler.<br/><span style="color:var(--brass);">Halve prisen. Dobbel fleksibilitet.</span></h1>
+      <p class="muted" style="margin-top:22px;">
+        Et nytt skandinavisk møbelsystem bygget på tre skalerte aluminiumsprofiler (10×10, 20×20 og 30×30 mm) og én patentérbar signatur-hjørnekube.
+      </p>
+    </div>
+    <div class="img-frame" style="border-color:#2e343d;">
+      <img src="AluMobel_foto_stue.jpg" alt="AluMobel Hero" />
+    </div>
+  </div>
+  <div class="foot mono"><span>ALUMOBEL AS (KONSEPT)</span><span>01 / 06</span></div>
+</div>
+
+<!-- SLIDE 2: PROBLEMET & MULIGHETEN -->
+<div class="slide">
+  <div>
+    <div class="eyebrow mono">MARKEDSGAPET</div>
+    <h2>USM Haller eier drømmen — men priser ut 95 % av markedet</h2>
+    <p class="muted">Etterspørselen etter modulære metallmøbler eksploderer både i privatmarkedet (vinylbenker, hjemmekontor, barnerom) og B2B-prosjekter. Samtidig koster en enkel USM-mediabenk 26 500–40 000 kr, har 6–8 ukers leveringstid og kan ikke flatepakkes enkelt.</p>
+  </div>
+  <div class="grid3">
+    <div class="card">
+      <div class="kpi mono">-55 %</div>
+      <h3 style="margin-bottom:6px;">Lavere pris til kunde</h3>
+      <p class="muted" style="font-size:13.5px;">Ekstruderte 20×20 aluminiumsprofiler og standardiserte kuttlengder (175 / 350 / 700 mm) kutter produksjonskost drastisk.</p>
+    </div>
+    <div class="card">
+      <div class="kpi mono">2 i 1</div>
+      <h3 style="margin-bottom:6px;">Fylt spor vs. Åpent T-spor</h3>
+      <p class="muted" style="font-size:13.5px;">Én teknisk plattform leverer både sømløs <em>Clean</em>-estetikk (klikkbar dekklist) og rå <em>Studio</em>-funksjon (klips tilbehør rett i T-sporet).</p>
+    </div>
+    <div class="card">
+      <div class="kpi mono">100 %</div>
+      <h3 style="margin-bottom:6px;">Flatpakket &amp; sirkulært</h3>
+      <p class="muted" style="font-size:13.5px;">Sendes i flate pakker med én unbrakonøkkel. Kunden kan bygge om et barneromsmøbel til et hjemmekontor 10 år senere.</p>
+    </div>
+  </div>
+  <div class="foot mono"><span>ALUMOBEL · MARKEDSPOSISJONERING</span><span>02 / 06</span></div>
+</div>
+
+<!-- SLIDE 3: SIGNATURDETALJEN -->
+<div class="slide">
+  <div class="grid2">
+    <div>
+      <div class="eyebrow mono">PRODUKT-DNA &amp; BESKYTTELSE</div>
+      <h2>Signatur-hjørnekuben (20×20×20 mm)</h2>
+      <p class="muted" style="margin-bottom:18px;">
+        I stedet for å kopiere USM sine runde rør og kuler, eier AluMobel et helt eget, skarpt arkitektonisk formspråk:
+      </p>
+      <ul style="padding-left:18px;font-size:14.5px;line-height:1.9;color:var(--ink);">
+        <li><strong>6-veis symmetrisk CNC-kube</strong> i børstet messing, perleblåst stål eller sort aluminium (R1,6 mm radius).</li>
+        <li><strong>Kun 3 standard kuttlengder</strong> (`175 / 350 / 700 mm`) dekker 90 % av hele 20×20-katalogen.</li>
+        <li><strong>4 mm plater rett i sporet</strong> med lyddempende gummipakning — null sveising, maksimal stivhet.</li>
+      </ul>
+    </div>
+    <div class="img-frame">
+      <img src="AluMobel_foto_detalj_kube.jpg" alt="Makrodetalj" />
+    </div>
+  </div>
+  <div class="foot mono"><span>ALUMOBEL · KONSTRUKSJON &amp; IP</span><span>03 / 06</span></div>
+</div>
+
+<!-- SLIDE 4: KOMPLETT KOLLEKSJON -->
+<div class="slide">
+  <div>
+    <div class="eyebrow mono">18+ FERDIGE PRODUKTER · 3 PROFILSERIER</div>
+    <h2>Fra 10×10 skrivebordsobjekter til komplette kontorlandskap</h2>
+  </div>
+  <div class="grid3" style="margin-top:10px;">
+    <div class="img-frame"><img src="AluMobel_foto_media_raw.jpg" style="height:210px;" /><div style="padding:10px;background:#fff;font-size:12px;"><strong>Living &amp; Media (20×20)</strong><br><span class="muted" style="font-size:11.5px;">Vinylbenker, vitriner, barvogn &amp; entrébenk</span></div></div>
+    <div class="img-frame"><img src="AluMobel_foto_barnerom.jpg" style="height:210px;" /><div style="padding:10px;background:#fff;font-size:12px;"><strong>Kid's Room (20×20)</strong><br><span class="muted" style="font-size:11.5px;">Modulhyller, trillekasser &amp; studiehjørne</span></div></div>
+    <div class="img-frame"><img src="AluMobel_foto_showroom.jpg" style="height:210px;" /><div style="padding:10px;background:#fff;font-size:12px;"><strong>Kontor &amp; Prosjekt (20×20 + 30×30)</strong><br><span class="muted" style="font-size:11.5px;">Planteromdeler, møtebord, akustikk &amp; resepsjon</span></div></div>
+  </div>
+  <div class="grid3" style="margin-top:16px;">
+    <div class="img-frame"><img src="AluMobel_foto_desk1010_makro.jpg" style="height:175px;" /><div style="padding:8px 10px;background:#fff;font-size:11.5px;"><strong>10×10 Desk Series</strong> — Lavterskel inngangsprodukter (1 390–2 790 kr)</div></div>
+    <div class="img-frame"><img src="AluMobel_foto_homeoffice_clean.jpg" style="height:175px;" /><div style="padding:8px 10px;background:#fff;font-size:11.5px;"><strong>Home Office Wall Desk</strong> — Integrert skrivebord i 20×20-systemet</div></div>
+    <div class="img-frame"><img src="AluMobel_foto_resepsjon.jpg" style="height:175px;" /><div style="padding:8px 10px;background:#fff;font-size:11.5px;"><strong>B2B Resepsjon &amp; BIM</strong> — Alle modeller klare som GLB, FBX &amp; 3DGS</div></div>
+  </div>
+  <div class="foot mono"><span>ALUMOBEL · PRODUKTKATALOG</span><span>04 / 06</span></div>
+</div>
+
+<!-- SLIDE 5: ØKONOMI & MARGINER -->
+<div class="slide">
+  <div>
+    <div class="eyebrow mono">UNIT ECONOMICS (NOK)</div>
+    <h2>67–69 % bruttomargin i serieproduksjon — 50–65 % under USM</h2>
+  </div>
+  <table>
+    <thead>
+      <tr><th>Modell</th><th>Profil</th><th>COGS Småserie</th><th>COGS Serie (500+)</th><th>Utsalg D2C (inkl. mva)</th><th>Margin</th><th>USM ca. pris</th></tr>
+    </thead>
+    <tbody class="mono">
+      <tr><td><strong>Monitorstativ 10×10</strong></td><td>10×10</td><td>706 kr</td><td>365 kr</td><td><strong>1 390 kr</strong></td><td>67 %</td><td>~3 200 kr</td></tr>
+      <tr><td><strong>Nattbord Clean 390</strong></td><td>20×20</td><td>3 506 kr</td><td>1 902 kr</td><td><strong>7 490 kr</strong></td><td>68 %</td><td>~10 500 kr</td></tr>
+      <tr><td><strong>Hero Mediabenk 1480</strong></td><td>20×20</td><td>5 311 kr</td><td>2 894 kr</td><td><strong>10 990 kr</strong></td><td>67 %</td><td>~26 500 kr</td></tr>
+      <tr><td><strong>Skrivebord Studio 1500</strong></td><td>30×30</td><td>3 532 kr</td><td>2 061 kr</td><td><strong>7 990 kr</strong></td><td>68 %</td><td>~22 500 kr</td></tr>
+      <tr><td><strong>Planteromdeler 1480</strong></td><td>20×20</td><td>10 384 kr</td><td>5 703 kr</td><td><strong>21 990 kr</strong></td><td>68 %</td><td>~48 000 kr</td></tr>
+      <tr><td><strong>Resepsjonsdisk 2180</strong></td><td>20×20</td><td>10 648 kr</td><td>5 833 kr</td><td><strong>22 490 kr</strong></td><td>68 %</td><td>~68 000 kr</td></tr>
+    </tbody>
+  </table>
+  <div class="grid3" style="margin-top:18px;">
+    <div class="card"><div class="mono" style="font-size:12px;color:var(--muted);">PROTOTYPE-BUDSJETT (3 STK)</div><div style="font-size:24px;font-weight:700;margin-top:4px;">~11 400 kr</div></div>
+    <div class="card"><div class="mono" style="font-size:12px;color:var(--muted);">EGEN EKSTRUDERINGSMATRISE</div><div style="font-size:24px;font-weight:700;margin-top:4px;">55–90 000 kr</div></div>
+    <div class="card"><div class="mono" style="font-size:12px;color:var(--muted);">DIGITAL 3D-KONFIGURATOR</div><div style="font-size:24px;font-weight:700;margin-top:4px;color:var(--olive);">Allerede bygget ✓</div></div>
+  </div>
+  <div class="foot mono"><span>ALUMOBEL · FINANSIELL MODELL</span><span>05 / 06</span></div>
+</div>
+
+<!-- SLIDE 6: VEIEN VIDERE -->
+<div class="slide dark">
+  <div>
+    <div class="eyebrow mono">ROADMAP · NESTE 90 DAGER</div>
+    <h2>Fra digital tvilling til første fysiske salg på 90 dager</h2>
+  </div>
+  <div class="grid3">
+    <div class="card">
+      <div class="eyebrow mono">DAG 1–21 · FYSISK PROTOTYPE</div>
+      <h3 style="margin-bottom:8px;">Bestill &amp; bygg 3 prototyper</h3>
+      <p class="muted" style="font-size:13.5px;">Last opp ferdige STL-filer til CNC (40 messing/alu-kuber), bestill kappede 20×20-profiler og test Prototype 0, Nattbord og Hero Mediabenk fysisk.</p>
+    </div>
+    <div class="card">
+      <div class="eyebrow mono">DAG 22–50 · FORHÅNDSSALG</div>
+      <h3 style="margin-bottom:8px;">Lanser MVP-nettbutikk</h3>
+      <p class="muted" style="font-size:13.5px;">Publiser nettbutikken med live 3D-konfigurator, ekte foto av prototypene og forhåndssalg av første batch (25–50 møbler) for å finansiere egne verktøy.</p>
+    </div>
+    <div class="card">
+      <div class="eyebrow mono">DAG 51–90 · SERIE &amp; B2B</div>
+      <h3 style="margin-bottom:8px;">Egen matrise &amp; arkitekter</h3>
+      <p class="muted" style="font-size:13.5px;">Distribuér ferdige BIM/FBX/GLB-pakker til norske interiørarkitekter for kontorprosjekter (planteromdeler, akustikk, resepsjon og møtebord).</p>
+    </div>
+  </div>
+  <div class="foot mono"><span>ALUMOBEL · KONTAKT &amp; NESTE STEG</span><span>06 / 06</span></div>
+</div>
+
+</body>
+</html>

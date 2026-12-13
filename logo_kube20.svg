@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 80" width="360" height="80">
+  <!-- Architectural 20x20 Profile Cross-Section + Brass Signature Cube Mark -->
+  <g transform="translate(10, 10)">
+    <!-- Outer 20x20 square frame with 4 T-slot notches -->
+    <rect x="0" y="0" width="60" height="60" rx="6" fill="#181c20"/>
+    <!-- 4 T-slot channels in negative space -->
+    <rect x="24" y="0" width="12" height="15" fill="#f5f4f0"/>
+    <rect x="24" y="45" width="12" height="15" fill="#f5f4f0"/>
+    <rect x="0" y="24" width="15" height="12" fill="#f5f4f0"/>
+    <rect x="45" y="24" width="15" height="12" fill="#f5f4f0"/>
+    <!-- Signature Brass Center Cube -->
+    <rect x="21" y="21" width="18" height="18" rx="2.5" fill="#b08a4c"/>
+    <circle cx="30" cy="30" r="3.2" fill="#181c20"/>
+  </g>
+  <!-- Wordmark -->
+  <text x="90" y="46" font-family="-apple-system, BlinkMacSystemFont, 'Inter', 'Helvetica Neue', sans-serif" font-size="34" font-weight="700" letter-spacing="6" fill="#181c20">KUBE<tspan fill="#b08a4c">20</tspan></text>
+  <text x="92" y="64" font-family="'SF Mono', ui-monospace, monospace" font-size="9.5" letter-spacing="2.8" fill="#5a646e">MODULAR ALUMINIUM ARCHITECTURE</text>
+</svg>

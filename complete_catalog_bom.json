@@ -1,0 +1,301 @@
+{
+  "01_Nightstand_Clean": {
+    "outer_mm": "390 x 390 x 621 mm",
+    "finish": "Clean (snap-cover)",
+    "frame_material": "alu_anodized",
+    "corner_cubes_20mm": 12,
+    "base": "4x feet",
+    "profiles_20x20_mm": {
+      "175": 4,
+      "350": 16
+    },
+    "total_profile_meters": 6.3,
+    "panels_and_fronts": {
+      "Horisontal plate 350x350 (panel_white)": 3,
+      "Sideplate 350x350 (panel_white)": 2,
+      "Bakplate 350x350 (panel_white)": 1,
+      "Klaffedør 350x350 (panel_slate)": 1,
+      "Bakplate 350x175 (panel_white)": 1
+    }
+  },
+  "02_Mobile_Pedestal": {
+    "outer_mm": "390 x 390 x 667 mm",
+    "finish": "Clean (snap-cover)",
+    "frame_material": "alu_anodized",
+    "corner_cubes_20mm": 16,
+    "base": "4x casters",
+    "profiles_20x20_mm": {
+      "175": 12,
+      "350": 16
+    },
+    "total_profile_meters": 7.7,
+    "panels_and_fronts": {
+      "Horisontal plate 350x350 (panel_white)": 4,
+      "Sideplate 350x175 (panel_white)": 6,
+      "Bakplate 350x175 (panel_white)": 3,
+      "Skuffemodul 350x175 (panel_charcoal)": 1,
+      "Skuffemodul 350x175 (panel_white)": 2
+    }
+  },
+  "03_MediaBench_Hero": {
+    "outer_mm": "1480 x 390 x 426 mm",
+    "finish": "Clean (snap-cover)",
+    "frame_material": "alu_anodized",
+    "corner_cubes_20mm": 16,
+    "base": "8x feet",
+    "profiles_20x20_mm": {
+      "350": 24,
+      "700": 4
+    },
+    "total_profile_meters": 11.2,
+    "panels_and_fronts": {
+      "Horisontal plate 350x350 (panel_white)": 4,
+      "Sideplate 350x350 (panel_white)": 4,
+      "Bakplate 350x350 (panel_olive)": 1,
+      "Horisontal plate 700x350 (panel_white)": 2,
+      "Bakplate 700x350 (panel_white)": 1,
+      "Klaffedør 700x350 (panel_oak)": 1,
+      "Bakplate 350x350 (panel_perf)": 1
+    }
+  },
+  "04_SideTable_RawStudio": {
+    "outer_mm": "390 x 390 x 621 mm",
+    "finish": "Raw (open T-slot)",
+    "frame_material": "alu_raw",
+    "corner_cubes_20mm": 12,
+    "base": "4x feet",
+    "profiles_20x20_mm": {
+      "175": 4,
+      "350": 16
+    },
+    "total_profile_meters": 6.3,
+    "panels_and_fronts": {
+      "Horisontal plate 350x350 (alu_raw)": 1,
+      "Bakplate 350x350 (panel_charcoal)": 1,
+      "Horisontal plate 350x350 (panel_acrylic)": 2
+    }
+  },
+  "05_Plant_Credenza": {
+    "outer_mm": "1110 x 390 x 796 mm",
+    "finish": "Clean (snap-cover)",
+    "frame_material": "alu_anodized",
+    "corner_cubes_20mm": 18,
+    "base": "6x feet",
+    "profiles_20x20_mm": {
+      "350": 27,
+      "700": 6
+    },
+    "total_profile_meters": 13.65,
+    "panels_and_fronts": {
+      "Horisontal plate 700x350 (panel_white)": 2,
+      "Sideplate 350x350 (panel_white)": 6,
+      "Bakplate 700x350 (panel_white)": 2,
+      "Klaffedør 700x350 (panel_olive)": 1,
+      "Horisontal plate 350x350 (panel_white)": 3,
+      "Bakplate 350x350 (panel_white)": 2,
+      "Skuffemodul 350x350 (panel_sand)": 1,
+      "Plantepanel 700x350 (2 potte)": 1,
+      "Klaffedør 350x350 (panel_white)": 1
+    }
+  },
+  "06_Display_Vitrine": {
+    "outer_mm": "740 x 390 x 1536 mm",
+    "finish": "Clean (snap-cover)",
+    "frame_material": "alu_anodized",
+    "corner_cubes_20mm": 20,
+    "base": "4x feet",
+    "profiles_20x20_mm": {
+      "350": 26,
+      "700": 10
+    },
+    "total_profile_meters": 16.1,
+    "panels_and_fronts": {
+      "Horisontal plate 700x350 (panel_white)": 2,
+      "Sideplate 350x350 (panel_white)": 2,
+      "Bakplate 700x350 (panel_white)": 1,
+      "Klaffedør 700x350 (panel_slate)": 1,
+      "Sideplate 350x350 (panel_glass)": 6,
+      "Bakplate 700x350 (panel_glass)": 3,
+      "Frontglass 700x350": 3,
+      "Horisontal plate 700x350 (panel_glass)": 3
+    }
+  },
+  "07_Architectural_Bookshelf": {
+    "outer_mm": "1830 x 390 x 1536 mm",
+    "finish": "Clean (snap-cover)",
+    "frame_material": "alu_anodized",
+    "corner_cubes_20mm": 40,
+    "base": "8x feet",
+    "profiles_20x20_mm": {
+      "350": 62,
+      "700": 20
+    },
+    "total_profile_meters": 35.7,
+    "panels_and_fronts": {
+      "Horisontal plate 700x350 (panel_white)": 10,
+      "Horisontal plate 350x350 (panel_white)": 5,
+      "Sideplate 350x350 (panel_white)": 8,
+      "Bakplate 700x350 (panel_white)": 3,
+      "Klaffedør 700x350 (panel_oak)": 1,
+      "Bakplate 350x350 (panel_olive)": 1,
+      "Klaffedør 700x350 (panel_white)": 2,
+      "Bakplate 700x350 (panel_sand)": 1,
+      "Bakplate 350x350 (panel_white)": 1,
+      "Klaffedør 350x350 (panel_orange)": 1,
+      "Bakplate 700x350 (panel_slate)": 1,
+      "Bakplate 700x350 (panel_olive)": 1
+    }
+  },
+  "08_Plant_RoomDivider": {
+    "outer_mm": "1480 x 390 x 1166 mm",
+    "finish": "Clean (snap-cover)",
+    "frame_material": "alu_black",
+    "corner_cubes_20mm": 32,
+    "base": "8x feet",
+    "profiles_20x20_mm": {
+      "350": 56,
+      "700": 8
+    },
+    "total_profile_meters": 25.2,
+    "panels_and_fronts": {
+      "Horisontal plate 350x350 (panel_charcoal)": 6,
+      "Sideplate 350x350 (panel_charcoal)": 2,
+      "Bakplate 350x350 (panel_charcoal)": 2,
+      "Klaffedør 350x350 (panel_charcoal)": 2,
+      "Horisontal plate 700x350 (panel_charcoal)": 3,
+      "Bakplate 700x350 (panel_charcoal)": 1,
+      "Klaffedør 700x350 (panel_oak)": 1,
+      "Plantepanel 350x350 (1 potte)": 2,
+      "Plantepanel 700x350 (2 potte)": 1
+    }
+  },
+  "09_Workstation_Desk_3030": {
+    "outer_mm": "1500 x 750 x 740 mm",
+    "finish": "Clean (30x30 mm series)",
+    "frame_material": "alu_anodized",
+    "corner_cubes_30mm": 4,
+    "base": "4x machined feet",
+    "profiles_30x30_mm": {
+      "668": 4,
+      "690": 2,
+      "1440": 2
+    },
+    "total_profile_meters": 6.93,
+    "panels_and_fronts": {
+      "Bordplate 1500x750 (linoleum_sg)": 1
+    }
+  },
+  "10_Coffee_Table_2020": {
+    "outer_mm": "1050 x 680 x 400 mm",
+    "finish": "Clean (20x20 mm series)",
+    "frame_material": "alu_anodized",
+    "corner_cubes_20mm": 8,
+    "base": "4x machined feet",
+    "profiles_20x20_mm": {
+      "338": 4,
+      "640": 4,
+      "1010": 4
+    },
+    "total_profile_meters": 7.95,
+    "panels_and_fronts": {
+      "Bordplate 1050x680 (panel_glass)": 1
+    }
+  },
+  "11_Meeting_Table_3030": {
+    "outer_mm": "2000 x 920 x 740 mm",
+    "finish": "Clean (30x30 mm series)",
+    "frame_material": "alu_black",
+    "corner_cubes_30mm": 4,
+    "base": "4x machined feet",
+    "profiles_30x30_mm": {
+      "668": 4,
+      "860": 2,
+      "1940": 2
+    },
+    "total_profile_meters": 8.27,
+    "panels_and_fronts": {
+      "Bordplate 2000x920 (panel_oak)": 1
+    }
+  },
+  "12_Reception_Desk": {
+    "outer_mm": "2180 x 390 x 1166 mm",
+    "finish": "Clean (snap-cover)",
+    "frame_material": "alu_anodized",
+    "corner_cubes_20mm": 32,
+    "base": "8x feet",
+    "profiles_20x20_mm": {
+      "350": 40,
+      "700": 24
+    },
+    "total_profile_meters": 30.8,
+    "panels_and_fronts": {
+      "Horisontal plate 700x350 (panel_white)": 9,
+      "Bakplate 700x350 (panel_white)": 9,
+      "Sideplate 350x350 (panel_white)": 6,
+      "Horisontal plate 700x350 (panel_oak)": 2,
+      "Plantepanel 700x350 (2 potte)": 1
+    }
+  },
+  "12B_Acoustic_Screen": {
+    "outer_mm": "1500 x 380 x 1545 mm",
+    "finish": "Clean (20x20 black + acoustic PET felt)",
+    "frame_material": "alu_black",
+    "corner_cubes_20mm": 25,
+    "base": "3x architectural T-feet",
+    "profiles_20x20_mm": {
+      "350": 40
+    },
+    "total_profile_meters": 14.0,
+    "panels_and_fronts": {
+      "Akustikk-filtpanel 350x350 mm": 16
+    }
+  },
+  "13_Desk_MonitorStand_1010": {
+    "outer_mm": "520 x 240 x 114 mm",
+    "finish": "10x10 mm Desk Series",
+    "frame_material": "alu_anodized",
+    "corner_cubes_10mm": 8,
+    "base": "Silicone micro-pads",
+    "profiles_10x10_mm": {
+      "95": 4,
+      "220": 4,
+      "500": 4
+    },
+    "total_profile_meters": 3.26,
+    "panels_and_fronts": {
+      "3mm plate": 2
+    }
+  },
+  "14_Desk_Organizer_1010": {
+    "outer_mm": "270 x 179 x 160 mm",
+    "finish": "10x10 mm Desk Series",
+    "frame_material": "alu_black",
+    "corner_cubes_10mm": 18,
+    "base": "Silicone micro-pads",
+    "profiles_10x10_mm": {
+      "65": 12,
+      "120": 12,
+      "160": 9
+    },
+    "total_profile_meters": 3.66,
+    "panels_and_fronts": {
+      "3mm plate": 8
+    }
+  },
+  "15_Desk_BookStand_1010": {
+    "outer_mm": "279 x 199 x 210 mm",
+    "finish": "10x10 mm Desk Series",
+    "frame_material": "alu_anodized",
+    "corner_cubes_10mm": 8,
+    "base": "Silicone micro-pads",
+    "profiles_10x10_mm": {
+      "180": 4,
+      "190": 4,
+      "260": 4
+    },
+    "total_profile_meters": 2.52,
+    "panels_and_fronts": {
+      "3mm plate": 4
+    }
+  }
+}
