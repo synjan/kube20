@@ -292,6 +292,14 @@
         <button class="sw" data-val="silver" onclick="setAccent('silver')"><span class="dot" style="background:#C8CCD0;"></span>Sølv Alu</button>
       </div>
 
+      <div class="cfg-lbl">4. Innredning i skapet (åpner døren automatisk!)</div>
+      <div class="swatches" id="swInterior">
+        <button class="sw active" id="int-valet" onclick="toggleInterior('valet')">⌚ Uttrekkbar Valet-skuff</button>
+        <button class="sw active" id="int-shelf" onclick="toggleInterior('shelf')">📚 Midthylle</button>
+        <button class="sw active" id="int-charger" onclick="toggleInterior('charger')">⚡ USB-C Ladeboks</button>
+        <button class="sw active" id="int-led" onclick="toggleInterior('led')">💡 2700K Sensor-LED</button>
+      </div>
+
       <div class="bom-box" id="bomBox"></div>
 
       <div style="display:flex;flex-wrap:wrap;gap:8px;margin-top:12px;">
@@ -466,6 +474,11 @@ dir.position.set(1.6, 2.4, 1.5);
 scene.add(dir);
 scene.add(new THREE.AmbientLight(0xffffff, 0.45));
 
+// Warm 2700K automatic motion LED light inside cabinet (glows when door opens!)
+const cabLight = new THREE.PointLight(0xffcb80, 0, 0.85, 1.6);
+cabLight.position.set(0, 0.30, 0.10);
+scene.add(cabLight);
+
 const floor = new THREE.Mesh(
   new THREE.CircleGeometry(0.75, 48),
   new THREE.MeshStandardMaterial({ color: 0xe6e3da, roughness: 0.9, metalness: 0.0 })
@@ -484,7 +497,9 @@ let curFrame = 'silver';
 let curPanel = 'ruby';
 let curAccent = 'brass';
 let curSlot = 'clean';
+let doorOpen = false;
 let doorTargetRot = 0;
+const interior = { valet: true, shelf: true, charger: true, led: true };
 
 const PANEL_STYLES = {
   ruby:   { hex: 0xB82328, rough: 0.26, metal: 0.06 },
@@ -516,9 +531,20 @@ function applyMaterials(root) {
     if (!obj.isMesh) return;
     if (obj.name.startsWith('CoverStrip_')) {
       obj.visible = (curSlot === 'clean');
+    } else if (obj.name.startsWith('Interior_Shelf_')) {
+      obj.visible = interior.shelf;
+    } else if (obj.name.startsWith('Interior_Valet_')) {
+      obj.visible = interior.valet;
+    } else if (obj.name.startsWith('Interior_Charger_')) {
+      obj.visible = interior.charger;
+    } else if (obj.name.startsWith('Interior_LED_')) {
+      obj.visible = interior.led;
     }
     const mn = (obj.material && obj.material.name) || '';
-    if (mn.includes('Panel_Alubond')) {
+    if (mn.includes('Interior_LED')) {
+      obj.material.emissive = new THREE.Color(0xffc978);
+      obj.material.emissiveIntensity = (interior.led && doorOpen) ? 2.4 : 0.0;
+    } else if (mn.includes('Panel_Alubond')) {
       obj.material.color.setHex(p.hex);
       obj.material.roughness = p.rough;
       obj.material.metalness = p.metal;
@@ -594,9 +620,17 @@ window.setSlotStyle = (s) => {
   applyMaterials(activeRoot);
 };
 window.setDoor = (open) => {
+  doorOpen = open;
   doorTargetRot = open ? THREE.MathUtils.degToRad(85) : 0;
   document.getElementById('btnClosed').classList.toggle('active', !open);
   document.getElementById('btnOpen').classList.toggle('active', open);
+  applyMaterials(activeRoot);
+};
+window.toggleInterior = (key) => {
+  interior[key] = !interior[key];
+  document.getElementById(`int-${key}`).classList.toggle('active', interior[key]);
+  if (!doorOpen) setDoor(true);
+  applyMaterials(activeRoot);
 };
 window.setFrame = (f) => {
   curFrame = f;
@@ -649,6 +683,13 @@ function animate() {
   if (activeRoot) {
     const pivot = activeRoot.getObjectByName('Door_Pivot');
     if (pivot) pivot.rotation.x += (doorTargetRot - pivot.rotation.x) * 0.12;
+    const valet = activeRoot.getObjectByName('Interior_Valet_Root');
+    if (valet) {
+      const targetZ = (doorOpen && interior.valet && curMode === 'asm') ? 0.15 : -0.008;
+      valet.position.z += (targetZ - valet.position.z) * 0.10;
+    }
+    const targetLight = (doorOpen && interior.led) ? 1.45 : 0.0;
+    cabLight.intensity += (targetLight - cabLight.intensity) * 0.10;
   }
   controls.update();
   renderer.render(scene, camera);
