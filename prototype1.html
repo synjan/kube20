@@ -620,9 +620,16 @@ function loadActive() {
 
   if (cache[key]) { finish(cache[key]); return; }
   loader.load(`exports/glb/${key}.glb`, gltf => {
-    cache[key] = gltf.scene;
-    scene.add(gltf.scene);
-    finish(gltf.scene);
+    const root = gltf.scene;
+    root.userData.doorPivot = null;
+    root.userData.valetRoot = null;
+    root.traverse(o => {
+      if (o.name.startsWith('Door_Pivot')) root.userData.doorPivot = o;
+      if (o.name.startsWith('Interior_Valet_Root')) root.userData.valetRoot = o;
+    });
+    cache[key] = root;
+    scene.add(root);
+    finish(root);
   });
 }
 
@@ -734,9 +741,9 @@ loadActive();
 function animate() {
   requestAnimationFrame(animate);
   if (activeRoot) {
-    const pivot = activeRoot.getObjectByName('Door_Pivot');
+    const pivot = activeRoot.userData.doorPivot;
     if (pivot) pivot.rotation.x += (doorTargetRot - pivot.rotation.x) * 0.12;
-    const valet = activeRoot.getObjectByName('Interior_Valet_Root');
+    const valet = activeRoot.userData.valetRoot;
     if (valet) {
       const targetZ = (doorOpen && interior.valet && curMode === 'asm') ? 0.15 : -0.008;
       valet.position.z += (targetZ - valet.position.z) * 0.10;
