@@ -1,0 +1,567 @@
+<!DOCTYPE html>
+<html lang="no">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+<title>KUBE20 — Bestillingsportal for Fysiske Prototyper (Proto 0–2 + KUBE05/10)</title>
+<link rel="stylesheet" href="mobile.css" />
+<style>
+  :root {
+    --bg: #F6F5F1;
+    --surface: #FFFFFF;
+    --ink: #141414;
+    --muted: #66645E;
+    --line: #E3E0D8;
+    --brass: #B89B5E;
+    --brass-soft: #F3EFE4;
+    --green: #1E6B4B;
+    --green-soft: #E8F5EE;
+    --warn-bg: #FFF7E6;
+    --warn-border: #E5B95C;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, "Inter", "Segoe UI", Roboto, sans-serif;
+    background: var(--bg);
+    color: var(--ink);
+    line-height: 1.5;
+    -webkit-font-smoothing: antialiased;
+    padding-bottom: 64px;
+  }
+  .mono { font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace; }
+
+  /* Topbar */
+  header {
+    position: sticky; top: 0; z-index: 40;
+    background: rgba(246,245,241,0.92);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--line);
+  }
+  .nav-inner {
+    max-width: 1080px; margin: 0 auto;
+    padding: 12px 16px;
+    display: flex; align-items: center; justify-content: space-between; gap: 12px;
+    flex-wrap: wrap;
+  }
+  .brand {
+    display: flex; align-items: center; gap: 10px;
+    text-decoration: none; color: var(--ink); font-weight: 700; letter-spacing: 0.08em; font-size: 14px;
+  }
+  .cube-mark {
+    width: 14px; height: 14px; background: var(--brass); border-radius: 2px; display: inline-block;
+  }
+  .nav-links {
+    display: flex; gap: 8px; overflow-x: auto; max-width: 100%;
+    -webkit-overflow-scrolling: touch; scrollbar-width: none;
+  }
+  .nav-links::-webkit-scrollbar { display: none; }
+  .nav-links a {
+    text-decoration: none; color: var(--muted); font-size: 13px; font-weight: 500;
+    padding: 6px 11px; border-radius: 999px; white-space: nowrap;
+    border: 1px solid transparent; transition: 0.15s;
+  }
+  .nav-links a:hover, .nav-links a.active {
+    color: var(--ink); background: var(--surface); border-color: var(--line);
+  }
+
+  /* Container */
+  .wrap { max-width: 1080px; margin: 0 auto; padding: 24px 16px; }
+
+  /* Hero */
+  .hero {
+    background: var(--surface); border: 1px solid var(--line); border-radius: 16px;
+    padding: 24px 20px; margin-bottom: 20px;
+  }
+  .eyebrow {
+    display: inline-block; font-size: 11px; font-weight: 700; letter-spacing: 0.1em;
+    text-transform: uppercase; color: var(--brass); background: var(--brass-soft);
+    padding: 4px 10px; border-radius: 999px; margin-bottom: 10px;
+  }
+  h1 { font-size: clamp(22px, 4.5vw, 32px); line-height: 1.18; letter-spacing: -0.02em; margin-bottom: 8px; }
+  .hero p { color: var(--muted); font-size: 14px; max-width: 720px; }
+
+  /* KPI Strip */
+  .kpis {
+    display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; margin-top: 18px;
+  }
+  .kpi {
+    background: var(--bg); border: 1px solid var(--line); border-radius: 12px; padding: 12px 14px;
+  }
+  .kpi .lbl { font-size: 11px; color: var(--muted); text-transform: uppercase; letter-spacing: 0.06em; }
+  .kpi .val { font-size: 19px; font-weight: 700; margin-top: 2px; }
+
+  /* Progress */
+  .prog-wrap { margin-top: 16px; }
+  .prog-head { display: flex; justify-content: space-between; font-size: 12px; color: var(--muted); margin-bottom: 6px; }
+  .prog-bar { height: 8px; background: var(--line); border-radius: 999px; overflow: hidden; }
+  .prog-fill { height: 100%; background: var(--green); width: 0%; transition: width 0.25s ease; }
+
+  /* Download pills */
+  .dl-bar {
+    display: flex; flex-wrap: wrap; gap: 8px; margin-top: 16px; padding-top: 16px; border-top: 1px solid var(--line);
+  }
+  .btn {
+    display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+    padding: 10px 14px; border-radius: 10px; font-size: 13px; font-weight: 600;
+    text-decoration: none; cursor: pointer; border: 1px solid var(--line);
+    background: var(--surface); color: var(--ink); transition: 0.15s;
+    min-height: 42px;
+  }
+  .btn:hover { border-color: var(--ink); }
+  .btn-dark { background: var(--ink); color: #fff; border-color: var(--ink); }
+  .btn-dark:hover { background: #2c2c2c; }
+  .btn-brass { background: var(--brass); color: #fff; border-color: var(--brass); }
+  .btn-brass:hover { opacity: 0.92; }
+  .btn-green { background: var(--green); color: #fff; border-color: var(--green); }
+
+  /* Order Cards */
+  .card {
+    background: var(--surface); border: 1px solid var(--line); border-radius: 16px;
+    padding: 20px; margin-bottom: 18px; transition: border-color 0.2s;
+  }
+  .card.done { border-color: var(--green); background: #FCFDFC; }
+  .card-head {
+    display: flex; align-items: flex-start; justify-content: space-between; gap: 12px; flex-wrap: wrap;
+    margin-bottom: 14px; padding-bottom: 14px; border-bottom: 1px solid var(--line);
+  }
+  .step-badge {
+    display: inline-flex; align-items: center; gap: 8px;
+  }
+  .step-num {
+    width: 28px; height: 28px; border-radius: 8px; background: var(--ink); color: #fff;
+    display: inline-flex; align-items: center; justify-content: center; font-weight: 700; font-size: 13px; flex-shrink: 0;
+  }
+  .card.done .step-num { background: var(--green); }
+  .card h2 { font-size: 18px; line-height: 1.25; }
+  .meta-row { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 4px; font-size: 12px; color: var(--muted); }
+  .pill {
+    display: inline-block; padding: 2px 8px; border-radius: 999px; background: var(--bg); border: 1px solid var(--line);
+    font-size: 11px; color: var(--ink); font-weight: 600;
+  }
+
+  /* Check & Order ID */
+  .status-box {
+    display: flex; align-items: center; gap: 10px; flex-wrap: wrap;
+  }
+  .chk-label {
+    display: inline-flex; align-items: center; gap: 8px; cursor: pointer;
+    padding: 8px 12px; border-radius: 10px; border: 1px solid var(--line);
+    background: var(--bg); font-size: 13px; font-weight: 600; user-select: none;
+  }
+  .card.done .chk-label { background: var(--green-soft); border-color: var(--green); color: var(--green); }
+  .chk-label input { width: 18px; height: 18px; accent-color: var(--green); cursor: pointer; }
+  .order-input {
+    padding: 8px 10px; border: 1px solid var(--line); border-radius: 8px;
+    font-size: 13px; width: 145px; background: var(--surface); color: var(--ink);
+  }
+
+  /* Alert callout */
+  .alert {
+    background: var(--warn-bg); border: 1px solid var(--warn-border); border-radius: 10px;
+    padding: 12px 14px; font-size: 13px; margin-bottom: 14px; color: #543D0A;
+  }
+
+  /* Tables */
+  .tbl-wrap { overflow-x: auto; -webkit-overflow-scrolling: touch; margin: 12px 0; }
+  table { width: 100%; border-collapse: collapse; font-size: 13px; min-width: 540px; }
+  th, td { text-align: left; padding: 9px 10px; border-bottom: 1px solid var(--line); vertical-align: top; }
+  th { font-size: 11px; text-transform: uppercase; letter-spacing: 0.05em; color: var(--muted); background: var(--bg); }
+  tr:last-child td { border-bottom: none; }
+  .qty { font-weight: 700; white-space: nowrap; }
+
+  /* Email template box */
+  .email-box {
+    background: var(--bg); border: 1px solid var(--line); border-radius: 12px;
+    padding: 14px; margin-top: 14px;
+  }
+  .email-head {
+    display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap;
+    margin-bottom: 10px;
+  }
+  .email-head strong { font-size: 13px; }
+  .email-pre {
+    white-space: pre-wrap; font-size: 12.5px; line-height: 1.55; color: #262522;
+    background: var(--surface); border: 1px solid var(--line); border-radius: 8px;
+    padding: 12px; max-height: 280px; overflow-y: auto;
+  }
+  .actions { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
+
+  /* Toast */
+  .toast {
+    position: fixed; bottom: 20px; left: 50%; transform: translateX(-50%) translateY(20px);
+    background: var(--ink); color: #fff; padding: 10px 18px; border-radius: 999px;
+    font-size: 13px; font-weight: 600; opacity: 0; pointer-events: none; transition: 0.2s; z-index: 99;
+    box-shadow: 0 8px 24px rgba(0,0,0,0.22);
+  }
+  .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+
+  @media (max-width: 720px) {
+    .kpis { grid-template-columns: repeat(2, 1fr); }
+    .card { padding: 16px; }
+    .order-input { width: 100%; }
+    .status-box { width: 100%; }
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="nav-inner">
+    <a class="brand" href="shop.html"><span class="cube-mark"></span> KUBE20 · PROTOTYPER</a>
+    <nav class="nav-links">
+      <a href="shop.html">Nettbutikk</a>
+      <a href="configurator.html">3D-Konfigurator</a>
+      <a href="splat_viewer.html">3D Splat</a>
+      <a href="prototyper.html" class="active">Prototype-bestilling</a>
+      <a href="monteringsanvisning.html">Montering</a>
+      <a href="arkitekter.html">B2B / BIM</a>
+    </nav>
+  </div>
+</header>
+
+<div class="wrap">
+
+  <!-- HERO -->
+  <section class="hero">
+    <span class="eyebrow mono">FYSISK PRODUKSJON · BATCH 0</span>
+    <h1>Bestillingsportal — Prototype 0, 1 og 2</h1>
+    <p>Alt du trenger for å bestille ekte fysiske deler rett fra mobil eller Mac. Delene bestilles i rekkefølgen under slik at CNC, aluminiumsprofiler, paneler og beslag ankommer omtrent samtidig (~10–14 virkedager).</p>
+
+    <div class="kpis">
+      <div class="kpi"><div class="lbl">Est. Total (Proto 0–2)</div><div class="val mono">~11 550 kr</div></div>
+      <div class="kpi"><div class="lbl">Leveringstid</div><div class="val">10–14 dager</div></div>
+      <div class="kpi"><div class="lbl">Leverandører</div><div class="val">4 stk</div></div>
+      <div class="kpi"><div class="lbl">Fysiske bygg</div><div class="val">Rig + 2 møbler</div></div>
+    </div>
+
+    <div class="prog-wrap">
+      <div class="prog-head">
+        <span>Bestillingsfremdrift (lagres automatisk i nettleseren)</span>
+        <strong class="mono" id="progText">0 / 4 bestilt</strong>
+      </div>
+      <div class="prog-bar"><div class="prog-fill" id="progFill"></div></div>
+    </div>
+
+    <div class="dl-bar">
+      <a class="btn btn-dark" href="bestilling_prototype_0_2/CNC_Upload_Batch0.zip" download>⬇ Last ned CNC_Upload_Batch0.zip</a>
+      <a class="btn" href="technical_drawing_2020.svg" target="_blank">📐 Teknisk tegning (SVG)</a>
+      <a class="btn" href="bestilling_prototype_0_2/bestilling_sjekkliste.csv" download>📊 Sjekkliste (CSV)</a>
+      <a class="btn" href="monteringsanvisning.html">🔧 Monteringsanvisning</a>
+    </div>
+  </section>
+
+  <!-- STEG 1: CNC -->
+  <section class="card" id="card-cnc">
+    <div class="card-head">
+      <div>
+        <div class="step-badge">
+          <span class="step-num">1</span>
+          <h2>CNC-fresing av Signaturdeler (Start her!)</h2>
+        </div>
+        <div class="meta-row">
+          <span class="pill">Xometry / PCBWay / Norsk CNC</span>
+          <span class="pill mono">~4 200 – 5 200 kr</span>
+          <span class="pill">7–12 virkedager (lengst ledetid)</span>
+        </div>
+      </div>
+      <div class="status-box">
+        <input class="order-input mono" data-key="ord_cnc" placeholder="Ordrenr..." />
+        <label class="chk-label"><input type="checkbox" data-check="cnc" /> Bestilt</label>
+      </div>
+    </div>
+
+    <div class="alert">
+      <strong>Viktig match-sjekk:</strong> Sjekk om du bestiller <strong>M5</strong> (I-Type Nut 5) eller <strong>M6</strong> (B-Type Nut 6) endegjenging på aluminiumsprofilene i Steg 2, så skruehullet i CNC-hjørnekuben matcher 100 %!
+    </div>
+
+    <div class="tbl-wrap">
+      <table>
+        <thead>
+          <tr><th>STL-fil i Batch0.zip</th><th>Antall</th><th>Materiale</th><th>Finish &amp; Toleranse</th></tr>
+        </thead>
+        <tbody>
+          <tr><td class="mono">CNC_CornerCube_20x20x20mm.stl</td><td class="qty">24 stk</td><td>Messing C36000 / CW614N</td><td>Børstet satin + matt klarlakk · <span class="mono">20.00 ±0.05 mm</span>, DIN 7991 M5</td></tr>
+          <tr><td class="mono">CNC_CornerCube_20x20x20mm.stl</td><td class="qty">20 stk</td><td>Aluminium 6061-T6</td><td>Glassblåst (120) + klar matt eloksering · <span class="mono">20.00 ±0.05 mm</span></td></tr>
+          <tr><td class="mono">CNC_DoorHandle_94mm.stl</td><td class="qty">4 stk</td><td>Messing C36000 / CW614N</td><td>Børstet satin + matt klarlakk · 2× M4×6 mm blindhull (c/c 64 mm)</td></tr>
+          <tr><td class="mono">CNC_DoorHandle_94mm.stl</td><td class="qty">2 stk</td><td>Aluminium 6061-T6</td><td>Glassblåst + klar matt eloksering · 2× M4×6 mm blindhull</td></tr>
+          <tr><td class="mono">CNC_LevelingFoot_26mm.stl</td><td class="qty">10 stk</td><td>Messing C36000 / CW614N</td><td>Børstet satin · M6×1.0 utvendig gjenge på 16 mm tapp</td></tr>
+          <tr><td class="mono">CNC_LevelingFoot_26mm.stl</td><td class="qty">6 stk</td><td>Rustfritt stål 304</td><td>Glassblåst matt · M6×1.0 utvendig gjenge på 16 mm tapp</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="email-box">
+      <div class="email-head">
+        <strong>Ferdig RFQ-e-post / kommentar til CNC-verksted (engelsk)</strong>
+        <div style="display:flex;gap:8px;flex-wrap:wrap;">
+          <button class="btn btn-dark" onclick="copyText('rfq-cnc')">📋 Kopier RFQ</button>
+          <a class="btn" id="mail-cnc" href="#">✉ Åpne i E-post</a>
+        </div>
+      </div>
+      <pre class="email-pre mono" id="rfq-cnc">Subject: RFQ — Prototype Batch (CNC Machined Furniture Hardware: Brass &amp; Anodized Aluminium)
+
+Hi,
+
+We are prototyping a new Scandinavian modular aluminium furniture system (KUBE20) and would like a quote for the attached 3 CNC parts (all STL files are in exact millimeters, reference drawing AM-2020-SPEC-01 included):
+
+1. CNC_CornerCube_20x20x20mm.stl — 24 pcs in Brass (CW614N / C36000, satin brushed + clear matte protective lacquer) + 20 pcs in Aluminium 6061-T6 (fine bead-blasted + clear matte anodized). General tolerance ISO 2768-mK, outer dimension 20.00 ±0.05 mm to sit flush with 20×20 mm extrusions.
+2. CNC_DoorHandle_94mm.stl — 4 pcs in Brass + 2 pcs in Clear Anodized Aluminium. Please add 2× M4 tapped blind holes (depth 6 mm, 64 mm center-to-center) on the rear mounting face.
+3. CNC_LevelingFoot_26mm.stl — 10 pcs in Brass + 6 pcs in Stainless Steel 304 (matte bead-blasted). Please thread the Ø6 mm upper stud to standard M6×1.0.
+
+Delivery address: Norway. Please advise lead time and unit pricing for both this prototype batch and 500-pc follow-up series.
+
+Best regards,
+Jan Arne Synstad</pre>
+    </div>
+
+    <div class="actions">
+      <a class="btn btn-brass" href="bestilling_prototype_0_2/CNC_Upload_Batch0.zip" download>⬇ Last ned CNC_Upload_Batch0.zip</a>
+      <a class="btn" href="https://www.xometry.eu/" target="_blank" rel="noopener">Åpne Xometry EU ↗</a>
+      <a class="btn" href="https://www.pcbway.com/rapid-prototyping/cnc-machining/" target="_blank" rel="noopener">Åpne PCBWay CNC ↗</a>
+    </div>
+  </section>
+
+  <!-- STEG 2: ALUPROFILER -->
+  <section class="card" id="card-alu">
+    <div class="card-head">
+      <div>
+        <div class="step-badge">
+          <span class="step-num">2</span>
+          <h2>20×20 Aluminiumsprofiler, Dekklister &amp; Skruer</h2>
+        </div>
+        <div class="meta-row">
+          <span class="pill">Aluxprofile.com / Motedis.com</span>
+          <span class="pill mono">~3 200 – 3 800 kr</span>
+          <span class="pill">5–8 virkedager</span>
+        </div>
+      </div>
+      <div class="status-box">
+        <input class="order-input mono" data-key="ord_alu" placeholder="Ordrenr..." />
+        <label class="chk-label"><input type="checkbox" data-check="alu" /> Bestilt</label>
+      </div>
+    </div>
+
+    <div class="alert">
+      <strong>VELG FERDIG ENDEGJENGING (M5 eller M6 i begge ender)!</strong> Koster kun ~8–15 kr ekstra per profil, sparer deg for 96 håndgjengede hull og garanterer 100 % rette skruer mot hjørnekuben.
+    </div>
+
+    <div class="tbl-wrap">
+      <table>
+        <thead>
+          <tr><th>#</th><th>Vare</th><th>Lengde / Spec</th><th>Antall</th><th>Brukes til</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>1</td><td><strong>20×20 Alu-profil, Natur Eloksert</strong></td><td class="mono">150 mm (gjenget begge ender)</td><td class="qty">4 stk</td><td>Prototype 0 (Hjørne-testrigg)</td></tr>
+          <tr><td>2</td><td><strong>20×20 Alu-profil, Natur Eloksert</strong></td><td class="mono">175 mm (gjenget begge ender)</td><td class="qty">4 stk</td><td>Prototype 1 (Nattbord øvre etasje)</td></tr>
+          <tr><td>3</td><td><strong>20×20 Alu-profil, Natur Eloksert</strong></td><td class="mono">350 mm (gjenget begge ender)</td><td class="qty">42 stk</td><td>16 Nattbord + 24 Mediabenk + 2 reserve</td></tr>
+          <tr><td>4</td><td><strong>20×20 Alu-profil, Natur Eloksert</strong></td><td class="mono">700 mm (gjenget begge ender)</td><td class="qty">4 stk</td><td>Prototype 2 (Mediabenk midtseksjon)</td></tr>
+          <tr><td>5</td><td><strong>Klikkbar Dekkprofil / Cover Strip</strong></td><td class="mono">2000 mm lengder (Sølv/Grå)</td><td class="qty">10 stk (20 m)</td><td>Fylt spor (Clean) — klikkes rett inn</td></tr>
+          <tr><td>6</td><td><strong>Gummipakning / Panel-list (4 mm)</strong></td><td>Til 5 mm eller 6 mm spor</td><td class="qty">25 m</td><td>Klirrefri, stram panelmontering</td></tr>
+          <tr><td>7</td><td><strong>DIN 7991 Senkeskrue Rustfri A2</strong></td><td class="mono">M5×16 mm (el. M6×16)</td><td class="qty">100 stk</td><td>Montering gjennom CNC-kuber</td></tr>
+          <tr><td>8</td><td><strong>DIN 7991 Senkeskrue Sort stål</strong></td><td class="mono">M5×16 mm (el. M6×16)</td><td class="qty">30 stk</td><td>Testing av kontrast/Raw-uttrykk</td></tr>
+          <tr><td>9</td><td><strong>T-mutter m/ kulefjær, M4</strong></td><td>Til 5/6 mm spor</td><td class="qty">20 stk</td><td>Feste av klaffedør-beslag i sporet</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="actions">
+      <a class="btn btn-dark" href="https://www.aluxprofile.com/" target="_blank" rel="noopener">Åpne Aluxprofile (Slot 6) ↗</a>
+      <a class="btn" href="https://www.motedis.com/" target="_blank" rel="noopener">Åpne Motedis (I-Type Nut 5) ↗</a>
+    </div>
+  </section>
+
+  <!-- STEG 3: PANELER & EIK -->
+  <section class="card" id="card-pan">
+    <div class="card-head">
+      <div>
+        <div class="step-badge">
+          <span class="step-num">3</span>
+          <h2>Paneler, Perforert Stål &amp; Eikefiner-dør</h2>
+        </div>
+        <div class="meta-row">
+          <span class="pill">Lokal Norsk Blikkenslager / Skiltmaker &amp; Snekker</span>
+          <span class="pill mono">~2 000 – 2 500 kr</span>
+          <span class="pill">5–10 virkedager</span>
+        </div>
+      </div>
+      <div class="status-box">
+        <input class="order-input mono" data-key="ord_pan" placeholder="Ordrenr..." />
+        <label class="chk-label"><input type="checkbox" data-check="pan" /> Bestilt</label>
+      </div>
+    </div>
+
+    <p style="font-size:13px;color:var(--muted);margin-bottom:10px;">Alle 4 mm-plater er ferdig utregnet med <strong>+5 mm innstikk i sporet på hver side</strong> (<span class="mono">360×360 mm</span> og <span class="mono">710×360 mm</span>).</p>
+
+    <div class="email-box">
+      <div class="email-head">
+        <strong>Del A — Ferdig e-post til lokal blikkenslager / skiltmaker</strong>
+        <div style="display:flex;gap:8px;flex-wrap:wrap;">
+          <button class="btn btn-dark" onclick="copyText('rfq-pan')">📋 Kopier e-post</button>
+          <a class="btn" id="mail-pan" href="#">✉ Åpne i E-post</a>
+        </div>
+      </div>
+      <pre class="email-pre mono" id="rfq-pan">Emne: Prisforespørsel — Presisjonskappede 4 mm aluminiumspaneler (Prototype møbelserie)
+
+Hei,
+
+Vi bygger de første prototypene til en ny norsk modulær møbelserie (KUBE20) i 20×20 mm aluminiumsprofiler, og ønsker pris på nøyaktig kappede plater (toleranse ±0,5 mm, fine avgradede kanter). Enten 4 mm matt alu-kompositt (Dibond) eller 3–4 mm pulverlakkert aluminium (fin struktur, glans 20–30 / helmatt):
+
+1. Warm Off-White (RAL 9001 eller RAL 9010 helmatt):
+- 360 × 360 × 4 mm — 12 stk (sider, bunn, topp, bakplater Nattbord + Mediabenk)
+- 710 × 360 × 4 mm — 3 stk (bunn, topp og bakplate midtseksjon Mediabenk)
+
+2. Deep Slate Blue (RAL 5014 eller RAL 5008 helmatt):
+- 346 × 346 × 4 mm — 1 stk (klaffedør Nattbord — evt. 10–12 mm lakkert MDF/kompaktlaminat)
+- 150 × 150 × 4 mm — 1 stk (prøveplate til Prototype 0 hjørne-rigg)
+
+3. Nordic Olive (RAL 6011 eller RAL 7009 helmatt):
+- 360 × 360 × 4 mm — 1 stk (bakplate venstre LP-seksjon Mediabenk)
+
+4. Perforert stålplate (Sort matt RAL 9005, hullbilde R5T8 eller lignende):
+- 360 × 360 × 2 mm — 1 stk (ventilert bakplate høyre forsterker-seksjon Mediabenk)
+
+Kan dere gi pris og leveringstid på dette?
+
+Mvh
+Jan Arne Synstad</pre>
+    </div>
+
+    <div class="email-box" style="margin-top:12px;">
+      <div class="email-head">
+        <strong>Del B — Eikefiner klaffedør (til lokal møbelsnekker / trevare)</strong>
+        <button class="btn" onclick="copyText('rfq-oak')">📋 Kopier spec</button>
+      </div>
+      <pre class="email-pre mono" id="rfq-oak">1 stk klaffedør i europeisk eik (finert eller heltre, rett rolig årring i lengderetningen):
+- Mål: 695 × 345 × 14 mm
+- Kanter: 1 mm faset kant
+- Overflate: Helmett naturolje (Rubio Monocoat Pure eller Osmo 3062)
+- Baksiden: Forberedt for 2× M4 skruer c/c 64 mm, 26 mm ned fra øvre kant midt på døren (til CNC-håndtak).</pre>
+    </div>
+  </section>
+
+  <!-- STEG 4: BESLAG -->
+  <section class="card" id="card-bes">
+    <div class="card-head">
+      <div>
+        <div class="step-badge">
+          <span class="step-num">4</span>
+          <h2>Klaffedør-beslag, Hengsler &amp; Gummiknotter</h2>
+        </div>
+        <div class="meta-row">
+          <span class="pill">Häfele Norge / R. Bergersen / Gustavsen AS</span>
+          <span class="pill mono">~900 – 1 200 kr</span>
+          <span class="pill">2–4 virkedager</span>
+        </div>
+      </div>
+      <div class="status-box">
+        <input class="order-input mono" data-key="ord_bes" placeholder="Ordrenr..." />
+        <label class="chk-label"><input type="checkbox" data-check="bes" /> Bestilt</label>
+      </div>
+    </div>
+
+    <div class="tbl-wrap">
+      <table>
+        <thead>
+          <tr><th>#</th><th>Komponent</th><th>Anbefalt modell / Spec</th><th>Antall</th><th>Bruksområde</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>1</td><td><strong>Klaffedør-demper / Stay</strong></td><td>Sugatsune SDS-C100 eller Häfele Duo Standard</td><td class="qty">2 par (4 stk)</td><td>Myk, kontrollert åpning på Nattbord + Mediabenk</td></tr>
+          <tr><td>2</td><td><strong>Klaffedør-hengsel (bunn)</strong></td><td>Häfele Kimana eller Sugatsune SDH-P</td><td class="qty">4 stk (2 par)</td><td>Holder nedre kant flush mot 20×20-profilen</td></tr>
+          <tr><td>3</td><td><strong>Magnetisk dørlås</strong></td><td>Slank neodym-magnetlås (Sugatsune MC-37)</td><td class="qty">2 stk</td><td>Holder klaffedøren stramt lukket i overkant</td></tr>
+          <tr><td>4</td><td><strong>EPDM Gummipute</strong></td><td>Ø24 mm × 3 mm selvklebende sort gummi</td><td class="qty">20 stk</td><td>Limes under bunnen på CNC-føttene</td></tr>
+          <tr><td>5</td><td><strong>Unbrakonøkkel-sett</strong></td><td>Kulehode M3/M4/M5 (Wera / Bondhus)</td><td class="qty">1 sett</td><td>3× raskere montering inne i hjørnene</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <!-- BONUS: KUBE05 & KUBE10 FAST-TRACK -->
+  <section class="card" style="border-style:dashed;border-color:var(--brass);">
+    <div class="card-head">
+      <div>
+        <span class="eyebrow mono" style="margin-bottom:6px;">BONUS · FAST-TRACK MINI-PROTOTYPE</span>
+        <h2>KUBE05 (`5×5`) &amp; KUBE10 (`10×10`) — Test-batch (~2 900 kr)</h2>
+        <div class="meta-row">
+          <span class="pill">K05-PHONE + K05-CANDLE + K10-LAMP + K10-VALET</span>
+          <span class="pill">Perfekt første fysiske prøve i postkassen!</span>
+        </div>
+      </div>
+    </div>
+    <p style="font-size:13.5px;color:var(--muted);margin-bottom:12px;">Vil du teste <strong>følelsen av hele KUBE-serien</strong> før du bestiller de store 20×20-møblene? Disse fire småproduktene kan produseres superraskt med standard `5×5 mm` massiv aluminiumsstang, `10×10 mm` profil og CNC-kuber:</p>
+    <div class="tbl-wrap">
+      <table>
+        <thead>
+          <tr><th>Produkt</th><th>Profil / Stang</th><th>CNC-kuber</th><th>Tilleggsdeler</th></tr>
+        </thead>
+        <tbody>
+          <tr><td><strong>K05-PHONE</strong> (MagSafe)</td><td class="mono">5×5 mm massiv alu (6 kapp)</td><td class="mono">6 stk 5×5×5 mm (M2)</td><td>Oljet eik 75×72×7 mm + Apple MagSafe puck</td></tr>
+          <tr><td><strong>K05-CANDLE</strong> (Telyskube)</td><td class="mono">5×5 mm massiv alu (12 kapp)</td><td class="mono">8 stk 5×5×5 mm (M2)</td><td>Sort stålplate 65×65×3 mm + dreid messingkopp Ø44 mm</td></tr>
+          <tr><td><strong>K10-VALET</strong> (EDC-brett)</td><td class="mono">10×10 mm profil (12 kapp)</td><td class="mono">8 stk 10×10×10 mm (M3)</td><td>4 mm antrasitt ullfilt + eikelist 160×16×8 mm</td></tr>
+          <tr><td><strong>K10-LAMP</strong> (Bordlampe)</td><td class="mono">10×10 mm profil (12 kapp)</td><td class="mono">8 stk 10×10×10 mm (M3)</td><td>Opalt glassrør Ø78×195 mm + 2700K LED + messing-dimmer</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+</div>
+
+<div class="toast" id="toast">Kopiert til utklippstavlen!</div>
+
+<script>
+const KEYS = ['cnc', 'alu', 'pan', 'bes'];
+
+function showToast(msg) {
+  const t = document.getElementById('toast');
+  t.textContent = msg;
+  t.classList.add('show');
+  setTimeout(() => t.classList.remove('show'), 2200);
+}
+
+function copyText(id) {
+  const txt = document.getElementById(id).textContent;
+  navigator.clipboard.writeText(txt).then(() => showToast('Kopiert! Klar til å limes inn i e-post.'));
+}
+
+function setupMailto(linkId, preId) {
+  const txt = document.getElementById(preId).textContent;
+  const lines = txt.split('\n');
+  const subj = lines[0].replace(/^(Subject|Emne):\s*/i, '').trim();
+  const body = lines.slice(2).join('\n').trim();
+  document.getElementById(linkId).href = `mailto:?subject=${encodeURIComponent(subj)}&body=${encodeURIComponent(body)}`;
+}
+
+function updateProgress() {
+  let done = 0;
+  KEYS.forEach(k => {
+    const cb = document.querySelector(`input[data-check="${k}"]`);
+    const card = document.getElementById(`card-${k}`);
+    if (cb.checked) { done++; card.classList.add('done'); }
+    else { card.classList.remove('done'); }
+  });
+  document.getElementById('progText').textContent = `${done} / ${KEYS.length} bestilt`;
+  document.getElementById('progFill').style.width = `${(done / KEYS.length) * 100}%`;
+}
+
+// Load saved state
+KEYS.forEach(k => {
+  const cb = document.querySelector(`input[data-check="${k}"]`);
+  cb.checked = localStorage.getItem(`kube20_proto_chk_${k}`) === '1';
+  cb.addEventListener('change', () => {
+    localStorage.setItem(`kube20_proto_chk_${k}`, cb.checked ? '1' : '0');
+    updateProgress();
+  });
+});
+
+document.querySelectorAll('.order-input').forEach(inp => {
+  const key = 'kube20_proto_' + inp.dataset.key;
+  inp.value = localStorage.getItem(key) || '';
+  inp.addEventListener('input', () => localStorage.setItem(key, inp.value));
+});
+
+setupMailto('mail-cnc', 'rfq-cnc');
+setupMailto('mail-pan', 'rfq-pan');
+updateProgress();
+</script>
+</body>
+</html>
