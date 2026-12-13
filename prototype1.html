@@ -376,9 +376,10 @@
 
   <!-- RYDDIG GALLERI MED FILTER -->
   <div class="gal-head">
-    <h2>Studier &amp; Bilder</h2>
+    <h2>Studier, CAD v3 &amp; Bilder</h2>
     <div class="filters">
-      <button class="fil active" onclick="filterGal('all', this)">Alle (10)</button>
+      <button class="fil active" onclick="filterGal('all', this)">Alle (15)</button>
+      <button class="fil" onclick="filterGal('cad', this)">★ CAD v3 (5)</button>
       <button class="fil" onclick="filterGal('split', this)">P1-SPLIT</button>
       <button class="fil" onclick="filterGal('wide', this)">P1-WIDE</button>
       <button class="fil" onclick="filterGal('cube', this)">P1-CUBE</button>
@@ -387,6 +388,26 @@
   </div>
 
   <div class="gallery" id="galGrid">
+    <div class="gcard" data-cat="cad" onclick="openLb('proto1_img/v3_split_open_interior.jpg','CAD v3 · P1-SPLIT Åpen klaff, uttrekkbar Valet-skuff, 90° klaffstøtte, USB-C &amp; 2700K LED')">
+      <img src="proto1_img/v3_split_open_interior.jpg" alt="CAD v3 Åpen innredning" loading="lazy" />
+      <div class="gcap">★ CAD v3 · Åpen innredning<span>Cycles</span></div>
+    </div>
+    <div class="gcard" data-cat="cad" onclick="openLb('proto1_img/v3_corner_hardware_macro.jpg','CAD v3 Macro · Ekte 20×20 B-type T-spor, 3D-hjørnekube, messing-hette &amp; 3-lags Alubond')">
+      <img src="proto1_img/v3_corner_hardware_macro.jpg" alt="CAD v3 Hjørne Macro" loading="lazy" />
+      <div class="gcap">★ CAD v3 · 20×20 Macro<span>Cycles</span></div>
+    </div>
+    <div class="gcard" data-cat="cad" onclick="openLb('proto1_img/v3_split_exploded_cad.jpg','CAD v3 · Eksplodert monteringstegning (alle Motedis-deler, vinkler, M6-føtter &amp; paneler)')">
+      <img src="proto1_img/v3_split_exploded_cad.jpg" alt="CAD v3 Eksplodert" loading="lazy" />
+      <div class="gcap">★ CAD v3 · Eksplodert<span>Cycles</span></div>
+    </div>
+    <div class="gcard" data-cat="cad" onclick="openLb('proto1_img/v3_split_ruby_hero.jpg','CAD v3 · P1-SPLIT Ruby Red 1:1 Studio Render')">
+      <img src="proto1_img/v3_split_ruby_hero.jpg" alt="CAD v3 Ruby Hero" loading="lazy" />
+      <div class="gcap">★ CAD v3 · P1-SPLIT Ruby<span>Cycles</span></div>
+    </div>
+    <div class="gcard" data-cat="cad" onclick="openLb('proto1_img/v3_wide_cobalt_hero.jpg','CAD v3 · P1-WIDE Cobalt Blue 1:1 Studio Render')">
+      <img src="proto1_img/v3_wide_cobalt_hero.jpg" alt="CAD v3 Cobalt Hero" loading="lazy" />
+      <div class="gcap">★ CAD v3 · P1-WIDE Cobalt<span>Cycles</span></div>
+    </div>
     <div class="gcard" data-cat="split" onclick="openLb('proto1_img/p1_split_ruby_clean.jpg','P1-SPLIT · USM Ruby Red + Natur Alu Clean')">
       <img src="proto1_img/p1_split_ruby_clean.jpg" alt="P1-SPLIT Ruby Red" loading="lazy" />
       <div class="gcap">P1-SPLIT · Ruby Red<span>Clean</span></div>
