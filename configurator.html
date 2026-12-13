@@ -3,7 +3,8 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>ALUMOBEL — Interaktiv 3D-Konfigurator (USM-stil)</title>
+  <title>KUBE20 — Interaktiv 3D-Konfigurator</title>
+  <link rel="stylesheet" href="mobile.css" />
   <script type="importmap">
     {
       "imports": {
@@ -96,6 +97,38 @@
       position: fixed; bottom: 24px; right: 24px; background: var(--olive); color: #fff;
       padding: 12px 18px; border-radius: 6px; font-size: 13px; font-weight: 600;
       box-shadow: 0 12px 30px rgba(0,0,0,0.2); display: none; z-index: 100;
+    }
+    @media (max-width: 960px) {
+      html, body { height: auto !important; overflow: auto !important; }
+      .app {
+        display: flex !important;
+        flex-direction: column !important;
+        height: auto !important;
+      }
+      #viewport {
+        order: -1;
+        height: 46vh;
+        min-height: 310px;
+        max-height: 440px;
+        position: sticky;
+        top: 0;
+        z-index: 10;
+        border-bottom: 1px solid var(--line);
+        touch-action: none;
+      }
+      .vp-badge { font-size: 10.5px; padding: 4px 10px; width: 90%; text-align: center; }
+      .vp-hint { font-size: 10px; padding: 4px 10px; }
+      .panel {
+        border-right: none !important;
+        border-left: none !important;
+        border-bottom: 1px solid var(--line);
+        overflow: visible !important;
+        padding: 16px !important;
+      }
+      .panel.right { padding-bottom: 32px !important; }
+      .btn-sm { min-height: 40px; }
+      .stepper button { width: 36px; height: 36px; }
+      .sw { width: 34px; height: 34px; }
     }
   </style>
 </head>

@@ -87,6 +87,24 @@
       background: rgba(24,28,32,0.78); color: #fff; font-size: 11px;
       padding: 7px 13px; border-radius: 20px; pointer-events: none;
     }
+    .hud-toggle { display: none; }
+    canvas { touch-action: none; }
+    @media (max-width: 760px) {
+      .topbar { top: 10px; left: 10px; right: 10px; gap: 6px; }
+      .pill { padding: 7px 10px; gap: 8px; }
+      .tag { display: none; }
+      .hud {
+        left: 10px; right: 10px; bottom: 10px; width: auto;
+        padding: 12px; max-height: 46vh; overflow-y: auto;
+      }
+      .hud.collapsed .hud-body { display: none; }
+      .hud-toggle {
+        display: inline-block; float: right; font-size: 11px; font-weight: 700;
+        padding: 4px 9px; border-radius: 4px; border: 1px solid var(--line);
+        background: #f5f4f0; color: var(--ink); cursor: pointer;
+      }
+      .hint { display: none; }
+    }
   </style>
 </head>
 <body>
@@ -103,8 +121,10 @@
 
 <canvas id="glcanvas"></canvas>
 
-<div class="hud">
+<div class="hud" id="hudBox">
+  <button class="hud-toggle" id="hudToggle" onclick="document.getElementById('hudBox').classList.toggle('collapsed'); this.textContent = document.getElementById('hudBox').classList.contains('collapsed') ? 'Vis meny ▲' : 'Skjul ▼';">Skjul ▼</button>
   <h3>Velg Gaussian Splat-modell</h3>
+  <div class="hud-body">
   <div class="model-btns" id="modelBtns">
     <button class="mbtn active" data-id="03_MediaBench_Hero_RTX">
       <span>✦ 03 MediaBench (RTX 3090)</span><span class="sub mono">Neural 3DGS</span>
@@ -133,6 +153,7 @@
   <div class="dl-row">
     <a class="dl-btn primary" id="dlPly" href="exports/splats/03_MediaBench_Hero.ply" download>Last ned .PLY</a>
     <a class="dl-btn" id="dlSplat" href="exports/splats/03_MediaBench_Hero.splat" download>Last ned .SPLAT</a>
+  </div>
   </div>
 </div>
 
@@ -425,25 +446,55 @@ let autoRotate = true;
 let splatScale = 1.25;
 
 let dragMode = 0, lastX = 0, lastY = 0;
+const activePointers = new Map();
+let lastPinchDist = 0;
+
 canvas.addEventListener("pointerdown", e => {
-  dragMode = e.button === 2 ? 2 : 1;
+  activePointers.set(e.pointerId, { x: e.clientX, y: e.clientY });
   autoRotate = false;
-  lastX = e.clientX; lastY = e.clientY;
   canvas.setPointerCapture(e.pointerId);
+  if (activePointers.size === 1) {
+    dragMode = e.button === 2 ? 2 : 1;
+    lastX = e.clientX; lastY = e.clientY;
+  } else if (activePointers.size === 2) {
+    dragMode = 3; // 2-finger pinch zoom!
+    const pts = Array.from(activePointers.values());
+    lastPinchDist = Math.hypot(pts[0].x - pts[1].x, pts[0].y - pts[1].y);
+  }
 });
 canvas.addEventListener("pointermove", e => {
+  if (!activePointers.has(e.pointerId)) return;
+  activePointers.set(e.pointerId, { x: e.clientX, y: e.clientY });
+  if (activePointers.size === 2) {
+    const pts = Array.from(activePointers.values());
+    const d = Math.hypot(pts[0].x - pts[1].x, pts[0].y - pts[1].y);
+    if (lastPinchDist > 0) {
+      radius = Math.max(0.55, Math.min(6.0, radius * (lastPinchDist / Math.max(10, d))));
+    }
+    lastPinchDist = d;
+    return;
+  }
   if (!dragMode) return;
   const dx = e.clientX - lastX, dy = e.clientY - lastY;
   lastX = e.clientX; lastY = e.clientY;
   if (dragMode === 1) {
     yaw -= dx * 0.0065;
     pitch = Math.max(-1.2, Math.min(1.35, pitch + dy * 0.0065));
-  } else {
+  } else if (dragMode === 2) {
     target[0] -= dx * 0.0018 * radius;
     target[1] += dy * 0.0018 * radius;
   }
 });
-canvas.addEventListener("pointerup", () => { dragMode = 0; });
+function endPtr(e) {
+  activePointers.delete(e.pointerId);
+  if (activePointers.size === 0) dragMode = 0;
+  else if (activePointers.size === 1) {
+    const p = Array.from(activePointers.values())[0];
+    lastX = p.x; lastY = p.y; dragMode = 1;
+  }
+}
+canvas.addEventListener("pointerup", endPtr);
+canvas.addEventListener("pointercancel", endPtr);
 canvas.addEventListener("contextmenu", e => e.preventDefault());
 canvas.addEventListener("dblclick", () => { autoRotate = !autoRotate; });
 canvas.addEventListener("wheel", e => {
