@@ -1,7 +1,7 @@
-# KUBE20 · Prototype #1 — P1-SPLIT v9 FINAL (100 % Hyllevare)
+# KUBE20 · Prototype #1 — P1-SPLIT v10 FINAL (Topp/Bunn Pivot · 100 % Mekanisk)
 
 - **Yttermål:** `390 × 390 × 538 mm`
-- **Konstruksjon:** 0 boring i aluminium · 0 hull i sidepanelene · 0 synlige skruehoder på utsiden · Sidehengslet dør (venstre) · 3 mm standard Alubond/Dibond
+- **Konstruksjon:** 0 boring i aluminium · 0 tape · 0 hull i sidepaneler eller dør · Skjulte topp/bunn pivot-klemhengsler · 3 mm standard Alubond/Dibond
 - **Estimert totalkost:** ~2 350 kr inkl. mva/frakt
 - **Produksjonsfiler:**
   - `cad_exports/KUBE20_P1_SPLIT_Verkstedtegning.pdf` (A3 målsatt verkstedtegning v9)
@@ -22,7 +22,7 @@
 | **6 m** | Cover profile Aluminium B-type slot 6 | Anodisert alu dekklist for synlige ytterspor | https://www.motedis-no.com/en/Cover-profile-Aluminium-B-type-slot-6 |
 | **10 m** | Profile lip / rubber gasket B-type slot 6 | Gummipakning som holder 3 mm plater stramme & lydløse | https://www.motedis-no.com/en/ |
 | **4 stk** | Levelling foot D19 M6×40 | Skrus rett opp gjennom bunn-kubene inn i 320 mm stolpene | https://www.motedis-no.com/en/Levelling-foot-D19-M640 |
-| **2 stk** | Internal Hinge 20 (set, removable) | 2-delt skjult innvendig hengsel på venstre stolpe | https://www.motedis-no.com/en/Internal-Hinge-20-as-set-removable |
+| **1 sett (2 stk)** | Glass-/platedør Pivot-klemhengsler (3–6 mm) | Klemmer mekanisk rundt topp/bunn på 3 mm dør m/ pinolskruer (0 tape, 0 hull) — Ø5 mm tapp rett i T-sporet! | BeslagOnline / Häfele / Amazon |
 | **14 + 14** | T-nut B-type slot 6 M4 (`S6BHASNM4`) + `M4×10` skruer | 4 til hengsler + 2 til magnetlås + 8 til trinnløs midthylle | https://www.motedis-no.com/en/T-nut-B-type-slot-6-M4 |
 
 ---
@@ -41,7 +41,6 @@ Send vedlagt `KUBE20_P1_SPLIT_Alubond_Panels_1to1.dxf` til platekutter (`skiltpa
 ## ORDRE C — BILTEMA / CLAS OHLSON / JERNVARE
 
 - **4 stk:** `M6×50` pinneskruer / gjengestang (kobler 320 mm + 130 mm stolper gjennom midt-kubene)
-- **1 rull:** **3M VHB 5952** dobbeltsidig monteringstape (fester hengselbladene usynlig på baksiden av døren)
 - **4 stk:** Små `M4` L-hyllebærere (skrus i M4 T-mutterne i stolpene — trinnløs midthylle, 0 hull i sidepanelene!)
 - **1 stk:** Kompakt møbel-magnetlås (monteres på høyre stolpe)
 - **1 stk:** `96 mm` børstet messing møbelgrep (cc 72 mm, monteres vertikalt på høyre dørkant)
