@@ -1019,8 +1019,8 @@ function applyMaterials(root) {
   const p = PANEL_STYLES[curPanel];
   const a = ACCENT_STYLES[curAccent];
   const isSilver = curFrame === 'silver';
-  const frameHex = isSilver ? 0xD0D3D7 : 0x202226;
-  const cubeHex  = isSilver ? 0xBFC3C8 : 0x1A1C20;
+  const frameHex = isSilver ? 0xC8CCD0 : 0x202226;
+  const cubeHex  = isSilver ? 0xB8BCC2 : 0x1A1C20;
 
   root.traverse(obj => {
     if (!obj.isMesh) return;
@@ -1035,17 +1035,17 @@ function applyMaterials(root) {
         m.map = TEX_OAK.colorTex;
         m.bumpMap = TEX_OAK.bumpTex;
         m.bumpScale = 0.0022;
-        m.roughness = 0.52;
+        m.roughness = 0.54;
         m.metalness = 0.02;
-        m.envMapIntensity = 0.65;
+        m.envMapIntensity = 0.58;
       } else if (curPanel === 'alu') {
         m.color.setHex(p.hex);
         m.map = null;
         m.bumpMap = TEX_BRUSHED;
-        m.bumpScale = 0.0014;
-        m.roughness = 0.24;
-        m.metalness = 0.90;
-        m.envMapIntensity = 1.15;
+        m.bumpScale = 0.0012;
+        m.roughness = 0.38;
+        m.metalness = 0.80;
+        m.envMapIntensity = 0.76;
       } else {
         m.color.setHex(p.hex);
         m.map = null;
@@ -1053,42 +1053,43 @@ function applyMaterials(root) {
         m.bumpScale = 0.0007;
         m.roughness = p.rough;
         m.metalness = p.metal;
-        m.envMapIntensity = 0.85;
+        m.envMapIntensity = 0.75;
       }
       m.needsUpdate = true;
     } else if (mn.includes('Frame_Alu') || mn.includes('Frame_Strip')) {
+      // Authentic satin-matte anodized aluminium (not chrome!)
       m.color.setHex(frameHex);
       m.bumpMap = TEX_BRUSHED;
-      m.bumpScale = isSilver ? 0.0011 : 0.0008;
-      m.roughness = isSilver ? 0.24 : 0.34;
-      m.metalness = isSilver ? 0.90 : 0.72;
-      m.envMapIntensity = isSilver ? 1.15 : 0.95;
+      m.bumpScale = isSilver ? 0.0008 : 0.0006;
+      m.roughness = isSilver ? 0.44 : 0.50;
+      m.metalness = isSilver ? 0.78 : 0.52;
+      m.envMapIntensity = isSilver ? 0.68 : 0.56;
       m.needsUpdate = true;
     } else if (mn.includes('Frame_Cube')) {
       m.color.setHex(cubeHex);
       m.bumpMap = TEX_POWDER;
-      m.bumpScale = 0.0008;
-      m.roughness = isSilver ? 0.28 : 0.38;
-      m.metalness = isSilver ? 0.86 : 0.68;
-      m.envMapIntensity = isSilver ? 1.10 : 0.90;
+      m.bumpScale = 0.0007;
+      m.roughness = isSilver ? 0.48 : 0.54;
+      m.metalness = isSilver ? 0.72 : 0.48;
+      m.envMapIntensity = isSilver ? 0.62 : 0.52;
       m.needsUpdate = true;
     } else if (mn.includes('Accent_Hardware')) {
       m.color.setHex(a.hex);
       m.bumpMap = TEX_BRUSHED;
-      m.bumpScale = 0.0012;
-      m.roughness = a.rough;
-      m.metalness = a.metal;
-      m.envMapIntensity = curAccent === 'brass' ? 1.35 : 1.05;
+      m.bumpScale = 0.0010;
+      m.roughness = curAccent === 'brass' ? 0.26 : 0.38;
+      m.metalness = curAccent === 'brass' ? 0.92 : (curAccent === 'silver' ? 0.80 : 0.55);
+      m.envMapIntensity = curAccent === 'brass' ? 1.15 : 0.72;
       m.needsUpdate = true;
     } else if (mn.includes('Steel_Chrome') || mn.includes('Steel_Zinc')) {
-      m.roughness = 0.18;
-      m.metalness = 0.94;
-      m.envMapIntensity = 1.25;
+      m.roughness = 0.28;
+      m.metalness = 0.88;
+      m.envMapIntensity = 0.88;
       m.needsUpdate = true;
     } else if (mn.includes('Rubber_Black')) {
-      m.roughness = 0.78;
+      m.roughness = 0.82;
       m.metalness = 0.02;
-      m.envMapIntensity = 0.45;
+      m.envMapIntensity = 0.40;
       m.needsUpdate = true;
     }
   });
