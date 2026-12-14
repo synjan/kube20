@@ -619,9 +619,22 @@ function loadActive() {
     const root = gltf.scene;
     root.userData.doorPivot = null;
     root.userData.valetRoot = null;
+    root.userData.stayWall = null;
+    root.userData.stayDoor = null;
+    root.userData.stayArm = null;
     root.traverse(o => {
       if (o.name.startsWith('Door_Pivot')) root.userData.doorPivot = o;
       if (o.name.startsWith('Interior_Valet_Root')) root.userData.valetRoot = o;
+      if (o.name.startsWith('LidStay_WallPin')) root.userData.stayWall = o;
+      if (o.name.startsWith('LidStay_DoorBracket')) root.userData.stayDoor = o;
+      if (o.name.startsWith('LidStay_Arm')) {
+        root.userData.stayArm = o;
+        if (o.geometry) {
+          o.geometry.computeBoundingBox();
+          const sz = o.geometry.boundingBox.getSize(new THREE.Vector3());
+          root.userData.stayBaseLen = Math.max(sz.x, sz.y, sz.z, 0.01);
+        }
+      }
     });
     cache[key] = root;
     scene.add(root);
@@ -734,11 +747,31 @@ window.addEventListener('resize', () => {
 renderBom();
 loadActive();
 
+const _vW = new THREE.Vector3(), _vD = new THREE.Vector3(), _vDir = new THREE.Vector3(), _vMid = new THREE.Vector3(), _vAxis = new THREE.Vector3(0, 1, 0);
 function animate() {
   requestAnimationFrame(animate);
   if (activeRoot) {
     const pivot = activeRoot.userData.doorPivot;
     if (pivot) pivot.rotation.x += (doorTargetRot - pivot.rotation.x) * 0.12;
+    // Live 2-point kinematics for 90-deg LidStay_Arm so it stays bolted to BOTH wall & open door!
+    const sw = activeRoot.userData.stayWall, sd = activeRoot.userData.stayDoor, sa = activeRoot.userData.stayArm;
+    if (sw && sd && sa && curMode === 'asm') {
+      activeRoot.updateMatrixWorld(true);
+      sw.getWorldPosition(_vW);
+      sd.getWorldPosition(_vD);
+      _vMid.addVectors(_vW, _vD).multiplyScalar(0.5);
+      _vDir.subVectors(_vD, _vW);
+      const dist = _vDir.length();
+      if (dist > 0.005) {
+        sa.parent.worldToLocal(_vMid);
+        sa.position.copy(_vMid);
+        _vDir.normalize();
+        // Blender local Z -> glTF local Y!
+        sa.quaternion.setFromUnitVectors(_vAxis, _vDir);
+        const baseLen = activeRoot.userData.stayBaseLen || 0.08;
+        sa.scale.set(1, dist / baseLen, 1);
+      }
+    }
     const valet = activeRoot.userData.valetRoot;
     if (valet) {
       const targetZ = (doorOpen && interior.valet && curMode === 'asm') ? 0.15 : -0.008;
