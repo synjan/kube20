@@ -615,7 +615,7 @@ function loadActive() {
   };
 
   if (cache[key]) { finish(cache[key]); return; }
-  loader.load(`exports/glb/${key}.glb?v=9`, gltf => {
+  loader.load(`exports/glb/${key}.glb?v=10`, gltf => {
     const root = gltf.scene;
     root.userData.doorPivot = null;
     root.userData.valetRoot = null;
