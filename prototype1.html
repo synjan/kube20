@@ -309,7 +309,7 @@
             <button class="pchip" onclick="applyPreset('black','oak','brass','clean')"><i style="background:#9A714B;"></i>Sort + Eik</button>
           </div>
 
-          <div class="lbl-row"><span>Paneler (4 mm)</span><span class="lbl-val" id="lblPanel">Ruby Red</span></div>
+          <div class="lbl-row"><span>Paneler (3 mm)</span><span class="lbl-val" id="lblPanel">Ruby Red</span></div>
           <div class="dots" id="swPanel">
             <button class="cdot active" data-val="ruby" title="Ruby Red" style="background:#B82328;" onclick="setPanel('ruby','Ruby Red')"></button>
             <button class="cdot" data-val="cobalt" title="Cobalt Blue" style="background:#1B4B8A;" onclick="setPanel('cobalt','Cobalt Blue')"></button>
@@ -340,12 +340,12 @@
         <!-- TAB 2: INNREDNING -->
         <div class="pane" id="pane-interior">
           <div class="trow on" id="int-shelf" onclick="toggleInterior('shelf')">
-            <div><strong>Justerbar midthylle</strong><span>4 mm Alubond-hylle (338×324 mm) på 4 messing-pinner</span></div>
+            <div><strong>Justerbar midthylle</strong><span>3 mm Alubond-hylle (338×324 mm) på 4 M4 L-vinkler i T-sporet</span></div>
             <div class="switch"></div>
           </div>
           <div style="margin-top:12px; padding:12px 14px; background:#FAF9F6; border:1px solid var(--line); border-radius:10px; font-size:12px; color:var(--muted); line-height:1.5;">
             <strong style="color:var(--ink); display:block; margin-bottom:2px;">100 % mekanisk &amp; enkel konstruksjon</strong>
-            Ingen skuffeskinner, ingen elektronikk eller kabler — kun ren 20×20 aluminium, 4 mm Alubond og valgfri midthylle.
+            Ingen skuffeskinner, ingen elektronikk eller kabler — kun ren 20×20 aluminium, 3 mm Alubond, mekaniske pivot-klemhengsler og valgfri midthylle.
           </div>
         </div>
 
@@ -362,67 +362,62 @@
     </aside>
   </section>
 
-  <!-- RYDDIG GALLERI — 100 % P1-SPLIT -->
+  <!-- RYDDIG GALLERI — 100 % P1-SPLIT v10 FINAL -->
   <div class="gal-head">
-    <h2>P1-SPLIT — CAD v4 &amp; Miljøbilder</h2>
+    <h2>P1-SPLIT v10 FINAL — CAD &amp; Miljøbilder</h2>
     <div class="filters">
-      <button class="fil active" onclick="filterGal('all', this)">Alle (11)</button>
-      <button class="fil" onclick="filterGal('cad', this)">★ CAD v4 (6)</button>
+      <button class="fil active" onclick="filterGal('all', this)">Alle (10)</button>
+      <button class="fil" onclick="filterGal('cad', this)">★ CAD v10 (7)</button>
       <button class="fil" onclick="filterGal('split', this)">Miljøbilder (3)</button>
-      <button class="fil" onclick="filterGal('detail', this)">Detaljer (2)</button>
     </div>
   </div>
 
   <div class="gallery" id="galGrid">
-    <div class="gcard" data-cat="cad" onclick="openLb('proto1_img/v4_split_knolling_bom.jpg?v=7','CAD v4 Komponentoversikt (2400×1600) · Alle 100 % standard Motedis-deler, 4 mm Alubond-paneler &amp; midthylle')">
-      <img src="proto1_img/v4_split_knolling_bom.jpg?v=7" alt="CAD v4 Komplett Komponentoversikt Knolling" loading="lazy" />
-      <div class="gcap">★ CAD v4 · Komponentoversikt<span>Knolling BOM</span></div>
+    <div class="gcard" data-cat="cad" onclick="openLb('proto1_img/v4_split_knolling_bom.jpg?v=15','CAD v10 Komponentoversikt (2400×1600) · 20 profiler (0 boring), 12× 20-3D kuber, 28× M6×16, 4× M6×50, 2× pivot-klemmer &amp; 11× 3 mm Alubond')">
+      <img src="proto1_img/v4_split_knolling_bom.jpg?v=15" alt="CAD v10 Komplett Komponentoversikt Knolling" loading="lazy" />
+      <div class="gcap">★ CAD v10 · Komponentoversikt<span>Knolling BOM</span></div>
     </div>
-    <div class="gcard" data-cat="cad" onclick="openLb('proto1_img/v4_real_motedis_cube_macro.jpg?v=5','CAD v4 Macro (1920×1440) · Ekte Motedis 3D-hjørnekube + ekte 20×20 B-type STEP-profil')">
-      <img src="proto1_img/v4_real_motedis_cube_macro.jpg?v=5" alt="CAD v4 Ekte Motedis 3D-kube Macro" loading="lazy" />
-      <div class="gcap">★ CAD v4 · Ekte 3D-Kube Macro<span>Motedis STEP</span></div>
+    <div class="gcard" data-cat="cad" onclick="openLb('proto1_img/v4_real_motedis_cube_macro.jpg?v=15','CAD v10 Macro (1920×1440) · Ekte Motedis 20-3D hjørnekube, børstet messing snap-caps &amp; 20×20 B-type STEP-profil')">
+      <img src="proto1_img/v4_real_motedis_cube_macro.jpg?v=15" alt="CAD v10 Ekte Motedis 3D-kube Macro" loading="lazy" />
+      <div class="gcap">★ CAD v10 · Ekte 3D-Kube Macro<span>Motedis STEP</span></div>
     </div>
-    <div class="gcard" data-cat="cad" onclick="openLb('proto1_img/v4_split_ruby_hero.jpg?v=14','CAD v10 (1600×1200) · P1-SPLIT Ruby Red — 12× kuber, topp/bunn pivot-klemhengsler &amp; vertikalt messinggrep')">
-      <img src="proto1_img/v4_split_ruby_hero.jpg?v=14" alt="CAD v10 P1-SPLIT Ruby Hero" loading="lazy" />
+    <div class="gcard" data-cat="cad" onclick="openLb('proto1_img/v4_split_ruby_hero.jpg?v=15','CAD v10 (1600×1200) · P1-SPLIT Ruby Red — 12× kuber, topp/bunn pivot-klemhengsler &amp; vertikalt messinggrep')">
+      <img src="proto1_img/v4_split_ruby_hero.jpg?v=15" alt="CAD v10 P1-SPLIT Ruby Hero" loading="lazy" />
       <div class="gcap">★ CAD v10 · P1-SPLIT Hero<span>Pivot-hengsler</span></div>
     </div>
-    <div class="gcard" data-cat="cad" onclick="openLb('proto1_img/v4_split_open_interior.jpg?v=14','CAD v10 (1600×1200) · Åpen 100° pivot-dør — mekaniske topp/bunn klemhengsler (0 tape, 0 hull i døren!)')">
-      <img src="proto1_img/v4_split_open_interior.jpg?v=14" alt="CAD v10 Åpen innredning" loading="lazy" />
+    <div class="gcard" data-cat="cad" onclick="openLb('proto1_img/v4_split_open_interior.jpg?v=15','CAD v10 (1600×1200) · Åpen 100° pivot-dør — mekaniske topp/bunn klemhengsler (0 tape, 0 hull i døren!)')">
+      <img src="proto1_img/v4_split_open_interior.jpg?v=15" alt="CAD v10 Åpen innredning" loading="lazy" />
       <div class="gcap">★ CAD v10 · Åpen dør (100°)<span>Topp/Bunn Pivot</span></div>
     </div>
-    <div class="gcard" data-cat="cad" onclick="openLb('proto1_img/v4_foot_and_bracket_macro.jpg?v=5','CAD v4 Macro (1920×1440) · Ekte Motedis D19 M6×40 fot, SW10 mutter &amp; S6BBR20 hjørnebrakett')">
-      <img src="proto1_img/v4_foot_and_bracket_macro.jpg?v=5" alt="CAD v4 Fot og brakett macro" loading="lazy" />
-      <div class="gcap">★ CAD v4 · Motedis Fot Macro<span>Cycles HD</span></div>
+    <div class="gcard" data-cat="cad" onclick="openLb('proto1_img/v10_pivot_hinge_macro.jpg?v=15','CAD v10 Macro (1600×1200) · Mekanisk 3–6 mm pivot-klemhengsel med settskruer på baksiden — 0 tape, 0 hull i døren')">
+      <img src="proto1_img/v10_pivot_hinge_macro.jpg?v=15" alt="CAD v10 Pivot-klemhengsel Macro" loading="lazy" />
+      <div class="gcap">★ CAD v10 · Pivot-klemhengsel<span>0 tape · 0 hull</span></div>
     </div>
-    <div class="gcard" data-cat="cad" onclick="openLb('proto1_img/v4_split_exploded_real_cad.jpg?v=11','CAD v8 (1600×1200) · Eksplodert monteringstegning med 12× hjørnekuber, sidehengslet dør &amp; 3 mm Alubond')">
-      <img src="proto1_img/v4_split_exploded_real_cad.jpg?v=11" alt="CAD v8 Eksplodert" loading="lazy" />
-      <div class="gcap">★ CAD v8 · Eksplodert<span>0 boring</span></div>
+    <div class="gcard" data-cat="cad" onclick="openLb('proto1_img/v4_foot_and_bracket_macro.jpg?v=15','CAD v10 Macro (1600×1200) · Bunn 20-3D hjørnekube, messing snap-caps &amp; M6×40 Motedis-fot rett inn i 320 mm stolpe')">
+      <img src="proto1_img/v4_foot_and_bracket_macro.jpg?v=15" alt="CAD v10 Bunn 3D-kube og fot macro" loading="lazy" />
+      <div class="gcap">★ CAD v10 · Bunn-kube &amp; Fot<span>Cycles HD</span></div>
     </div>
-    <div class="gcard" data-cat="split" onclick="openLb('proto1_img/p1_split_ruby_clean.jpg','P1-SPLIT · USM Ruby Red + Natur Alu Clean')">
-      <img src="proto1_img/p1_split_ruby_clean.jpg" alt="P1-SPLIT Ruby Red" loading="lazy" />
-      <div class="gcap">P1-SPLIT · Ruby Red<span>Miljø</span></div>
+    <div class="gcard" data-cat="cad" onclick="openLb('proto1_img/v4_split_exploded_real_cad.jpg?v=15','CAD v10 (1600×1200) · Eksplodert monteringstegning med 12× kuber, 28× M6×16, 4× M6×50 gjengestenger &amp; pivot-dør')">
+      <img src="proto1_img/v4_split_exploded_real_cad.jpg?v=15" alt="CAD v10 Eksplodert" loading="lazy" />
+      <div class="gcap">★ CAD v10 · Eksplodert<span>0 boring</span></div>
     </div>
-    <div class="gcard" data-cat="split" onclick="openLb('proto1_img/p1_split_black_oak.jpg','P1-SPLIT · Sort Ramme + Røykt Eik')">
-      <img src="proto1_img/p1_split_black_oak.jpg" alt="P1-SPLIT Sort og Eik" loading="lazy" />
-      <div class="gcap">P1-SPLIT · Sort &amp; Eik<span>Miljø</span></div>
+    <div class="gcard" data-cat="split" onclick="openLb('proto1_img/p1_split_ruby_clean.jpg?v=15','P1-SPLIT v10 · USM Ruby Red + Natur Alu (12× kuber, pivot-dør &amp; vertikalt messinggrep)')">
+      <img src="proto1_img/p1_split_ruby_clean.jpg?v=15" alt="P1-SPLIT v10 Ruby Red" loading="lazy" />
+      <div class="gcap">P1-SPLIT v10 · Ruby Red<span>Miljø</span></div>
     </div>
-    <div class="gcard" data-cat="split" onclick="openLb('proto1_img/p1_split_sand_clean.jpg','P1-SPLIT · Varm Sand + Natur Alu Clean')">
-      <img src="proto1_img/p1_split_sand_clean.jpg" alt="P1-SPLIT Varm Sand" loading="lazy" />
-      <div class="gcap">P1-SPLIT · Varm Sand<span>Miljø</span></div>
+    <div class="gcard" data-cat="split" onclick="openLb('proto1_img/p1_split_black_oak.jpg?v=15','P1-SPLIT v10 · Sort Ramme + Røykt Eik (12× kuber, pivot-dør &amp; vertikalt messinggrep)')">
+      <img src="proto1_img/p1_split_black_oak.jpg?v=15" alt="P1-SPLIT v10 Sort og Eik" loading="lazy" />
+      <div class="gcap">P1-SPLIT v10 · Sort &amp; Eik<span>Miljø</span></div>
     </div>
-    <div class="gcard" data-cat="detail" onclick="openLb('proto1_img/proto1_open_door.jpg','Åpen 90° klaffdør · innvendige hengsler &amp; beslag')">
-      <img src="proto1_img/proto1_open_door.jpg" alt="Åpen klaffdør" loading="lazy" />
-      <div class="gcap">Åpen 90° klaffdør<span>Interiør</span></div>
-    </div>
-    <div class="gcard" data-cat="detail" onclick="openLb('proto1_img/proto1_corner_macro.jpg','Detalj · 20×20 hjørnekube, messing-hetter &amp; 2 mm spalte')">
-      <img src="proto1_img/proto1_corner_macro.jpg" alt="Hjørnedetalj" loading="lazy" />
-      <div class="gcap">20×20 Hjørnedetalj<span>Macro</span></div>
+    <div class="gcard" data-cat="split" onclick="openLb('proto1_img/p1_split_sand_clean.jpg?v=15','P1-SPLIT v10 · Varm Sand + Natur Alu (12× kuber, pivot-dør &amp; vertikalt messinggrep)')">
+      <img src="proto1_img/p1_split_sand_clean.jpg?v=15" alt="P1-SPLIT v10 Varm Sand" loading="lazy" />
+      <div class="gcap">P1-SPLIT v10 · Varm Sand<span>Miljø</span></div>
     </div>
   </div>
 
   <!-- KOMPAKT NEDLASTINGSLINJE -->
   <div class="dl-strip">
-    <strong>P1-SPLIT v5 Produksjons- &amp; CAD-filer</strong>
+    <strong>P1-SPLIT v10 FINAL Produksjons- &amp; CAD-filer</strong>
     <div class="dl-links">
       <a href="cad_exports/KUBE20_P1_SPLIT_Verkstedtegning.pdf?v=10" target="_blank">📐 Verkstedtegning A3 v10 (.PDF)</a>
       <a href="cad_exports/KUBE20_P1_SPLIT_Alubond_Panels_1to1.dxf" download>✂️ CNC Alubond 1:1 (.DXF)</a>
