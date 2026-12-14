@@ -422,12 +422,14 @@
 
   <!-- KOMPAKT NEDLASTINGSLINJE -->
   <div class="dl-strip">
-    <strong>P1-SPLIT CAD &amp; 3D-Print filer</strong>
+    <strong>P1-SPLIT v5 Produksjons- &amp; CAD-filer</strong>
     <div class="dl-links">
+      <a href="cad_exports/KUBE20_P1_SPLIT_Verkstedtegning.pdf" target="_blank">📐 Verkstedtegning A3 (.PDF)</a>
+      <a href="cad_exports/KUBE20_P1_SPLIT_Alubond_Panels_1to1.dxf" download>✂️ CNC Alubond 1:1 (.DXF)</a>
+      <a href="cad_exports/KUBE20_P1_SPLIT_v5.step" download>🧊 FreeCAD STEP v5 (.STEP)</a>
       <a href="exports/glb/p1_split_asm.glb" download>P1-SPLIT (.GLB)</a>
-      <a href="exports/glb/p1_split_exp.glb" download>P1-SPLIT Eksplodert (.GLB)</a>
+      <a href="exports/glb/p1_split_exp.glb" download>Eksplodert (.GLB)</a>
       <a href="bestilling_prototype_0_2/Motedis_3D_Cube_SnapCap_20x20.stl" download>Bambu A1 Snap-Cap (.STL)</a>
-      <a href="bestilling_prototype_0_2/PROTOTYPE_1_STANDARD_01_NIGHTSTAND.md" download>Handleliste (.MD)</a>
     </div>
   </div>
 </div>
@@ -446,12 +448,12 @@ import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
 
 const BOM = {
   p1_split: {
-    badge: 'P1-SPLIT · 390×390×538 mm',
-    profiles: '4× 490 mm (stolper, M6-fot i bunn) + 12× 350 mm',
-    connectors: '4× 3D-kuber (topp) + 12× skjulte vinkler 20×20',
-    panels: '3× 358×358 · 3× 358×328 · 3× 358×138 mm (4 mm)',
-    door: '1× 346×316×4 mm (2 mm spalte) + 96 mm grep',
-    est: '~2 250 kr inkl. frakt/mva'
+    badge: 'P1-SPLIT v5 · 390×390×538 mm',
+    profiles: '4× 490 mm (Ø6,5 @ 10/350 + M6 bunn) + 8× 350 mm (M6) + 4× 350 mm (topp)',
+    connectors: '4× 20-3D kuber (topp) + 16× skjulte M6×25 sentralskruer (0 synlige vinkler)',
+    panels: '3× 358×358 · 3× 358×328 · 3× 358×138 mm (4 mm m/ 6×6 hjørneklipp) + midthylle 338×324',
+    door: '1× 346×316×4 mm (2 mm spalte) + 96 mm messinggrep + 2× H-20x20-L',
+    est: '~2 200 kr inkl. frakt/mva'
   },
   p1_wide: {
     badge: 'P1-WIDE · 510×390×418 mm',
