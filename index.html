@@ -769,24 +769,135 @@
 import * as THREE from 'three';
 import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
 import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
-import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
 
-// === 3D VIEWER SETUP (Exact P1-SPLIT GLB) ===
+// === 3D VIEWER SETUP (Studio Softbox Lighting + Procedural PBR Textures) ===
 const stage = document.getElementById('stage3d');
 const statusEl = document.getElementById('stageStatus');
 
-const renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true });
+const renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true, powerPreference: 'high-performance' });
 renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
 renderer.setSize(stage.clientWidth, stage.clientHeight);
 renderer.toneMapping = THREE.ACESFilmicToneMapping;
-renderer.toneMappingExposure = 1.14;
+renderer.toneMappingExposure = 1.08;
+renderer.shadowMap.enabled = true;
+renderer.shadowMap.type = THREE.PCFSoftShadowMap;
 stage.appendChild(renderer.domElement);
 
 const scene = new THREE.Scene();
-const pmrem = new THREE.PMREMGenerator(renderer);
-scene.environment = pmrem.fromScene(new RoomEnvironment(), 0.04).texture;
 
-const camera = new THREE.PerspectiveCamera(35, stage.clientWidth / stage.clientHeight, 0.02, 20);
+// Custom Architectural Softbox Studio Environment (clean reflections on brushed alu & brass)
+function createStudioEnv(ren) {
+  const envScene = new THREE.Scene();
+  envScene.background = new THREE.Color(0xd8d5ce);
+  const addSoftbox = (w, h, pos, rot, color, intensity) => {
+    const mat = new THREE.MeshBasicMaterial({ color: new THREE.Color(color).multiplyScalar(intensity) });
+    const mesh = new THREE.Mesh(new THREE.PlaneGeometry(w, h), mat);
+    mesh.position.set(...pos);
+    mesh.rotation.set(...rot);
+    envScene.add(mesh);
+  };
+  // Overhead main softbox
+  addSoftbox(6, 6, [0, 4.5, 0], [Math.PI / 2, 0, 0], 0xfffaf2, 2.2);
+  // Warm key softbox (front-left)
+  addSoftbox(4.5, 3.5, [-3.8, 2.2, 3.0], [0, Math.PI / 3.2, 0], 0xfff4e4, 2.8);
+  // Cool fill softbox (right)
+  addSoftbox(4.0, 3.5, [4.2, 1.8, 1.5], [0, -Math.PI / 2.2, 0], 0xdde8f5, 1.6);
+  // Crisp rim strip (back-top for alu edge highlights)
+  addSoftbox(6.0, 1.4, [0, 2.8, -4.0], [0.4, 0, 0], 0xfff6e8, 2.4);
+  // Subtle dark floor bounce for metallic contrast
+  addSoftbox(10, 10, [0, -2.5, 0], [-Math.PI / 2, 0, 0], 0x6e6a62, 0.7);
+  const pmrem = new THREE.PMREMGenerator(ren);
+  const rt = pmrem.fromScene(envScene, 0.035);
+  pmrem.dispose();
+  return rt.texture;
+}
+scene.environment = createStudioEnv(renderer);
+
+// Procedural PBR Canvas Textures (0 KB network overhead, crisp tactile detail)
+function makeBrushedMetalTex() {
+  const c = document.createElement('canvas');
+  c.width = 512; c.height = 512;
+  const ctx = c.getContext('2d');
+  ctx.fillStyle = '#808080';
+  ctx.fillRect(0, 0, 512, 512);
+  for (let y = 0; y < 512; y++) {
+    const v = 112 + Math.floor(Math.random() * 32);
+    ctx.fillStyle = `rgb(${v},${v},${v})`;
+    ctx.fillRect(0, y, 512, 1);
+  }
+  for (let i = 0; i < 900; i++) {
+    const x = Math.random() * 512, y = Math.random() * 512, len = 40 + Math.random() * 140;
+    const v = Math.random() > 0.5 ? 168 : 88;
+    ctx.fillStyle = `rgba(${v},${v},${v},0.22)`;
+    ctx.fillRect(x, y, len, 1);
+  }
+  const tex = new THREE.CanvasTexture(c);
+  tex.wrapS = tex.wrapT = THREE.RepeatWrapping;
+  tex.repeat.set(3, 3);
+  return tex;
+}
+
+function makePowderCoatTex() {
+  const c = document.createElement('canvas');
+  c.width = 256; c.height = 256;
+  const ctx = c.getContext('2d');
+  const img = ctx.createImageData(256, 256);
+  for (let i = 0; i < img.data.length; i += 4) {
+    const v = 120 + Math.floor(Math.random() * 18);
+    img.data[i] = img.data[i + 1] = img.data[i + 2] = v;
+    img.data[i + 3] = 255;
+  }
+  ctx.putImageData(img, 0, 0);
+  const tex = new THREE.CanvasTexture(c);
+  tex.wrapS = tex.wrapT = THREE.RepeatWrapping;
+  tex.repeat.set(6, 6);
+  return tex;
+}
+
+function makeSmokedOakTextures() {
+  const c = document.createElement('canvas');
+  c.width = 512; c.height = 512;
+  const ctx = c.getContext('2d');
+  ctx.fillStyle = '#7d5938';
+  ctx.fillRect(0, 0, 512, 512);
+  // Subtle organic vertical oak grain
+  for (let x = 0; x < 512; x++) {
+    const wave = Math.sin(x * 0.055) * 14 + Math.sin(x * 0.17) * 6;
+    const base = 110 + wave + (Math.random() - 0.5) * 10;
+    const r = Math.min(255, Math.max(0, Math.round(base * 1.15)));
+    const g = Math.min(255, Math.max(0, Math.round(base * 0.82)));
+    const b = Math.min(255, Math.max(0, Math.round(base * 0.52)));
+    ctx.fillStyle = `rgb(${r},${g},${b})`;
+    ctx.fillRect(x, 0, 1, 512);
+  }
+  // Fine dark wood pores
+  for (let i = 0; i < 2400; i++) {
+    const x = Math.random() * 512, y = Math.random() * 512, h = 12 + Math.random() * 50;
+    ctx.fillStyle = 'rgba(42, 24, 12, 0.24)';
+    ctx.fillRect(x, y, 1.2, h);
+  }
+  const colorTex = new THREE.CanvasTexture(c);
+  colorTex.colorSpace = THREE.SRGBColorSpace;
+  colorTex.wrapS = colorTex.wrapT = THREE.RepeatWrapping;
+  colorTex.repeat.set(1.4, 1.4);
+
+  // Matching grayscale bump map
+  const b = document.createElement('canvas');
+  b.width = 512; b.height = 512;
+  const bctx = b.getContext('2d');
+  bctx.filter = 'grayscale(100%) contrast(140%)';
+  bctx.drawImage(c, 0, 0);
+  const bumpTex = new THREE.CanvasTexture(b);
+  bumpTex.wrapS = bumpTex.wrapT = THREE.RepeatWrapping;
+  bumpTex.repeat.set(1.4, 1.4);
+  return { colorTex, bumpTex };
+}
+
+const TEX_BRUSHED = makeBrushedMetalTex();
+const TEX_POWDER  = makePowderCoatTex();
+const TEX_OAK     = makeSmokedOakTextures();
+
+const camera = new THREE.PerspectiveCamera(34, stage.clientWidth / stage.clientHeight, 0.02, 20);
 
 const controls = new OrbitControls(camera, renderer.domElement);
 controls.enableDamping = true;
@@ -795,18 +906,41 @@ controls.enableZoom = false; // Do not hijack page scroll wheel!
 controls.minDistance = 0.68;
 controls.maxDistance = 2.2;
 
-const dir = new THREE.DirectionalLight(0xffffff, 1.45);
-dir.position.set(1.6, 2.4, 1.5);
-scene.add(dir);
-scene.add(new THREE.AmbientLight(0xffffff, 0.45));
+// 3-Point Architectural Studio Lighting + Real Soft Shadows
+const keyLight = new THREE.DirectionalLight(0xfff7ec, 1.65);
+keyLight.position.set(1.4, 2.6, 1.7);
+keyLight.castShadow = true;
+keyLight.shadow.mapSize.set(2048, 2048);
+keyLight.shadow.camera.near = 0.4;
+keyLight.shadow.camera.far = 6.5;
+keyLight.shadow.camera.left = -0.85;
+keyLight.shadow.camera.right = 0.85;
+keyLight.shadow.camera.top = 0.95;
+keyLight.shadow.camera.bottom = -0.55;
+keyLight.shadow.bias = -0.00035;
+keyLight.shadow.radius = 4.5;
+scene.add(keyLight);
 
-const floor = new THREE.Mesh(
-  new THREE.CircleGeometry(0.75, 48),
-  new THREE.MeshStandardMaterial({ color: 0xe6e3da, roughness: 0.92, metalness: 0.0 })
+const fillLight = new THREE.DirectionalLight(0xdbe7f6, 0.58);
+fillLight.position.set(-2.0, 1.5, 1.2);
+scene.add(fillLight);
+
+const rimLight = new THREE.DirectionalLight(0xffeed8, 0.72);
+rimLight.position.set(-0.6, 2.2, -2.0);
+scene.add(rimLight);
+
+const hemiLight = new THREE.HemisphereLight(0xfffdf8, 0xc8c2b6, 0.42);
+scene.add(hemiLight);
+
+// Seamless Contact Shadow Floor (replaces hard circular disc!)
+const shadowFloor = new THREE.Mesh(
+  new THREE.PlaneGeometry(3.2, 3.2),
+  new THREE.ShadowMaterial({ opacity: 0.22 })
 );
-floor.rotation.x = -Math.PI / 2;
-floor.position.y = -0.001;
-scene.add(floor);
+shadowFloor.rotation.x = -Math.PI / 2;
+shadowFloor.position.y = -0.0005;
+shadowFloor.receiveShadow = true;
+scene.add(shadowFloor);
 
 const loader = new GLTFLoader();
 const cache = {};
@@ -884,30 +1018,78 @@ function applyMaterials(root) {
   if (!root) return;
   const p = PANEL_STYLES[curPanel];
   const a = ACCENT_STYLES[curAccent];
-  const frameHex = curFrame === 'silver' ? 0xC6C9CE : 0x1E2023;
-  const cubeHex  = curFrame === 'silver' ? 0xB4B7BC : 0x181A1D;
-  const frameRough = curFrame === 'silver' ? 0.28 : 0.36;
+  const isSilver = curFrame === 'silver';
+  const frameHex = isSilver ? 0xD0D3D7 : 0x202226;
+  const cubeHex  = isSilver ? 0xBFC3C8 : 0x1A1C20;
 
   root.traverse(obj => {
     if (!obj.isMesh) return;
     if (obj.name.startsWith('CoverStrip_')) obj.visible = (curSlot === 'clean');
     const mn = (obj.material && obj.material.name) || '';
+    const m = obj.material;
+    if (!m) return;
+
     if (mn.includes('Panel_Alubond')) {
-      obj.material.color.setHex(p.hex);
-      obj.material.roughness = p.rough;
-      obj.material.metalness = p.metal;
+      if (curPanel === 'oak') {
+        m.color.setHex(0xffffff);
+        m.map = TEX_OAK.colorTex;
+        m.bumpMap = TEX_OAK.bumpTex;
+        m.bumpScale = 0.0022;
+        m.roughness = 0.52;
+        m.metalness = 0.02;
+        m.envMapIntensity = 0.65;
+      } else if (curPanel === 'alu') {
+        m.color.setHex(p.hex);
+        m.map = null;
+        m.bumpMap = TEX_BRUSHED;
+        m.bumpScale = 0.0014;
+        m.roughness = 0.24;
+        m.metalness = 0.90;
+        m.envMapIntensity = 1.15;
+      } else {
+        m.color.setHex(p.hex);
+        m.map = null;
+        m.bumpMap = TEX_POWDER;
+        m.bumpScale = 0.0007;
+        m.roughness = p.rough;
+        m.metalness = p.metal;
+        m.envMapIntensity = 0.85;
+      }
+      m.needsUpdate = true;
     } else if (mn.includes('Frame_Alu') || mn.includes('Frame_Strip')) {
-      obj.material.color.setHex(frameHex);
-      obj.material.roughness = frameRough;
-      obj.material.metalness = curFrame === 'silver' ? 0.88 : 0.72;
+      m.color.setHex(frameHex);
+      m.bumpMap = TEX_BRUSHED;
+      m.bumpScale = isSilver ? 0.0011 : 0.0008;
+      m.roughness = isSilver ? 0.24 : 0.34;
+      m.metalness = isSilver ? 0.90 : 0.72;
+      m.envMapIntensity = isSilver ? 1.15 : 0.95;
+      m.needsUpdate = true;
     } else if (mn.includes('Frame_Cube')) {
-      obj.material.color.setHex(cubeHex);
-      obj.material.roughness = frameRough + 0.04;
-      obj.material.metalness = curFrame === 'silver' ? 0.84 : 0.70;
+      m.color.setHex(cubeHex);
+      m.bumpMap = TEX_POWDER;
+      m.bumpScale = 0.0008;
+      m.roughness = isSilver ? 0.28 : 0.38;
+      m.metalness = isSilver ? 0.86 : 0.68;
+      m.envMapIntensity = isSilver ? 1.10 : 0.90;
+      m.needsUpdate = true;
     } else if (mn.includes('Accent_Hardware')) {
-      obj.material.color.setHex(a.hex);
-      obj.material.roughness = a.rough;
-      obj.material.metalness = a.metal;
+      m.color.setHex(a.hex);
+      m.bumpMap = TEX_BRUSHED;
+      m.bumpScale = 0.0012;
+      m.roughness = a.rough;
+      m.metalness = a.metal;
+      m.envMapIntensity = curAccent === 'brass' ? 1.35 : 1.05;
+      m.needsUpdate = true;
+    } else if (mn.includes('Steel_Chrome') || mn.includes('Steel_Zinc')) {
+      m.roughness = 0.18;
+      m.metalness = 0.94;
+      m.envMapIntensity = 1.25;
+      m.needsUpdate = true;
+    } else if (mn.includes('Rubber_Black')) {
+      m.roughness = 0.78;
+      m.metalness = 0.02;
+      m.envMapIntensity = 0.45;
+      m.needsUpdate = true;
     }
   });
 }
@@ -931,6 +1113,10 @@ function loadActive() {
     root.userData.doorPivot = null;
     root.traverse(o => {
       if (o.name.startsWith('Door_Pivot')) root.userData.doorPivot = o;
+      if (o.isMesh) {
+        o.castShadow = true;
+        o.receiveShadow = true;
+      }
     });
     cache[key] = root;
     scene.add(root);
