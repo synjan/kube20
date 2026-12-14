@@ -23,7 +23,7 @@
 | **10 m** | Profile lip / rubber gasket B-type slot 6 | Gummipakning som holder 3 mm plater stramme & lydløse | https://www.motedis-no.com/en/ |
 | **4 stk** | Levelling foot D19 M6×40 | Skrus rett opp gjennom bunn-kubene inn i 320 mm stolpene | https://www.motedis-no.com/en/Levelling-foot-D19-M640 |
 | **1 sett (2 stk)** | Glass-/platedør Pivot-klemhengsler (3–6 mm) | Klemmer mekanisk rundt topp/bunn på 3 mm dør m/ pinolskruer (0 tape, 0 hull) — Ø5 mm tapp rett i T-sporet! | BeslagOnline / Häfele / Amazon |
-| **14 + 14** | T-nut B-type slot 6 M4 (`S6BHASNM4`) + `M4×10` skruer | 4 til hengsler + 2 til magnetlås + 8 til trinnløs midthylle | https://www.motedis-no.com/en/T-nut-B-type-slot-6-M4 |
+| **10 + 10** | T-nut B-type slot 6 M4 (`S6BHASNM4`) + `M4×10` skruer | 4 til pivot-bøssinger + 2 til magnetlås + 4 til `2× 15×15 mm` alu-bæreskinner | https://www.motedis-no.com/en/T-nut-B-type-slot-6-M4 |
 
 ---
 
@@ -41,7 +41,7 @@ Send vedlagt `KUBE20_P1_SPLIT_Alubond_Panels_1to1.dxf` til platekutter (`skiltpa
 ## ORDRE C — BILTEMA / CLAS OHLSON / JERNVARE
 
 - **4 stk:** `M6×50` pinneskruer / gjengestang (kobler 320 mm + 130 mm stolper gjennom midt-kubene)
-- **4 stk:** Små `M4` L-hyllebærere (skrus i M4 T-mutterne i stolpene — trinnløs midthylle, 0 hull i sidepanelene!)
+- **1 m (kappes i 2× 380 mm):** `15 × 15 × 1,5 mm` anodisert aluminium vinkelprofil (Biltema/Bauhaus/Clas Ohlson) + `10 mm` selvklebende EPDM-gummilist — skrus i 4× M4 T-muttere i stolpene for trinnløs, klirrefri midthylle med 100 % klaring til døren!
 - **1 stk:** Kompakt møbel-magnetlås (monteres på høyre stolpe)
 - **1 stk:** `96 mm` børstet messing møbelgrep (cc 72 mm, monteres vertikalt på høyre dørkant)
 - **4 stk:** `Ø18 mm` filtknotter (under gummiføttene for å beskytte parkett)
@@ -54,4 +54,4 @@ Send vedlagt `KUBE20_P1_SPLIT_Alubond_Panels_1to1.dxf` til platekutter (`skiltpa
 3. **Nedre vegger:** Skyv ned venstre, høyre og bakre `358×328`-plater i T-sporene.
 4. **Midtramme:** Skru `4× M6×50` pinneskruer halvveis ned i `320 mm`-stolpene, tre de 4 midt-kubene nedpå, monter `4× 350 mm` + midtplaten (`358×358`).
 5. **Øvre nivå:** Skru de `4× 130 mm`-stolpene ned på pinneskruene, skyv ned øvre sider/bak (`358×138`), og skru på topprammen (4 topp-kuber + `4× 350 mm` + toppplate `358×358`).
-6. **Innredning & dør:** Monter 4× L-hyllebærere i T-sporet (legg på midthyllen), fest magnetlås på høyre stolpe, monter `2× H-20x20-L` på venstre stolpe, rengjør dørens bakside med sprit og fest den på hengslene med **3M VHB 5952**, skru på messinggrepet og klikk på **28× messing snap-caps** + aluminiums-dekklister!
+6. **Innredning & dør:** Monter `2× 15×15 mm` alu-bæreskinner (380 mm) med EPDM-list i de 4× M4 T-mutterne i stolpene og legg på midthyllen (`338×324 mm`, stopper ~23 mm bak front for fri dørsving). Fest magnetlås på høyre stolpe, klem fast topp/bunn pivot-klemhengsler rundt døren (0 tape, 0 hull i døren!) og sett pivot-tappene i T-sporet på midt- og bunnprofil. Skru på vertikalt `96 mm` messinggrep, og klikk på **28× messing snap-caps** + aluminiums-dekklister!
