@@ -382,9 +382,9 @@
       <img src="proto1_img/v4_real_motedis_cube_macro.jpg?v=5" alt="CAD v4 Ekte Motedis 3D-kube Macro" loading="lazy" />
       <div class="gcap">★ CAD v4 · Ekte 3D-Kube Macro<span>Motedis STEP</span></div>
     </div>
-    <div class="gcard" data-cat="cad" onclick="openLb('proto1_img/v4_split_ruby_hero.jpg?v=5','CAD v4 (1600×1200) · P1-SPLIT Ruby Red — ekte Motedis 20×20 STEP-profil &amp; M6-føtter')">
-      <img src="proto1_img/v4_split_ruby_hero.jpg?v=5" alt="CAD v4 P1-SPLIT Ruby Hero" loading="lazy" />
-      <div class="gcap">★ CAD v4 · P1-SPLIT Hero<span>Cycles HD</span></div>
+    <div class="gcard" data-cat="cad" onclick="openLb('proto1_img/v4_split_ruby_hero.jpg?v=8','CAD v6 (1600×1200) · P1-SPLIT Ruby Red — 8× Motedis 20-3D hjørnekuber topp &amp; bunn + M6-føtter')">
+      <img src="proto1_img/v4_split_ruby_hero.jpg?v=8" alt="CAD v6 P1-SPLIT Ruby Hero" loading="lazy" />
+      <div class="gcap">★ CAD v6 · P1-SPLIT Hero<span>8× 3D-Kuber</span></div>
     </div>
     <div class="gcard" data-cat="cad" onclick="openLb('proto1_img/v4_split_open_interior.jpg?v=7','CAD v4 (1600×1200) · Åpen klaffdør, justerbar midthylle, 90° klaffstøtte &amp; Motedis S6BBR20-vinkler')">
       <img src="proto1_img/v4_split_open_interior.jpg?v=7" alt="CAD v4 Åpen innredning" loading="lazy" />
@@ -394,9 +394,9 @@
       <img src="proto1_img/v4_foot_and_bracket_macro.jpg?v=5" alt="CAD v4 Fot og brakett macro" loading="lazy" />
       <div class="gcap">★ CAD v4 · Motedis Fot Macro<span>Cycles HD</span></div>
     </div>
-    <div class="gcard" data-cat="cad" onclick="openLb('proto1_img/v4_split_exploded_real_cad.jpg?v=7','CAD v4 (1600×1200) · Eksplodert monteringstegning med alle Motedis STEP-deler')">
-      <img src="proto1_img/v4_split_exploded_real_cad.jpg?v=7" alt="CAD v4 Eksplodert" loading="lazy" />
-      <div class="gcap">★ CAD v4 · Eksplodert<span>Cycles HD</span></div>
+    <div class="gcard" data-cat="cad" onclick="openLb('proto1_img/v4_split_exploded_real_cad.jpg?v=8','CAD v6 (1600×1200) · Eksplodert monteringstegning med 8× 20-3D hjørnekuber &amp; alle Motedis STEP-deler')">
+      <img src="proto1_img/v4_split_exploded_real_cad.jpg?v=8" alt="CAD v6 Eksplodert" loading="lazy" />
+      <div class="gcap">★ CAD v6 · Eksplodert<span>Cycles HD</span></div>
     </div>
     <div class="gcard" data-cat="split" onclick="openLb('proto1_img/p1_split_ruby_clean.jpg','P1-SPLIT · USM Ruby Red + Natur Alu Clean')">
       <img src="proto1_img/p1_split_ruby_clean.jpg" alt="P1-SPLIT Ruby Red" loading="lazy" />
@@ -424,9 +424,9 @@
   <div class="dl-strip">
     <strong>P1-SPLIT v5 Produksjons- &amp; CAD-filer</strong>
     <div class="dl-links">
-      <a href="cad_exports/KUBE20_P1_SPLIT_Verkstedtegning.pdf" target="_blank">📐 Verkstedtegning A3 (.PDF)</a>
+      <a href="cad_exports/KUBE20_P1_SPLIT_Verkstedtegning.pdf?v=6" target="_blank">📐 Verkstedtegning A3 v6 (.PDF)</a>
       <a href="cad_exports/KUBE20_P1_SPLIT_Alubond_Panels_1to1.dxf" download>✂️ CNC Alubond 1:1 (.DXF)</a>
-      <a href="cad_exports/KUBE20_P1_SPLIT_v5.step" download>🧊 FreeCAD STEP v5 (.STEP)</a>
+      <a href="cad_exports/KUBE20_P1_SPLIT_v6.step" download>🧊 FreeCAD STEP v6 (.STEP)</a>
       <a href="exports/glb/p1_split_asm.glb" download>P1-SPLIT (.GLB)</a>
       <a href="exports/glb/p1_split_exp.glb" download>Eksplodert (.GLB)</a>
       <a href="bestilling_prototype_0_2/Motedis_3D_Cube_SnapCap_20x20.stl" download>Bambu A1 Snap-Cap (.STL)</a>
@@ -448,12 +448,12 @@ import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
 
 const BOM = {
   p1_split: {
-    badge: 'P1-SPLIT v5 · 390×390×538 mm',
-    profiles: '4× 490 mm (Ø6,5 @ 10/350 + M6 bunn) + 8× 350 mm (M6) + 4× 350 mm (topp)',
-    connectors: '4× 20-3D kuber (topp) + 16× skjulte M6×25 sentralskruer (0 synlige vinkler)',
+    badge: 'P1-SPLIT v6 · 390×390×538 mm',
+    profiles: '4× 470 mm (M6 begge ender · Ø6,5 @ 330) + 12× 350 mm (M6)',
+    connectors: '8× 20-3D hjørnekuber (topp + bunn, 20× messing caps) + 8× skjulte M6×25 (midt)',
     panels: '3× 358×358 · 3× 358×328 · 3× 358×138 mm (4 mm m/ 6×6 hjørneklipp) + midthylle 338×324',
     door: '1× 346×316×4 mm (2 mm spalte) + 96 mm messinggrep + 2× H-20x20-L',
-    est: '~2 200 kr inkl. frakt/mva'
+    est: '~2 350 kr inkl. frakt/mva'
   },
   p1_wide: {
     badge: 'P1-WIDE · 510×390×418 mm',
@@ -615,7 +615,7 @@ function loadActive() {
   };
 
   if (cache[key]) { finish(cache[key]); return; }
-  loader.load(`exports/glb/${key}.glb?v=7`, gltf => {
+  loader.load(`exports/glb/${key}.glb?v=8`, gltf => {
     const root = gltf.scene;
     root.userData.doorPivot = null;
     root.userData.valetRoot = null;
