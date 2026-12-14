@@ -3,525 +3,1050 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta name="description" content="KUBE20 — Modulære designmøbler i 10x10, 20x20 og 30x30 mm ekstrudert aluminium med signatur-hjørnekube. 50–65 % under USM Haller." />
-  <meta property="og:title" content="KUBE20 — Modulær Møbelarkitektur i Aluminium" />
-  <meta property="og:description" content="Velg mellom fylt spor (Clean) eller åpent T-spor (Raw). Design ditt eget møbel i 3D-konfiguratoren." />
-  <meta property="og:image" content="AluMobel_foto_stue.jpg" />
-  <title>KUBE20 — Nettbutikk &amp; 3D-Konfigurator</title>
+  <meta name="description" content="KUBE20 P1-SPLIT — Modulært nattbord i 20×20 mm aluminium, 3 mm Alubond og børstet messing. 100 % mekanisk, 0 boring, 0 tape. Founding Batch fra 3 990 kr." />
+  <meta property="og:title" content="KUBE20 · P1-SPLIT — Modulært Nattbord i Aluminium" />
+  <meta property="og:description" content="Konfigurer ditt eget P1-SPLIT nattbord i 3D. 10 farger, 2 rammefarger, topp/bunn pivot-dør. Founding Batch fra 3 990 kr." />
+  <meta property="og:image" content="proto1_img/p1_split_ruby_clean.jpg?v=15" />
+  <title>KUBE20 · P1-SPLIT — Modulært Nattbord i Aluminium</title>
   <link rel="stylesheet" href="mobile.css" />
+  <script type="importmap">
+  {
+    "imports": {
+      "three": "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js",
+      "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"
+    }
+  }
+  </script>
   <style>
     :root {
       --bg: #f6f5f1; --surface: #ffffff; --alt: #eceae4;
-      --ink: #181c20; --muted: #5a646e; --line: #d8d5cd; --brass: #b08a4c; --olive: #354c37;
+      --ink: #181c20; --muted: #5a646e; --line: #dfdcd4;
+      --brass: #b08a4c; --olive: #2f5a3c; --ruby: #a82026;
     }
     * { box-sizing: border-box; margin: 0; padding: 0; }
-    body { font-family: -apple-system, BlinkMacSystemFont, "Inter", sans-serif; background: var(--bg); color: var(--ink); line-height: 1.5; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Inter", "Helvetica Neue", sans-serif;
+      background: var(--bg); color: var(--ink); line-height: 1.5; -webkit-font-smoothing: antialiased;
+    }
     .mono { font-family: "SF Mono", "JetBrains Mono", ui-monospace, monospace; }
 
+    /* ANNOUNCEMENT BAR */
+    .announce {
+      background: var(--ink); color: #f6f5f1; text-align: center;
+      padding: 8px 16px; font-size: 12px; letter-spacing: 0.02em;
+    }
+    .announce strong { color: #e2c07d; }
+
+    /* STICKY HEADER */
     header {
       position: sticky; top: 0; z-index: 40;
-      background: rgba(255,255,255,0.94); backdrop-filter: blur(12px);
-      border-bottom: 1px solid var(--line); padding: 0 32px; height: 62px;
+      background: rgba(246, 245, 241, 0.92); backdrop-filter: blur(14px);
+      border-bottom: 1px solid var(--line); padding: 0 28px; height: 60px;
       display: flex; align-items: center; justify-content: space-between;
     }
-    .brand { font-weight: 700; letter-spacing: 0.16em; font-size: 14px; display: flex; align-items: center; gap: 10px; text-decoration: none; color: var(--ink); }
+    .brand {
+      font-weight: 700; letter-spacing: 0.16em; font-size: 14px;
+      display: flex; align-items: center; gap: 10px; text-decoration: none; color: var(--ink);
+    }
     .brand-cube { width: 14px; height: 14px; background: var(--brass); border-radius: 2px; }
+    .brand-tag {
+      font-size: 10.5px; letter-spacing: 0.06em; font-weight: 600; color: var(--muted);
+      border-left: 1px solid var(--line); padding-left: 10px;
+    }
     nav { display: flex; gap: 22px; align-items: center; font-size: 13px; }
-    nav a { color: var(--muted); text-decoration: none; font-weight: 500; }
+    nav a { color: var(--muted); text-decoration: none; font-weight: 500; transition: color 0.15s; }
     nav a:hover, nav a.active { color: var(--ink); font-weight: 600; }
     .cart-btn {
-      background: var(--ink); color: #fff; border: none; padding: 9px 16px; border-radius: 4px;
-      font-size: 12.5px; font-weight: 600; cursor: pointer;
+      background: var(--ink); color: #fff; border: none; padding: 9px 16px; border-radius: 6px;
+      font-size: 12.5px; font-weight: 600; cursor: pointer; display: inline-flex; align-items: center; gap: 7px;
+    }
+    .cart-btn:hover { background: #2c3138; }
+
+    /* MAIN CONTAINER */
+    .wrap { max-width: 1320px; margin: 0 auto; padding: 28px 28px 80px; }
+
+    /* PRODUCT HERO: 3D STAGE + BUY BOX */
+    .pdp {
+      display: grid; grid-template-columns: 1.25fr 0.95fr; gap: 32px; align-items: start;
+      margin-bottom: 72px;
+    }
+    .media-col { display: flex; flex-direction: column; gap: 12px; position: sticky; top: 80px; }
+    .stage-box {
+      position: relative; background: radial-gradient(circle at 50% 42%, #ffffff 0%, #eae7df 100%);
+      border: 1px solid var(--line); border-radius: 14px; height: 590px; overflow: hidden;
+    }
+    #stage3d { width: 100%; height: 100%; cursor: grab; }
+    #stage3d:active { cursor: grabbing; }
+    .photo-stage {
+      position: absolute; inset: 0; display: none; background: #e9e6de;
+    }
+    .photo-stage.active { display: block; }
+    .photo-stage img { width: 100%; height: 100%; object-fit: cover; display: block; }
+    .stage-pill {
+      position: absolute; top: 14px; left: 14px; z-index: 5;
+      background: rgba(255,255,255,0.88); backdrop-filter: blur(8px);
+      border: 1px solid var(--line); border-radius: 999px; padding: 5px 12px;
+      font-size: 11px; color: var(--ink); font-weight: 600;
+    }
+    .floating-bar {
+      position: absolute; bottom: 14px; left: 50%; transform: translateX(-50%); z-index: 5;
+      display: flex; gap: 6px; background: rgba(255,255,255,0.92); backdrop-filter: blur(10px);
+      border: 1px solid var(--line); border-radius: 999px; padding: 5px;
+      box-shadow: 0 8px 24px rgba(0,0,0,0.08);
+    }
+    .fbtn {
+      border: none; background: transparent; padding: 7px 14px; border-radius: 999px;
+      font-size: 12px; font-weight: 600; color: var(--ink); cursor: pointer; white-space: nowrap;
+    }
+    .fbtn:hover { background: rgba(0,0,0,0.05); }
+    .fbtn.on { background: var(--ink); color: #fff; }
+
+    .thumbs { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; }
+    .thumb {
+      border: 2px solid transparent; border-radius: 10px; overflow: hidden; cursor: pointer;
+      background: #fff; position: relative; aspect-ratio: 4/3; padding: 0;
+    }
+    .thumb img { width: 100%; height: 100%; object-fit: cover; display: block; }
+    .thumb.active { border-color: var(--ink); }
+    .thumb-lbl {
+      position: absolute; bottom: 6px; left: 6px; background: rgba(24,28,32,0.82); color: #fff;
+      font-size: 10px; font-weight: 600; padding: 2px 7px; border-radius: 4px;
     }
 
-    .hero {
-      max-width: 1340px; margin: 0 auto; padding: 48px 32px 32px;
-      display: grid; grid-template-columns: 1.05fr 1.2fr; gap: 40px; align-items: center;
+    /* BUY BOX */
+    .buy-box {
+      background: var(--surface); border: 1px solid var(--line); border-radius: 14px;
+      padding: 28px; box-shadow: 0 12px 36px rgba(0,0,0,0.04);
     }
-    .eyebrow { font-size: 11px; letter-spacing: 0.14em; text-transform: uppercase; color: var(--brass); font-weight: 700; margin-bottom: 10px; }
-    h1 { font-size: clamp(32px, 4vw, 48px); font-weight: 600; letter-spacing: -0.025em; line-height: 1.08; margin-bottom: 16px; }
-    .hero p { color: var(--muted); font-size: 15.5px; margin-bottom: 24px; max-width: 520px; }
-    .hero-img { border-radius: 8px; overflow: hidden; border: 1px solid var(--line); box-shadow: 0 20px 50px rgba(0,0,0,0.08); }
-    .hero-img img { width: 100%; display: block; }
+    .eyebrow {
+      font-size: 11px; letter-spacing: 0.12em; text-transform: uppercase;
+      color: var(--brass); font-weight: 700; margin-bottom: 6px;
+    }
+    .buy-box h1 {
+      font-size: 30px; font-weight: 700; letter-spacing: -0.025em; line-height: 1.12; margin-bottom: 8px;
+    }
+    .subtitle { font-size: 14px; color: var(--muted); margin-bottom: 18px; }
+    .price-block {
+      display: flex; align-items: baseline; gap: 12px; flex-wrap: wrap;
+      padding-bottom: 18px; border-bottom: 1px solid var(--line); margin-bottom: 18px;
+    }
+    .price-now { font-size: 30px; font-weight: 700; letter-spacing: -0.02em; }
+    .price-old { font-size: 16px; color: #8c959f; text-decoration: line-through; }
+    .price-save {
+      font-size: 11.5px; font-weight: 700; color: var(--olive);
+      background: #e6f0e9; padding: 3px 9px; border-radius: 999px;
+    }
+    .usm-note { width: 100%; font-size: 12px; color: var(--muted); margin-top: 2px; }
 
-    .btn {
-      display: inline-flex; align-items: center; gap: 8px; padding: 11px 20px; border-radius: 4px;
-      font-size: 13px; font-weight: 600; text-decoration: none; cursor: pointer; border: 1px solid var(--ink);
+    /* PACK SELECTOR (1 STK vs PAR 2 STK) */
+    .sec-lbl {
+      display: flex; justify-content: space-between; align-items: baseline;
+      font-size: 12px; font-weight: 600; margin: 14px 0 8px;
     }
-    .btn-dark { background: var(--ink); color: #fff; }
-    .btn-light { background: transparent; color: var(--ink); }
+    .sec-lbl span.val { color: var(--muted); font-weight: 500; }
+    .pack-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+    .pack-opt {
+      position: relative; text-align: left; padding: 12px 14px; border-radius: 10px;
+      border: 1.5px solid var(--line); background: #faf9f6; cursor: pointer; transition: all 0.15s;
+    }
+    .pack-opt:hover { border-color: #9ea5ad; }
+    .pack-opt.active { border-color: var(--ink); background: #fff; box-shadow: 0 0 0 1px var(--ink); }
+    .pack-opt strong { display: block; font-size: 13.5px; color: var(--ink); }
+    .pack-opt .p-sub { font-size: 11.5px; color: var(--muted); display: block; margin-top: 2px; }
+    .pack-opt .p-pr { font-size: 14px; font-weight: 700; color: var(--ink); margin-top: 6px; display: block; }
+    .pop-tag {
+      position: absolute; top: -9px; right: 10px; background: var(--olive); color: #fff;
+      font-size: 9.5px; font-weight: 700; letter-spacing: 0.06em; padding: 2px 7px; border-radius: 999px;
+    }
 
-    .shop-wrap { max-width: 1340px; margin: 0 auto; padding: 24px 32px 72px; }
-    .cat-bar { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 28px; align-items: center; justify-content: space-between; }
-    /* Interactive Before/After Slot Comparison Slider */
-    .ab-wrap {
-      max-width: 1340px; margin: 0 auto; padding: 12px 32px 36px;
+    /* PRESETS & SWATCHES */
+    .presets { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 6px; }
+    .pchip {
+      display: inline-flex; align-items: center; gap: 6px; padding: 5px 10px;
+      border: 1px solid var(--line); border-radius: 999px; background: #fff;
+      font-size: 11.5px; font-weight: 600; color: var(--ink); cursor: pointer;
     }
-    .ab-box {
-      background: #fff; border: 1px solid var(--line); border-radius: 8px; padding: 24px;
-      display: grid; grid-template-columns: 340px 1fr; gap: 28px; align-items: center;
-    }
-    .ab-slider {
-      position: relative; aspect-ratio: 16/9; overflow: hidden; border-radius: 6px;
-      border: 1px solid var(--line); user-select: none; cursor: ew-resize;
-    }
-    .ab-slider img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; pointer-events: none; }
-    .ab-top { clip-path: inset(0 50% 0 0); }
-    .ab-line {
-      position: absolute; top: 0; bottom: 0; left: 50%; width: 2px; background: #fff;
-      box-shadow: 0 0 12px rgba(0,0,0,0.45); pointer-events: none;
-    }
-    .ab-knob {
-      position: absolute; top: 50%; left: 50%; transform: translate(-50%,-50%);
-      width: 38px; height: 38px; border-radius: 50%; background: #fff; color: var(--ink);
-      display: flex; align-items: center; justify-content: center; font-weight: 700; font-size: 13px;
-      box-shadow: 0 4px 16px rgba(0,0,0,0.25); pointer-events: none;
-    }
-    .ab-lbl {
-      position: absolute; top: 12px; padding: 5px 11px; border-radius: 4px;
-      font-size: 11px; font-weight: 700; letter-spacing: 0.05em; pointer-events: none;
-      background: rgba(24,28,32,0.82); color: #fff;
-    }
-    .ab-lbl.l { left: 12px; }
-    .ab-lbl.r { right: 12px; }
-    @media (max-width: 1000px) { .ab-box { grid-template-columns: 1fr; } }
-    .chips { display: flex; gap: 8px; flex-wrap: wrap; }
-    .chip {
-      padding: 7px 14px; font-size: 12.5px; font-weight: 600; border-radius: 20px;
-      border: 1px solid var(--line); background: #fff; cursor: pointer; color: var(--muted);
-    }
-    .chip.active { background: var(--ink); color: #fff; border-color: var(--ink); }
+    .pchip:hover { border-color: var(--ink); }
+    .pchip i { width: 10px; height: 10px; border-radius: 50%; display: inline-block; border: 1px solid rgba(0,0,0,0.18); }
 
-    .grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; }
-    .card {
-      background: #fff; border: 1px solid var(--line); border-radius: 8px; overflow: hidden;
-      display: flex; flex-direction: column; justify-content: space-between; transition: transform 0.15s, box-shadow 0.15s;
+    .dots { display: flex; flex-wrap: wrap; gap: 8px; }
+    .cdot {
+      width: 28px; height: 28px; border-radius: 50%; border: 2px solid rgba(0,0,0,0.12);
+      cursor: pointer; transition: transform 0.12s;
     }
-    .card:hover { transform: translateY(-2px); box-shadow: 0 14px 32px rgba(0,0,0,0.07); }
-    .card-img { position: relative; aspect-ratio: 16/10; overflow: hidden; background: var(--alt); }
-    .card-img img { width: 100%; height: 100%; object-fit: cover; display: block; }
-    .badge {
-      position: absolute; top: 10px; left: 10px; background: rgba(24,28,32,0.82); color: #fff;
-      font-size: 10.5px; font-weight: 700; padding: 4px 9px; border-radius: 3px; letter-spacing: 0.05em;
-    }
-    .card-body { padding: 18px; flex: 1; display: flex; flex-direction: column; justify-content: space-between; }
-    .card h3 { font-size: 16px; font-weight: 600; margin-bottom: 4px; }
-    .card .desc { font-size: 12.5px; color: var(--muted); margin-bottom: 12px; }
-    .opts { display: flex; gap: 6px; margin-bottom: 14px; }
-    .opt-pill {
-      flex: 1; font-size: 11px; font-weight: 600; padding: 6px 8px; border: 1px solid var(--line);
-      border-radius: 4px; background: #faf9f6; cursor: pointer; text-align: center;
-    }
-    .opt-pill.active { background: var(--ink); color: #fff; border-color: var(--ink); }
-    .price-row { display: flex; justify-content: space-between; align-items: baseline; margin-bottom: 12px; }
-    .price { font-size: 20px; font-weight: 700; }
-    .usm { font-size: 11.5px; color: var(--olive); font-weight: 600; }
-    .add-btn {
-      width: 100%; padding: 10px; background: var(--ink); color: #fff; border: none; border-radius: 4px;
-      font-size: 12.5px; font-weight: 600; cursor: pointer;
-    }
-    .add-btn:hover { background: #2d343b; }
+    .cdot:hover { transform: scale(1.08); }
+    .cdot.active { box-shadow: 0 0 0 2px #fff, 0 0 0 4px var(--ink); }
 
-    /* Cart Drawer */
+    .seg-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+    .seg-btn {
+      padding: 9px 10px; border: 1.5px solid var(--line); border-radius: 8px;
+      background: #faf9f6; font-size: 12px; font-weight: 600; color: var(--ink);
+      cursor: pointer; text-align: center;
+    }
+    .seg-btn.active { border-color: var(--ink); background: var(--ink); color: #fff; }
+
+    .cta-add {
+      width: 100%; margin-top: 20px; padding: 15px 20px; border: none; border-radius: 10px;
+      background: var(--ink); color: #fff; font-size: 15px; font-weight: 700; cursor: pointer;
+      display: flex; justify-content: space-between; align-items: center; transition: background 0.15s;
+    }
+    .cta-add:hover { background: #2c3138; }
+
+    .trust-row {
+      display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px;
+      margin-top: 16px; padding-top: 16px; border-top: 1px solid var(--line);
+      font-size: 11px; color: var(--muted); text-align: center;
+    }
+    .trust-row strong { display: block; color: var(--ink); font-size: 11.5px; margin-bottom: 1px; }
+
+    /* EDITORIAL SECTIONS */
+    .sec-head {
+      display: flex; justify-content: space-between; align-items: flex-end; gap: 16px;
+      margin-bottom: 24px; flex-wrap: wrap;
+    }
+    .sec-head h2 { font-size: 28px; font-weight: 700; letter-spacing: -0.02em; }
+    .sec-head p { font-size: 14px; color: var(--muted); max-width: 520px; }
+
+    .life-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; margin-bottom: 76px; }
+    .life-card {
+      background: #fff; border: 1px solid var(--line); border-radius: 12px; overflow: hidden;
+      display: flex; flex-direction: column;
+    }
+    .life-card img { width: 100%; aspect-ratio: 4/3; object-fit: cover; display: block; }
+    .life-body { padding: 16px 18px; display: flex; justify-content: space-between; align-items: center; gap: 10px; }
+    .life-body strong { display: block; font-size: 15px; }
+    .life-body span { font-size: 12px; color: var(--muted); }
+    .try-btn {
+      padding: 7px 12px; border: 1px solid var(--ink); border-radius: 6px;
+      background: transparent; color: var(--ink); font-size: 11.5px; font-weight: 600; cursor: pointer; white-space: nowrap;
+    }
+    .try-btn:hover { background: var(--ink); color: #fff; }
+
+    /* DETAILS GRID */
+    .det-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 20px; margin-bottom: 76px; }
+    .det-card {
+      background: #fff; border: 1px solid var(--line); border-radius: 12px; overflow: hidden;
+      display: grid; grid-template-columns: 1.05fr 1fr; align-items: center;
+    }
+    .det-card img { width: 100%; height: 100%; min-height: 220px; object-fit: cover; display: block; }
+    .det-txt { padding: 22px; }
+    .det-txt .k { font-size: 10.5px; text-transform: uppercase; letter-spacing: 0.1em; color: var(--brass); font-weight: 700; margin-bottom: 6px; }
+    .det-txt h3 { font-size: 17px; font-weight: 700; margin-bottom: 8px; }
+    .det-txt p { font-size: 13px; color: var(--muted); line-height: 1.55; }
+
+    /* SPECS + USM COMPARISON */
+    .spec-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; margin-bottom: 76px; }
+    .spec-box {
+      background: #fff; border: 1px solid var(--line); border-radius: 12px; padding: 26px;
+    }
+    .spec-box h3 { font-size: 18px; font-weight: 700; margin-bottom: 16px; }
+    .spec-row {
+      display: flex; justify-content: space-between; gap: 16px;
+      padding: 10px 0; border-bottom: 1px solid #efede7; font-size: 13.5px;
+    }
+    .spec-row:last-child { border-bottom: none; }
+    .spec-row span:first-child { color: var(--muted); }
+    .spec-row strong { text-align: right; }
+
+    .cmp-tbl { width: 100%; border-collapse: collapse; font-size: 13px; }
+    .cmp-tbl th, .cmp-tbl td { padding: 10px 8px; border-bottom: 1px solid #efede7; text-align: left; }
+    .cmp-tbl th { font-size: 11px; text-transform: uppercase; letter-spacing: 0.06em; color: var(--muted); }
+    .cmp-tbl td.win { font-weight: 700; color: var(--olive); }
+
+    /* FAQ */
+    .faq-wrap { max-width: 820px; margin: 0 auto 72px; }
+    .faq-item {
+      background: #fff; border: 1px solid var(--line); border-radius: 10px;
+      margin-bottom: 10px; overflow: hidden;
+    }
+    .faq-item summary {
+      padding: 16px 20px; font-weight: 600; font-size: 14.5px; cursor: pointer;
+      list-style: none; display: flex; justify-content: space-between; align-items: center;
+    }
+    .faq-item summary::after { content: "+"; font-size: 18px; color: var(--muted); }
+    .faq-item[open] summary::after { content: "−"; }
+    .faq-item p { padding: 0 20px 18px; font-size: 13.5px; color: var(--muted); line-height: 1.6; }
+
+    /* FOOTER */
+    footer {
+      border-top: 1px solid var(--line); padding: 32px 28px;
+      max-width: 1320px; margin: 0 auto; display: flex; justify-content: space-between;
+      align-items: center; flex-wrap: wrap; gap: 16px; font-size: 12.5px; color: var(--muted);
+    }
+    footer a { color: var(--ink); text-decoration: none; font-weight: 600; }
+
+    /* CART DRAWER */
     .drawer-bg {
-      position: fixed; inset: 0; background: rgba(0,0,0,0.4); z-index: 90; display: none;
+      position: fixed; inset: 0; background: rgba(18,20,24,0.45); z-index: 60;
+      opacity: 0; pointer-events: none; transition: opacity 0.2s;
     }
+    .drawer-bg.open { opacity: 1; pointer-events: auto; }
     .drawer {
-      position: fixed; top: 0; right: 0; width: 420px; max-width: 94vw; height: 100vh;
-      background: #fff; z-index: 100; box-shadow: -12px 0 40px rgba(0,0,0,0.16);
-      display: none; flex-direction: column;
+      position: fixed; top: 0; right: -440px; width: 420px; max-width: 94vw; height: 100vh;
+      background: #fff; z-index: 70; transition: right 0.25s ease;
+      display: flex; flex-direction: column; box-shadow: -12px 0 40px rgba(0,0,0,0.16);
     }
-    .drawer.open, .drawer-bg.open { display: flex; }
-    .drawer-head { padding: 20px 24px; border-bottom: 1px solid var(--line); display: flex; justify-content: space-between; align-items: center; }
-    .drawer-items { flex: 1; overflow-y: auto; padding: 16px 24px; }
-    .c-item { display: flex; gap: 12px; padding: 12px 0; border-bottom: 1px solid #eeece6; align-items: center; }
-    .c-item img { width: 64px; height: 48px; object-fit: cover; border-radius: 4px; border: 1px solid var(--line); }
-    .c-item .info { flex: 1; }
-    .c-item .nm { font-size: 13px; font-weight: 600; }
-    .c-item .mt { font-size: 11px; color: var(--muted); }
-    .qty-ctrl { display: flex; align-items: center; gap: 8px; margin-top: 6px; }
-    .qty-ctrl button { width: 22px; height: 22px; border: 1px solid var(--line); background: #fff; border-radius: 3px; cursor: pointer; }
-    .drawer-foot { padding: 20px 24px; border-top: 1px solid var(--line); background: #faf9f6; }
-    .tot-row { display: flex; justify-content: space-between; font-size: 15px; font-weight: 700; margin-bottom: 6px; }
+    .drawer.open { right: 0; }
+    .drawer-head {
+      padding: 18px 22px; border-bottom: 1px solid var(--line);
+      display: flex; justify-content: space-between; align-items: center;
+    }
+    .drawer-items { flex: 1; overflow-y: auto; padding: 18px 22px; }
+    .c-item {
+      border: 1px solid var(--line); border-radius: 10px; padding: 12px 14px;
+      margin-bottom: 12px; background: #faf9f6;
+    }
+    .c-item-top { display: flex; justify-content: space-between; align-items: start; gap: 10px; }
+    .c-item strong { font-size: 13.5px; }
+    .c-item .meta { font-size: 11.5px; color: var(--muted); margin: 4px 0 8px; line-height: 1.45; }
+    .c-item-bot { display: flex; justify-content: space-between; align-items: center; }
+    .qty-grp { display: inline-flex; align-items: center; gap: 8px; }
+    .qty-btn {
+      width: 24px; height: 24px; border: 1px solid var(--line); border-radius: 4px;
+      background: #fff; cursor: pointer; font-weight: 700;
+    }
+    .drawer-foot { padding: 18px 22px; border-top: 1px solid var(--line); background: #faf9f6; }
+    .tot-row { display: flex; justify-content: space-between; font-weight: 700; font-size: 16px; margin-bottom: 4px; }
     .sub-row { display: flex; justify-content: space-between; font-size: 12px; color: var(--muted); margin-bottom: 14px; }
-    .checkout-msg {
-      background: #e9f2ea; border: 1px solid #b8d5bc; color: #204224; padding: 12px;
-      border-radius: 5px; font-size: 12.5px; margin-top: 10px; display: none;
+    .f-inp {
+      width: 100%; padding: 9px 11px; border: 1px solid var(--line); border-radius: 6px;
+      font-size: 13px; margin-bottom: 8px; background: #fff; font-family: inherit;
+    }
+    .order-ok {
+      margin-top: 12px; padding: 12px; border-radius: 8px; background: #e8f3eb;
+      border: 1px solid #b8d8c2; font-size: 12px; color: #1f442a; display: none; line-height: 1.5;
     }
 
-    @media (max-width: 1000px) { .hero, .grid { grid-template-columns: 1fr; } }
+    .toast {
+      position: fixed; bottom: 22px; left: 50%; transform: translateX(-50%) translateY(20px);
+      background: var(--ink); color: #fff; padding: 10px 18px; border-radius: 999px;
+      font-size: 13px; font-weight: 600; opacity: 0; pointer-events: none; transition: all 0.2s; z-index: 90;
+    }
+    .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+
+    @media (max-width: 980px) {
+      .pdp { grid-template-columns: 1fr; }
+      .media-col { position: static; }
+      .stage-box { height: 420px; }
+      .life-grid, .det-grid, .spec-grid { grid-template-columns: 1fr; }
+      .det-card { grid-template-columns: 1fr; }
+      .brand-tag { display: none; }
+      nav a:not(.keep-mob) { display: none; }
+    }
   </style>
 </head>
 <body>
 
+<div class="announce">
+  <strong>FOUNDING BATCH (10 stk):</strong> Forhåndsbestill P1-SPLIT til <strong>3 990 kr</strong> (ord. 4 990 kr) eller par til <strong>7 490 kr</strong> · Leveres i hele Norge
+</div>
+
 <header>
-  <a class="brand" href="shop.html"><img src="logo_kube20.svg" height="32" alt="KUBE20"/></a>
+  <a href="index.html" class="brand">
+    <span class="brand-cube"></span>KUBE20
+    <span class="brand-tag">P1-SPLIT · v10 FINAL</span>
+  </a>
   <nav>
-    <a href="shop.html" class="active">Nettbutikk (24)</a>
-    <a href="configurator.html">3D-Konfigurator</a>
-    <a href="arkitekter.html">Arkitekter &amp; BIM</a>
-    <a href="splat_viewer.html">3DGS</a>
-    <a href="prototyper.html">Prototyper</a>
-    <a href="brand_kit.html">Brand Kit</a>
-    <a href="pitch_deck.html">Pitch</a>
+    <a href="#konfigurer" class="active keep-mob">P1-SPLIT</a>
+    <a href="#miljo">Miljøbilder</a>
+    <a href="#detaljer">Detaljer</a>
+    <a href="#spesifikasjoner">Mål &amp; Spec</a>
+    <a href="#faq">FAQ</a>
+    <a href="prototype1.html" class="keep-mob">CAD-Studio</a>
     <button class="cart-btn" id="openCartBtn" onclick="toggleCart(true)">Handlekurv (0)</button>
   </nav>
 </header>
 
-<section class="hero">
-  <div>
-    <div class="eyebrow">Nordisk Modulær Arkitektur · 10×10 · 20×20 · 30×30</div>
-    <h1>Designet for å bygges om. Ikke kastes.</h1>
-    <p>
-      Velg mellom <strong>fylt profilspor (Clean)</strong> for et helt sømløst uttrykk eller <strong>åpent T-spor (Raw)</strong> for ærlig industriell karakter. Leveres flatpakket med livstidsgaranti på aluminium og hjørnekuber.
-    </p>
-    <div style="display:flex;gap:12px;flex-wrap:wrap;">
-      <a class="btn btn-dark" href="configurator.html">Åpne 3D-Konfigurator →</a>
-      <a class="btn btn-light" href="#products">Utforsk kolleksjonen</a>
-    </div>
-  </div>
-  <div class="hero-img">
-    <video src="KUBE20_Assembly_Hero.mp4" poster="AluMobel_foto_detalj_kube.jpg" autoplay loop muted playsinline style="width:100%;display:block;"></video>
-  </div>
-</section>
+<main class="wrap">
 
-<div class="ab-wrap">
-  <div class="ab-box">
-    <div>
-      <div class="eyebrow">Én plattform · To uttrykk</div>
-      <h2 style="font-size:24px;font-weight:600;margin-bottom:10px;">Fylt spor vs. Åpent T-spor</h2>
-      <p style="font-size:13.5px;color:var(--muted);margin-bottom:16px;">
-        Dra i skillelinjen for å sammenligne <strong>samme møbel</strong> med klikkbar dekklist (<em>Clean</em>) mot åpent, ufylt T-spor i midten av profilen (<em>Raw</em>) med synlige sekskantskruer.
-      </p>
-      <div style="font-size:12px;color:var(--ink);line-height:1.7;">
-        • <strong>Fylt spor (Clean):</strong> Sømløs arkitektonisk finish.<br>
-        • <strong>Åpent T-spor (Raw):</strong> Industrielt uttrykk + klips på tilbehør, kroker og lamper rett i sporet!
+  <!-- PRODUCT HERO: LIVE 3D CONFIGURATOR + BUY BOX -->
+  <section class="pdp" id="konfigurer">
+    <div class="media-col">
+      <div class="stage-box">
+        <div class="stage-pill mono" id="stageStatus">3D · P1-SPLIT · 390×390×538 mm</div>
+        <div id="stage3d"></div>
+        <div class="photo-stage" id="photoStage"><img id="photoStageImg" src="" alt="P1-SPLIT miljøbilde" /></div>
+        <div class="floating-bar" id="floatingBar">
+          <button class="fbtn" id="btnDoor" onclick="toggleDoor()">Åpne dør</button>
+          <button class="fbtn" id="btnExp" onclick="toggleExplode()">Eksplodert</button>
+          <button class="fbtn" id="btnRaw" onclick="toggleRaw()">Raw T-spor</button>
+        </div>
+      </div>
+
+      <div class="thumbs">
+        <button class="thumb active" id="th3d" onclick="showStage('3d', this)">
+          <img src="proto1_img/v4_split_ruby_hero.jpg?v=15" alt="Interaktiv 3D" />
+          <span class="thumb-lbl">3D Live</span>
+        </button>
+        <button class="thumb" onclick="showStage('proto1_img/p1_split_ruby_clean.jpg?v=15', this)">
+          <img src="proto1_img/p1_split_ruby_clean.jpg?v=15" alt="Ruby Red miljø" />
+          <span class="thumb-lbl">Ruby Red</span>
+        </button>
+        <button class="thumb" onclick="showStage('proto1_img/p1_split_black_oak.jpg?v=15', this)">
+          <img src="proto1_img/p1_split_black_oak.jpg?v=15" alt="Sort & Eik miljø" />
+          <span class="thumb-lbl">Sort &amp; Eik</span>
+        </button>
+        <button class="thumb" onclick="showStage('proto1_img/p1_split_sand_clean.jpg?v=15', this)">
+          <img src="proto1_img/p1_split_sand_clean.jpg?v=15" alt="Varm Sand miljø" />
+          <span class="thumb-lbl">Varm Sand</span>
+        </button>
       </div>
     </div>
-    <div class="ab-slider" id="abSlider">
-      <img src="AluMobel_AB_aapent_spor.jpg" alt="Åpent T-spor" onerror="this.src='AluMobel_foto_media_raw.jpg'" />
-      <img src="AluMobel_foto_stue.jpg" class="ab-top" id="abTop" alt="Fylt spor" />
-      <div class="ab-line" id="abLine"></div>
-      <div class="ab-knob" id="abKnob">↔</div>
-      <span class="ab-lbl l mono">FYLT SPOR (CLEAN)</span>
-      <span class="ab-lbl r mono">ÅPENT T-SPOR (RAW)</span>
-    </div>
-  </div>
-</div>
 
-<div class="shop-wrap" id="products">
-  <div class="cat-bar">
-    <div class="chips" id="catChips">
-      <button class="chip active" data-cat="all">Alle produkter (24)</button>
-      <button class="chip" data-cat="living">Living &amp; Media</button>
-      <button class="chip" data-cat="kids">Kid's Room</button>
-      <button class="chip" data-cat="office">Home Office</button>
-      <button class="chip" data-cat="desk10">10×10 KUBE10</button>
-      <button class="chip" data-cat="kube05">5×5 KUBE05</button>
-    </div>
-    <div class="mono" style="font-size:12px;color:var(--muted);">Alle priser inkl. 25 % MVA · Fri frakt over 10 000 kr</div>
-  </div>
+    <aside class="buy-box">
+      <div class="eyebrow">Founding Batch · Begrenset til 10 eksemplarer</div>
+      <h1>P1-SPLIT Nattbord</h1>
+      <p class="subtitle">
+        Modulær møbelarkitektur i 20×20 mm ekstrudert aluminium, 3 mm Alubond og børstet messing. 100 % mekanisk — 0 boring, 0 tape, bygget for å vare livet ut.
+      </p>
 
-  <div class="grid" id="prodGrid"></div>
-</div>
+      <div class="price-block">
+        <span class="price-now mono" id="priceNow">3 990 kr</span>
+        <span class="price-old mono" id="priceOld">4 990 kr</span>
+        <span class="price-save" id="priceSave">Spar 1 000 kr</span>
+        <div class="usm-note">Inkl. 25 % MVA · Tilsvarende USM Haller: ~11 500 kr</div>
+      </div>
+
+      <!-- PACK: 1 STK vs PAR -->
+      <div class="sec-lbl"><span>Velg antall</span><span class="val">Nattbord kjøpes ofte i par</span></div>
+      <div class="pack-grid">
+        <button class="pack-opt active" id="pack1" onclick="setPack(1)">
+          <strong>1 stk P1-SPLIT</strong>
+          <span class="p-sub">Enkelt nattbord / sidebord</span>
+          <span class="p-pr mono">3 990 kr</span>
+        </button>
+        <button class="pack-opt" id="pack2" onclick="setPack(2)">
+          <span class="pop-tag">SPAR 2 490 KR</span>
+          <strong>Par (2 stk)</strong>
+          <span class="p-sub">Komplett til begge sider av sengen</span>
+          <span class="p-pr mono">7 490 kr</span>
+        </button>
+      </div>
+
+      <!-- SIGNATUR-KOMBO -->
+      <div class="sec-lbl"><span>Signatur-kombinasjoner</span></div>
+      <div class="presets">
+        <button class="pchip" onclick="applyPreset('silver','ruby','brass','clean')"><i style="background:#B82328;"></i>USM Ruby</button>
+        <button class="pchip" onclick="applyPreset('black','oak','brass','clean')"><i style="background:#9A714B;"></i>Sort + Eik</button>
+        <button class="pchip" onclick="applyPreset('silver','sand','brass','clean')"><i style="background:#DDD4C5;"></i>Varm Sand</button>
+        <button class="pchip" onclick="applyPreset('silver','cobalt','brass','clean')"><i style="background:#1B4B8A;"></i>Cobalt Blue</button>
+        <button class="pchip" onclick="applyPreset('silver','forest','brass','clean')"><i style="background:#1E4D3B;"></i>Skoggrønn</button>
+        <button class="pchip" onclick="applyPreset('black','terra','brass','clean')"><i style="background:#C25232;"></i>Terracotta</button>
+      </div>
+
+      <!-- PANELFARGE -->
+      <div class="sec-lbl"><span>Paneler (3 mm Alubond)</span><span class="val" id="lblPanel">Ruby Red</span></div>
+      <div class="dots" id="swPanel">
+        <button class="cdot active" data-val="ruby" title="Ruby Red" style="background:#B82328;" onclick="setPanel('ruby','Ruby Red')"></button>
+        <button class="cdot" data-val="sand" title="Varm Sand" style="background:#DDD4C5;" onclick="setPanel('sand','Varm Sand')"></button>
+        <button class="cdot" data-val="oak" title="Røykt Eik" style="background:#9A714B;" onclick="setPanel('oak','Røykt Eik')"></button>
+        <button class="cdot" data-val="white" title="Ren Hvit" style="background:#F4F2EC;" onclick="setPanel('white','Ren Hvit')"></button>
+        <button class="cdot" data-val="anth" title="Grafitt" style="background:#26292E;" onclick="setPanel('anth','Grafitt')"></button>
+        <button class="cdot" data-val="cobalt" title="Cobalt Blue" style="background:#1B4B8A;" onclick="setPanel('cobalt','Cobalt Blue')"></button>
+        <button class="cdot" data-val="ochre" title="Bauhaus Oker" style="background:#D89A24;" onclick="setPanel('ochre','Bauhaus Oker')"></button>
+        <button class="cdot" data-val="forest" title="Skoggrønn" style="background:#1E4D3B;" onclick="setPanel('forest','Skoggrønn')"></button>
+        <button class="cdot" data-val="terra" title="Terracotta" style="background:#C25232;" onclick="setPanel('terra','Terracotta')"></button>
+        <button class="cdot" data-val="alu" title="Børstet Alu" style="background:#C4C8CD;" onclick="setPanel('alu','Børstet Alu')"></button>
+      </div>
+
+      <!-- RAMME + GREP -->
+      <div style="display:grid; grid-template-columns:1fr 1fr; gap:14px; margin-top:4px;">
+        <div>
+          <div class="sec-lbl"><span>20×20 Ramme</span><span class="val" id="lblFrame">Natur Alu</span></div>
+          <div class="dots" id="swFrame">
+            <button class="cdot active" data-val="silver" title="Natur Alu" style="background:#CFD3D8;" onclick="setFrame('silver','Natur Alu')"></button>
+            <button class="cdot" data-val="black" title="Sort Eloksert" style="background:#1C1E22;" onclick="setFrame('black','Sort Eloksert')"></button>
+          </div>
+        </div>
+        <div>
+          <div class="sec-lbl"><span>Grep &amp; Hetter</span><span class="val" id="lblAccent">Messing</span></div>
+          <div class="dots" id="swAccent">
+            <button class="cdot active" data-val="brass" title="Børstet Messing" style="background:#CCA452;" onclick="setAccent('brass','Messing')"></button>
+            <button class="cdot" data-val="black" title="Matt Sort" style="background:#18191C;" onclick="setAccent('black','Matt Sort')"></button>
+            <button class="cdot" data-val="silver" title="Sølv Alu" style="background:#CFD3D8;" onclick="setAccent('silver','Sølv Alu')"></button>
+          </div>
+        </div>
+      </div>
+
+      <!-- PROFILSPOR -->
+      <div class="sec-lbl"><span>Profilspor</span><span class="val" id="lblSlot">Fylt spor (Clean)</span></div>
+      <div class="seg-2">
+        <button class="seg-btn active" id="slotClean" onclick="setSlot('clean')">Fylt spor (Clean)</button>
+        <button class="seg-btn" id="slotRaw" onclick="setSlot('raw')">Åpent T-spor (Raw)</button>
+      </div>
+
+      <!-- LEVERING -->
+      <div class="sec-lbl"><span>Leveringsmåte</span></div>
+      <div class="seg-2">
+        <button class="seg-btn active" id="delFlat" onclick="setDelivery('flat')">Flatpakket (+179 kr)</button>
+        <button class="seg-btn" id="delAsm" onclick="setDelivery('asm')">Ferdig montert Oslo (0 kr)</button>
+      </div>
+
+      <button class="cta-add" onclick="addToCart()">
+        <span id="ctaText">Legg i handlekurv</span>
+        <span class="mono" id="ctaPrice">3 990 kr</span>
+      </button>
+
+      <div class="trust-row">
+        <div><strong>15 min montering</strong>Kun én unbrakonøkkel</div>
+        <div><strong>Livstidsgaranti</strong>På alu-ramme &amp; kuber</div>
+        <div><strong>2–3 uker</strong>Produsert på bestilling</div>
+      </div>
+    </aside>
+  </section>
+
+  <!-- MILJØBILDER -->
+  <section id="miljo">
+    <div class="sec-head">
+      <div>
+        <div class="eyebrow">Tre signaturuttrykk</div>
+        <h2>Bygget for skandinaviske soverom</h2>
+      </div>
+      <p>Én og samme arkitektoniske 20×20-ramme — helt ulik karakter avhengig av farge på Alubond-panelene og rammen.</p>
+    </div>
+
+    <div class="life-grid">
+      <div class="life-card">
+        <img src="proto1_img/p1_split_ruby_clean.jpg?v=15" alt="P1-SPLIT USM Ruby Red" loading="lazy" />
+        <div class="life-body">
+          <div><strong>USM Ruby Red</strong><span>Natur Alu · Børstet Messing</span></div>
+          <button class="try-btn" onclick="pickCombo('silver','ruby','brass')">Velg →</button>
+        </div>
+      </div>
+      <div class="life-card">
+        <img src="proto1_img/p1_split_black_oak.jpg?v=15" alt="P1-SPLIT Sort og Røykt Eik" loading="lazy" />
+        <div class="life-body">
+          <div><strong>Sort &amp; Røykt Eik</strong><span>Sort Eloksert · Børstet Messing</span></div>
+          <button class="try-btn" onclick="pickCombo('black','oak','brass')">Velg →</button>
+        </div>
+      </div>
+      <div class="life-card">
+        <img src="proto1_img/p1_split_sand_clean.jpg?v=15" alt="P1-SPLIT Varm Sand" loading="lazy" />
+        <div class="life-body">
+          <div><strong>Varm Sand</strong><span>Natur Alu · Børstet Messing</span></div>
+          <button class="try-btn" onclick="pickCombo('silver','sand','brass')">Velg →</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- DETALJER & INGENIØRKUNST -->
+  <section id="detaljer">
+    <div class="sec-head">
+      <div>
+        <div class="eyebrow">v10 FINAL · Ingeniørkunst</div>
+        <h2>Hver detalj er 100 % mekanisk</h2>
+      </div>
+      <p>Ingen lim, ingen tape, ingen sponplater som smuldrer opp. Alt holdes sammen med presisjonsmaskinerte aluminiumskuber og rustfrie skruer.</p>
+    </div>
+
+    <div class="det-grid">
+      <div class="det-card">
+        <img src="proto1_img/v10_pivot_hinge_macro.jpg?v=15" alt="Topp/bunn pivot-klemhengsel" loading="lazy" />
+        <div class="det-txt">
+          <div class="k">0 tape · 0 hull i døren</div>
+          <h3>Mekanisk pivot-klemhengsel</h3>
+          <p>Døren klemmes mekanisk fast oppe og nede med innvendige settskruer og svinger 100° lydløst på Ø5 mm ståltapper rett i aluminiumssporet.</p>
+        </div>
+      </div>
+      <div class="det-card">
+        <img src="proto1_img/v4_real_motedis_cube_macro.jpg?v=15" alt="20-3D hjørnekube med messing snap-cap" loading="lazy" />
+        <div class="det-txt">
+          <div class="k">12× identiske knutepunkter</div>
+          <h3>3D-hjørnekube &amp; Messinghetter</h3>
+          <p>Hvert av de 12 hjørnene kobles med kraftige M6-skruer inni 20×20-kuben, og lukkes med 28 presise snap-caps i børstet messing.</p>
+        </div>
+      </div>
+      <div class="det-card">
+        <img src="proto1_img/v4_foot_and_bracket_macro.jpg?v=15" alt="Justerbar fot i bunnkube" loading="lazy" />
+        <div class="det-txt">
+          <div class="k">Stødig på alle gulv</div>
+          <h3>Nivelleringsføtter rett i stolpen</h3>
+          <p>Fire M6-justerbare føtter med Ø18 mm filtknotter skrus rett gjennom bunnkubene inn i hjørnestolpene — beskytter parkett og retter opp skjeve gulv.</p>
+        </div>
+      </div>
+      <div class="det-card">
+        <img src="proto1_img/v4_split_exploded_real_cad.jpg?v=15" alt="Eksplodert CAD-visning" loading="lazy" />
+        <div class="det-txt">
+          <div class="k">Bygget for å bygges om</div>
+          <h3>Trinnløs hylle &amp; utskiftbare paneler</h3>
+          <p>Innvendig 3 mm Alubond-hylle kan flyttes trinnløst i T-sporet uten ett eneste hull. Lei av fargen om fem år? Bytt kun panelene.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SPESIFIKASJONER + USM SAMMENLIGNING -->
+  <section id="spesifikasjoner">
+    <div class="spec-grid">
+      <div class="spec-box">
+        <h3>Tekniske spesifikasjoner</h3>
+        <div class="spec-row"><span>Utvendige mål (B × D × H)</span><strong class="mono">390 × 390 × 538 mm</strong></div>
+        <div class="spec-row"><span>Åpen topphylle (innv. høyde)</span><strong class="mono">130 mm</strong></div>
+        <div class="spec-row"><span>Skaprom m/ justerbar hylle</span><strong class="mono">320 mm</strong></div>
+        <div class="spec-row"><span>Rammeverk</span><strong>20×20 mm anodisert aluminium</strong></div>
+        <div class="spec-row"><span>Paneler &amp; dør</span><strong>3 mm Alubond / Dibond kompositt</strong></div>
+        <div class="spec-row"><span>Hengsler &amp; lås</span><strong>Topp/bunn pivot-klemmer + magnetlås</strong></div>
+        <div class="spec-row"><span>Vekt / Flatpakket mål</span><strong class="mono">~7,8 kg · 42 × 42 × 12 cm</strong></div>
+      </div>
+
+      <div class="spec-box">
+        <h3>KUBE20 vs. USM Haller</h3>
+        <table class="cmp-tbl">
+          <thead>
+            <tr><th>Egenskap</th><th>KUBE20 P1-SPLIT</th><th>USM Haller</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>Pris (1 stk)</td><td class="win mono">3 990 kr *</td><td class="mono">~11 500 kr</td></tr>
+            <tr><td>Pris (Par · 2 stk)</td><td class="win mono">7 490 kr *</td><td class="mono">~23 000 kr</td></tr>
+            <tr><td>Profilsystem</td><td class="win">Firkantet 20×20 alu</td><td>Runde stålrør</td></tr>
+            <tr><td>Montering / Ombygging</td><td class="win">1 unbrakonøkkel</td><td>Spesialverktøy</td></tr>
+            <tr><td>Frakt i Norge</td><td class="win">Norgespakke (179 kr)</td><td>Møbeltransport</td></tr>
+          </tbody>
+        </table>
+        <p style="font-size:11.5px; color:var(--muted); margin-top:12px;">* Founding Batch-pris (ord. 4 990 kr / 8 990 kr for par). Alle priser inkl. 25 % MVA.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- FAQ -->
+  <section class="faq-wrap" id="faq">
+    <div class="sec-head" style="justify-content:center; text-align:center;">
+      <div>
+        <div class="eyebrow">Ofte stilte spørsmål</div>
+        <h2>Alt du lurer på før bestilling</h2>
+      </div>
+    </div>
+
+    <details class="faq-item" open>
+      <summary>Hvor lang tid tar det å montere P1-SPLIT?</summary>
+      <p>Ca. 15–20 minutter med kun én unbrakonøkkel (følger med i esken). Alle aluminiumsprofiler kommer ferdig kappet og gjenget, og alle 3 mm Alubond-paneler er CNC-skåret med hjørneklipp så de glir rett inn i sporene.</p>
+    </details>
+    <details class="faq-item">
+      <summary>Hvordan fungerer Founding Batch-forhåndsbestilling?</summary>
+      <p>De første 10 bordene produseres i første serie til redusert lanseringspris (3 990 kr/stk eller 7 490 kr for par). Når du sender bestillingen, reserverer vi plassen din og sender deg Vipps-krav eller faktura først når produksjonsdato er bekreftet. Leveringstid er 2–3 uker.</p>
+    </details>
+    <details class="faq-item">
+      <summary>Kan jeg få døren hengslet på høyre side i stedet for venstre?</summary>
+      <p>Ja! Siden P1-SPLIT er 100 % symmetrisk med topp/bunn pivot-klemhengsler og ingen hull i sidepanelene, kan du velge om døren skal åpne mot venstre eller høyre når du setter den inn — perfekt når du kjøper et par til hver sin side av sengen!</p>
+    </details>
+    <details class="faq-item">
+      <summary>Kan jeg bytte farge på panelene senere?</summary>
+      <p>Ja. Rammen varer i tiår, og hvis du pusser opp soverommet kan du enkelt bestille et nytt sett 3 mm Alubond-paneler i en annen farge og bytte dem selv på 10 minutter.</p>
+    </details>
+  </section>
+
+</main>
+
+<footer>
+  <div><strong>KUBE20</strong> · Modulær møbelarkitektur i 20×20 aluminium · Designet i Norge</div>
+  <div style="display:flex; gap:18px; flex-wrap:wrap;">
+    <a href="prototype1.html">3D-Studio &amp; CAD-filer</a>
+    <a href="prototyper.html">Produksjons-BOM</a>
+    <a href="cad_exports/KUBE20_P1_SPLIT_Verkstedtegning.pdf?v=10" target="_blank">Verkstedtegning (PDF)</a>
+  </div>
+</footer>
 
 <!-- CART DRAWER -->
 <div class="drawer-bg" id="drawerBg" onclick="toggleCart(false)"></div>
 <div class="drawer" id="drawer">
   <div class="drawer-head">
     <h3 style="font-size:16px;">Din handlekurv</h3>
-    <button onclick="toggleCart(false)" style="border:none;background:none;font-size:20px;cursor:pointer;">×</button>
+    <button onclick="toggleCart(false)" style="border:none;background:none;font-size:22px;cursor:pointer;color:var(--ink);">×</button>
   </div>
   <div class="drawer-items" id="cartItems"></div>
   <div class="drawer-foot">
     <div class="tot-row"><span>Totalt inkl. MVA</span><span class="mono" id="cartTotal">0 kr</span></div>
     <div class="sub-row"><span>Herav 25 % MVA</span><span class="mono" id="cartVat">0 kr</span></div>
-    <button class="add-btn" style="padding:13px;" onclick="mockCheckout()">Send bestilling / Forespørsel (MVP)</button>
-    <div class="checkout-msg" id="checkoutMsg"></div>
+
+    <div id="checkoutForm" style="display:none;">
+      <input class="f-inp" id="custName" type="text" placeholder="Fullt navn" />
+      <input class="f-inp" id="custEmail" type="email" placeholder="E-postadresse" />
+      <input class="f-inp" id="custAddr" type="text" placeholder="Leveringsadresse / Postnr. &amp; sted" />
+      <button class="cta-add" style="margin-top:6px; justify-content:center; padding:13px;" onclick="submitOrder()">Reserver Founding Batch-bestilling</button>
+    </div>
+    <button class="cta-add" id="goCheckoutBtn" style="margin-top:4px; justify-content:center; padding:13px;" onclick="openCheckoutForm()">Gå til bestilling →</button>
+    <div class="order-ok" id="orderOk"></div>
   </div>
 </div>
 
-<script>
-const PRODUCTS = [
-  {
-    id: "p_media_hero", cat: "living", badge: "BESTSELGER · 20×20",
-    name: "Hero Vinyl & Mediabenk 1480",
-    desc: "3-seksjons lav mediabenk med eikedør, LP-skillevegg, messingkuber og perforert forsterkerplate.",
-    price: 10990, usm: 26500, img: "AluMobel_foto_stue.jpg", slot: "Fylt spor (Clean)"
-  },
-  {
-    id: "p_media_xl_raw", cat: "living", badge: "NYHET · ÅPENT T-SPOR",
-    name: "Media XL Lowboard 2220 (Raw)",
-    desc: "4-seksjons ekstra lang TV-/HiFi-benk med åpne T-spor i midten, sorte kuber, doble eikedører og perforert ventilasjon.",
-    price: 15990, usm: 38000, img: "AluMobel_foto_media_raw.jpg", slot: "Åpent T-spor (Raw)"
-  },
-  {
-    id: "p_nightstand", cat: "living", badge: "20×20",
-    name: "Nattbord Clean 390",
-    desc: "Kompakt nattbord i silkematt sølv aluminium med skiferblå klaffedør og åpen topphylle.",
-    price: 7490, usm: 10500, img: "AluMobel_foto_soverom.jpg", slot: "Fylt spor (Clean)"
-  },
-  {
-    id: "p_lounge_coffee", cat: "living", badge: "20×20",
-    name: "Galleri Kaffebord Glass & Eik",
-    desc: "1050×680 mm salongbord med herdet glassplate, varm eikehylle under og børstede messingkuber.",
-    price: 7490, usm: 14500, img: "AluMobel_foto_lounge.jpg", slot: "Fylt spor (Clean)"
-  },
-  {
-    id: "p_kids_storage", cat: "kids", badge: "KID'S ROOM · 20×20",
-    name: "Kids Modulhylle & Lekekasse",
-    desc: "Robust, modulær barneromshylle i oker-gul, korall, himmelblå og mint. Vokser med barnet til ungdomsrom.",
-    price: 13990, usm: 28000, img: "AluMobel_foto_barnerom.jpg", slot: "Fylt spor (Clean)"
-  },
-  {
-    id: "p_office_wall", cat: "office", badge: "HOME OFFICE · 20×20",
-    name: "Wall Desk — Hylle & Skrivebord",
-    desc: "Kombinert 4-etasjers vegghylle med integrert eike-skriveplate. Velg mellom fylt spor (sølv) eller åpent T-spor (sort).",
-    price: 19990, usm: 44000, img: "AluMobel_foto_homeoffice_clean.jpg", slot: "Fylt spor (Clean)"
-  },
-  {
-    id: "p_office_desk", cat: "office", badge: "30×30 + 10×10",
-    name: "Studio Arbeidsstasjon 1500",
-    desc: "30×30 mm skrivebord med salviegrønn linoleumsplate, kabelkanal og bordmontert akustikkskjerm i PET-filt.",
-    price: 7990, usm: 22500, img: "AluMobel_foto_kontor.jpg", slot: "Fylt spor (Clean)"
-  },
-  {
-    id: "p_plant_divider", cat: "office", badge: "WORLD OF PLANTS · 20×20",
-    name: "Planteromdeler Sort & Messing",
-    desc: "Dobbeltsidig 1480 mm romdeler i sort-eloksert aluminium med messingkuber og 4 integrerte plantepotter.",
-    price: 21990, usm: 48000, img: "AluMobel_foto_showroom.jpg", slot: "Fylt spor (Clean)"
-  },
-  {
-    id: "p_reception", cat: "office", badge: "PROSJEKT · 20×20",
-    name: "Modulær Resepsjonsdisk 2180",
-    desc: "3-seksjons resepsjonsskranke med innvendig arbeidsflate, eik/skiferblå front og to integrerte plantepotter.",
-    price: 22490, usm: 68000, img: "AluMobel_foto_resepsjon.jpg", slot: "Fylt spor (Clean)"
-  },
-  {
-    id: "p_kids_desk", cat: "kids", badge: "KID'S ROOM · ÅPENT T-SPOR",
-    name: "Kids Kreativt Skrivebord & Hylle",
-    desc: "Kompakt studiehjørne i 20×20 med åpne T-spor for klipsbare pennekopper og arbeidslampe i oker, himmelblå og mint.",
-    price: 11490, usm: 24500, img: "AluMobel_foto_kids_desk.jpg", slot: "Åpent T-spor (Raw)"
-  },
-  {
-    id: "p_k05_phone", cat: "kube05", badge: "NYHET · KUBE05 5×5",
-    name: "K05-PHONE MagSafe Mobilstativ",
-    desc: "85×95×128 mm bordstativ i massiv 5×5 mm børstet aluminium, 5×5×5 mm champagne-kuber, sort vektet stålbase og skråstilt eikeholder for MagSafe.",
-    price: 590, usm: 1490, img: "AluMobel_foto_k05_phone.jpg", slot: "Massiv 5×5 (Clean)"
-  },
-  {
-    id: "p_k05_frame", cat: "kube05", badge: "NYHET · KUBE05 5×5",
-    name: "K05-FRAME Svevende Dobbeltglass-ramme A5",
-    desc: "175×48×235 mm frittstående bilderamme i massiv 5×5 mm aluminium, champagne-kuber, eikesokkel og krystallklart dobbeltglass.",
-    price: 690, usm: 1690, img: "AluMobel_foto_k05_frame.jpg", slot: "Massiv 5×5 (Clean)"
-  },
-  {
-    id: "p_k05_candle", cat: "kube05", badge: "NYHET · KUBE05 5×5",
-    name: "K05-CANDLE Arkitektonisk Telyskube",
-    desc: "75×75×85 mm åpen kube i massiv 5×5 mm aluminium og champagne-kuber med vektet sort stålbase og solid børstet messing-telysholder.",
-    price: 390, usm: 990, img: "AluMobel_foto_k05_candle.jpg", slot: "Massiv 5×5 (Clean)"
-  },
-  {
-    id: "p_k10_lamp", cat: "desk10", badge: "NYHET · KUBE10 10×10",
-    name: "K10-LAMP Arkitektonisk Bordlampe",
-    desc: "180×180×240 mm bordlampe i 10×10 mm eloksert aluminium med champagne-kuber, frostet opalt glassrør (2700K) og riflet messing-dimmer.",
-    price: 2490, usm: 5800, img: "AluMobel_foto_k10_lamp.jpg", slot: "Åpent T-spor (Raw)"
-  },
-  {
-    id: "p_k10_coffee", cat: "desk10", badge: "NYHET · KUBE10 10×10",
-    name: "K10-COFFEE Kaffe- & Espressostasjon",
-    desc: "340×200×240 mm to-etasjes benkestativ i 10×10 mm profil med perforert sort dryppbrett, oljet eikehylle og plass til kopper, tamper og kaffe.",
-    price: 1890, usm: 4400, img: "AluMobel_foto_k10_coffee.jpg", slot: "Åpent T-spor (Raw)"
-  },
-  {
-    id: "p_k10_riser", cat: "desk10", badge: "NYHET · KUBE10 10×10",
-    name: "K10-RISER Skjerm- & MacBook-bro 540",
-    desc: "540×220×95 mm ultraslank 10×10-bro med oljet eiketopp, åpen tastaturlomme til venstre og perforert tech-hylle for SSD/notatbok til høyre.",
-    price: 1490, usm: 3400, img: "AluMobel_foto_k10_riser.jpg", slot: "Åpent T-spor (Raw)"
-  },
-  {
-    id: "p_k10_valet", cat: "desk10", badge: "NYHET · KUBE10 10×10",
-    name: "K10-VALET Klokke- & EDC-brett",
-    desc: "260×180×36 mm lavt brett i 10×10 mm aluminium med champagne-kuber, mørk ullfilt-bunn, eike-klokkeblokk og børstet messingskål.",
-    price: 790, usm: 1900, img: "AluMobel_foto_k10_valet.jpg", slot: "Åpent T-spor (Raw)"
-  },
-  {
-    id: "p_desk_monitor10", cat: "desk10", badge: "10×10 DESK SERIES",
-    name: "Monitorstativ 10×10 (Eik & Messing)",
-    desc: "Ultraslank 520×240 mm bordhylle i 10×10 mm profil med 10 mm messingkuber og eikeplate. Perfekt til laptop/tastatur under.",
-    price: 1390, usm: 3200, img: "AluMobel_foto_desk1010_makro.jpg", slot: "Åpent T-spor (Raw)"
-  },
-  {
-    id: "p_desk_org10", cat: "desk10", badge: "10×10 DESK SERIES",
-    name: "2-Etasjers Skrivebordsorganiserer 10×10",
-    desc: "Sort-eloksert 10×10 mm organiserer med messingkuber, frostet akryl og terrakotta/sand skuffebrett.",
-    price: 2790, usm: 2900, img: "AluMobel_foto_desk1010_makro.jpg", slot: "Åpent T-spor (Raw)"
-  },
-  {
-    id: "p_bar_trolley", cat: "living", badge: "NYHET · ÅPENT T-SPOR",
-    name: "Barvogn Sort & Messing (Sotet Glass)",
-    desc: "740 mm serveringstralle på tvillinghjul i sort-eloksert 20×20 med åpne T-spor, messingkuber, sotet glass og eikehylle.",
-    price: 9490, usm: 19500, img: "AluMobel_foto_barvogn.jpg", slot: "Åpent T-spor (Raw)"
-  },
-  {
-    id: "p_hallway_bench", cat: "living", badge: "NYHET · ENTRÉ",
-    name: "Entrébenk & Skoskap m/ Ullpute 1480",
-    desc: "Lav entrébenk med skreddersydd bouclé ullpute, to skiferblå skoklaffer og åpen hylle til sko og vesker.",
-    price: 12990, usm: 27500, img: "AluMobel_foto_entrebenk.jpg", slot: "Fylt spor (Clean)"
-  },
-  {
-    id: "p_wardrobe", cat: "living", badge: "SIGNATUR · GARDEROBE",
-    name: "Åpen Garderobe & Walk-in 1480",
-    desc: "1900 mm høy 20×20 garderobemodul med integrert messing-klesstang, eikeskuffer, skohylle og åpne genserhyller.",
-    price: 22990, usm: 49000, img: "AluMobel_foto_garderobe.jpg", slot: "Fylt spor (Clean)"
-  },
-  {
-    id: "p_kitchen_island", cat: "living", badge: "SIGNATUR · 30×30 KJØKKEN",
-    name: "Arkitektonisk Kjøkkenøy 1800 (Kalkstein)",
-    desc: "Kraftig sort-eloksert 30×30-ramme med messingkuber, slipt kalksteinplate med overheng for barstoler og eikeskuffer.",
-    price: 26990, usm: 65000, img: "AluMobel_foto_kjokkenoy.jpg", slot: "Fylt spor (Clean)"
-  },
-  {
-    id: "p_hifi_rack", cat: "living", badge: "AUDIOFIL · ÅPENT T-SPOR",
-    name: "Audiofil HiFi- & Vinyltårn 740 (Raw)",
-    desc: "Vibrasjonsdempet 20×20 HiFi-rack med åpne T-spor, sorte CNC-kuber, eikehyller, perforert kjøling og dobbel LP-hylle.",
-    price: 11990, usm: 27000, img: "AluMobel_foto_hifi_rack.jpg", slot: "Åpent T-spor (Raw)"
-  }
-];
+<div class="toast" id="toast">Lagt i handlekurven!</div>
 
-const fmt = n => n.toString().replace(/\B(?=(\d{3})+(?!\d))/g, ' ');
-let activeCat = 'all';
-const selectedSlot = {};
+<script type="module">
+import * as THREE from 'three';
+import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
+import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
+import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
 
-function renderProducts() {
-  const grid = document.getElementById('prodGrid');
-  grid.innerHTML = '';
-  PRODUCTS.filter(p => activeCat === 'all' || p.cat === activeCat).forEach(p => {
-    const slot = selectedSlot[p.id] || p.slot;
-    const sav = Math.round((1 - p.price / p.usm) * 100);
-    const card = document.createElement('div');
-    card.className = 'card';
-    card.innerHTML = `
-      <div class="card-img">
-        <img src="${p.img}" alt="${p.name}" onerror="this.src='AluMobel_foto_stue.jpg'" />
-        <span class="badge mono">${p.badge}</span>
-      </div>
-      <div class="card-body">
-        <div>
-          <h3>${p.name}</h3>
-          <div class="desc">${p.desc}</div>
-          <div class="opts">
-            <button class="opt-pill ${slot==='Fylt spor (Clean)'?'active':''}" onclick="pickSlot('${p.id}','Fylt spor (Clean)')">Fylt spor (Clean)</button>
-            <button class="opt-pill ${slot==='Åpent T-spor (Raw)'?'active':''}" onclick="pickSlot('${p.id}','Åpent T-spor (Raw)')">Åpent T-spor (Raw)</button>
-          </div>
-        </div>
-        <div>
-          <div class="price-row">
-            <span class="price mono">${fmt(p.price)} kr</span>
-            <span class="usm">USM ~${fmt(p.usm)} kr (-${sav}%)</span>
-          </div>
-          <button class="add-btn" onclick="addToCart('${p.id}')">Legg i handlekurv</button>
-        </div>
-      </div>`;
-    grid.appendChild(card);
+// === 3D VIEWER SETUP (Exact P1-SPLIT v10 FINAL GLB) ===
+const stage = document.getElementById('stage3d');
+const statusEl = document.getElementById('stageStatus');
+
+const renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true });
+renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+renderer.setSize(stage.clientWidth, stage.clientHeight);
+renderer.toneMapping = THREE.ACESFilmicToneMapping;
+renderer.toneMappingExposure = 1.14;
+stage.appendChild(renderer.domElement);
+
+const scene = new THREE.Scene();
+const pmrem = new THREE.PMREMGenerator(renderer);
+scene.environment = pmrem.fromScene(new RoomEnvironment(), 0.04).texture;
+
+const camera = new THREE.PerspectiveCamera(35, stage.clientWidth / stage.clientHeight, 0.02, 20);
+camera.position.set(0.76, 0.54, 0.92);
+
+const controls = new OrbitControls(camera, renderer.domElement);
+controls.enableDamping = true;
+controls.dampingFactor = 0.08;
+controls.minDistance = 0.30;
+controls.maxDistance = 2.4;
+controls.zoomSpeed = 0.65;
+controls.target.set(0, 0.27, 0);
+
+const dir = new THREE.DirectionalLight(0xffffff, 1.45);
+dir.position.set(1.6, 2.4, 1.5);
+scene.add(dir);
+scene.add(new THREE.AmbientLight(0xffffff, 0.45));
+
+const floor = new THREE.Mesh(
+  new THREE.CircleGeometry(0.75, 48),
+  new THREE.MeshStandardMaterial({ color: 0xe6e3da, roughness: 0.92, metalness: 0.0 })
+);
+floor.rotation.x = -Math.PI / 2;
+floor.position.y = -0.001;
+scene.add(floor);
+
+const loader = new GLTFLoader();
+const cache = {};
+let activeRoot = null;
+
+// === STATE ===
+let curMode = 'asm';
+let curFrame = 'silver', curFrameName = 'Natur Alu';
+let curPanel = 'ruby', curPanelName = 'Ruby Red';
+let curAccent = 'brass', curAccentName = 'Børstet Messing';
+let curSlot = 'clean';
+let curPack = 1; // 1 = single (3990), 2 = pair (7490)
+let curDelivery = 'flat'; // flat (+179) | asm (0)
+let doorOpen = false;
+let doorTargetRot = 0;
+let cart = [];
+
+const PANEL_STYLES = {
+  ruby:   { hex: 0xB82328, rough: 0.26, metal: 0.06, name: 'Ruby Red' },
+  cobalt: { hex: 0x1B4B8A, rough: 0.26, metal: 0.06, name: 'Cobalt Blue' },
+  ochre:  { hex: 0xD89A24, rough: 0.28, metal: 0.05, name: 'Bauhaus Oker' },
+  forest: { hex: 0x1E4D3B, rough: 0.28, metal: 0.05, name: 'Skoggrønn' },
+  terra:  { hex: 0xC25232, rough: 0.32, metal: 0.04, name: 'Terracotta' },
+  white:  { hex: 0xF4F2EC, rough: 0.28, metal: 0.04, name: 'Ren Hvit' },
+  sand:   { hex: 0xDDD4C5, rough: 0.34, metal: 0.04, name: 'Varm Sand' },
+  anth:   { hex: 0x26292E, rough: 0.30, metal: 0.08, name: 'Grafitt' },
+  alu:    { hex: 0xC4C8CD, rough: 0.24, metal: 0.88, name: 'Børstet Alu' },
+  oak:    { hex: 0x9A714B, rough: 0.56, metal: 0.02, name: 'Røykt Eik' },
+};
+const ACCENT_STYLES = {
+  brass:  { hex: 0xCCA452, rough: 0.22, metal: 0.94, name: 'Børstet Messing' },
+  black:  { hex: 0x18191C, rough: 0.32, metal: 0.68, name: 'Matt Sort' },
+  silver: { hex: 0xCFD3D8, rough: 0.22, metal: 0.92, name: 'Sølv Alu' },
+};
+
+function applyMaterials(root) {
+  if (!root) return;
+  const p = PANEL_STYLES[curPanel];
+  const a = ACCENT_STYLES[curAccent];
+  const frameHex = curFrame === 'silver' ? 0xC6C9CE : 0x1E2023;
+  const cubeHex  = curFrame === 'silver' ? 0xB4B7BC : 0x181A1D;
+  const frameRough = curFrame === 'silver' ? 0.28 : 0.36;
+
+  root.traverse(obj => {
+    if (!obj.isMesh) return;
+    if (obj.name.startsWith('CoverStrip_')) obj.visible = (curSlot === 'clean');
+    const mn = (obj.material && obj.material.name) || '';
+    if (mn.includes('Panel_Alubond')) {
+      obj.material.color.setHex(p.hex);
+      obj.material.roughness = p.rough;
+      obj.material.metalness = p.metal;
+    } else if (mn.includes('Frame_Alu') || mn.includes('Frame_Strip')) {
+      obj.material.color.setHex(frameHex);
+      obj.material.roughness = frameRough;
+      obj.material.metalness = curFrame === 'silver' ? 0.88 : 0.72;
+    } else if (mn.includes('Frame_Cube')) {
+      obj.material.color.setHex(cubeHex);
+      obj.material.roughness = frameRough + 0.04;
+      obj.material.metalness = curFrame === 'silver' ? 0.84 : 0.70;
+    } else if (mn.includes('Accent_Hardware')) {
+      obj.material.color.setHex(a.hex);
+      obj.material.roughness = a.rough;
+      obj.material.metalness = a.metal;
+    }
   });
 }
 
-window.pickSlot = (id, s) => { selectedSlot[id] = s; renderProducts(); };
+function loadActive() {
+  const key = `p1_split_${curMode}`;
+  statusEl.textContent = 'Laster 3D...';
+  if (activeRoot) activeRoot.visible = false;
 
-function getCart() { return JSON.parse(localStorage.getItem('alumobel_cart') || '[]'); }
-function saveCart(c) { localStorage.setItem('alumobel_cart', JSON.stringify(c)); renderCart(); }
+  const finish = (root) => {
+    activeRoot = root;
+    activeRoot.visible = true;
+    applyMaterials(activeRoot);
+    controls.target.set(0, 0.27, 0);
+    const d = curMode === 'exp' ? 1.18 : 0.92;
+    camera.position.set(d * 0.82, 0.27 + d * 0.34, d);
+    statusEl.textContent = `3D · P1-SPLIT (${curPanelName} · ${curFrameName})`;
+  };
 
-window.addToCart = id => {
-  const p = PRODUCTS.find(x => x.id === id);
-  const slot = selectedSlot[id] || p.slot;
-  const cart = getCart();
-  const key = id + '_' + slot;
-  const ex = cart.find(x => x.id === key);
-  if (ex) ex.qty++;
-  else cart.push({ id: key, name: p.name, meta: slot, price: p.price, qty: 1, img: p.img });
-  saveCart(cart);
-  toggleCart(true);
-};
-
-window.chgQty = (idx, d) => {
-  const cart = getCart();
-  cart[idx].qty += d;
-  if (cart[idx].qty <= 0) cart.splice(idx, 1);
-  saveCart(cart);
-};
-
-function renderCart() {
-  const cart = getCart();
-  const qty = cart.reduce((a, b) => a + b.qty, 0);
-  document.getElementById('openCartBtn').textContent = `Handlekurv (${qty})`;
-  const wrap = document.getElementById('cartItems');
-  if (!cart.length) {
-    wrap.innerHTML = '<p style="color:var(--muted);font-size:13px;padding:24px 0;">Handlekurven er tom. Velg et produkt eller bygg ditt eget i 3D-konfiguratoren.</p>';
-  } else {
-    wrap.innerHTML = cart.map((item, idx) => `
-      <div class="c-item">
-        <img src="${item.img}" onerror="this.src='AluMobel_foto_stue.jpg'" />
-        <div class="info">
-          <div class="nm">${item.name}</div>
-          <div class="mt">${item.meta}</div>
-          <div class="qty-ctrl">
-            <button onclick="chgQty(${idx},-1)">−</button>
-            <span class="mono" style="font-size:12px;">${item.qty}</span>
-            <button onclick="chgQty(${idx},1)">+</button>
-            <span class="mono" style="margin-left:auto;font-size:12.5px;font-weight:700;">${fmt(item.price * item.qty)} kr</span>
-          </div>
-        </div>
-      </div>`).join('');
-  }
-  const total = cart.reduce((a, b) => a + b.price * b.qty, 0);
-  document.getElementById('cartTotal').textContent = fmt(total) + ' kr';
-  document.getElementById('cartVat').textContent = fmt(Math.round(total * 0.2)) + ' kr';
+  if (cache[key]) { finish(cache[key]); return; }
+  loader.load(`exports/glb/${key}.glb?v=15`, gltf => {
+    const root = gltf.scene;
+    root.userData.doorPivot = null;
+    root.traverse(o => {
+      if (o.name.startsWith('Door_Pivot')) root.userData.doorPivot = o;
+    });
+    cache[key] = root;
+    scene.add(root);
+    finish(root);
+  });
 }
 
-window.toggleCart = open => {
+function fmtKr(n) { return n.toString().replace(/\B(?=(\d{3})+(?!\d))/g, ' ') + ' kr'; }
+
+function updatePriceUI() {
+  const base = curPack === 1 ? 3990 : 7490;
+  const old  = curPack === 1 ? 4990 : 9980;
+  const save = old - base;
+  const ship = curDelivery === 'flat' ? 179 : 0;
+  document.getElementById('priceNow').textContent = fmtKr(base);
+  document.getElementById('priceOld').textContent = fmtKr(old);
+  document.getElementById('priceSave').textContent = `Spar ${fmtKr(save)}`;
+  document.getElementById('ctaText').textContent = curPack === 1 ? 'Legg 1 stk i handlekurv' : 'Legg Par (2 stk) i handlekurv';
+  document.getElementById('ctaPrice').textContent = fmtKr(base + ship);
+}
+
+// === UI ACTIONS ===
+window.showStage = (mode, btn) => {
+  document.querySelectorAll('.thumb').forEach(t => t.classList.remove('active'));
+  if (btn) btn.classList.add('active');
+  const ps = document.getElementById('photoStage');
+  const fb = document.getElementById('floatingBar');
+  if (mode === '3d') {
+    ps.classList.remove('active');
+    fb.style.display = 'flex';
+    statusEl.textContent = `3D · P1-SPLIT (${curPanelName} · ${curFrameName})`;
+  } else {
+    document.getElementById('photoStageImg').src = mode;
+    ps.classList.add('active');
+    fb.style.display = 'none';
+    statusEl.textContent = 'Miljøfoto · P1-SPLIT v10 FINAL';
+  }
+};
+
+window.setPack = (n) => {
+  curPack = n;
+  document.getElementById('pack1').classList.toggle('active', n === 1);
+  document.getElementById('pack2').classList.toggle('active', n === 2);
+  updatePriceUI();
+};
+
+window.setPanel = (val, label) => {
+  curPanel = val; curPanelName = label;
+  document.getElementById('lblPanel').textContent = label;
+  document.querySelectorAll('#swPanel .cdot').forEach(d => d.classList.toggle('active', d.dataset.val === val));
+  window.showStage('3d', document.getElementById('th3d'));
+  applyMaterials(activeRoot);
+};
+
+window.setFrame = (val, label) => {
+  curFrame = val; curFrameName = label;
+  document.getElementById('lblFrame').textContent = label;
+  document.querySelectorAll('#swFrame .cdot').forEach(d => d.classList.toggle('active', d.dataset.val === val));
+  window.showStage('3d', document.getElementById('th3d'));
+  applyMaterials(activeRoot);
+};
+
+window.setAccent = (val, label) => {
+  curAccent = val; curAccentName = ACCENT_STYLES[val].name;
+  document.getElementById('lblAccent').textContent = label;
+  document.querySelectorAll('#swAccent .cdot').forEach(d => d.classList.toggle('active', d.dataset.val === val));
+  window.showStage('3d', document.getElementById('th3d'));
+  applyMaterials(activeRoot);
+};
+
+window.setSlot = (val) => {
+  curSlot = val;
+  document.getElementById('slotClean').classList.toggle('active', val === 'clean');
+  document.getElementById('slotRaw').classList.toggle('active', val === 'raw');
+  document.getElementById('lblSlot').textContent = val === 'clean' ? 'Fylt spor (Clean)' : 'Åpent T-spor (Raw)';
+  document.getElementById('btnRaw').classList.toggle('on', val === 'raw');
+  applyMaterials(activeRoot);
+};
+
+window.setDelivery = (val) => {
+  curDelivery = val;
+  document.getElementById('delFlat').classList.toggle('active', val === 'flat');
+  document.getElementById('delAsm').classList.toggle('active', val === 'asm');
+  updatePriceUI();
+};
+
+window.applyPreset = (frame, panel, accent, slot) => {
+  window.setFrame(frame, frame === 'silver' ? 'Natur Alu' : 'Sort Eloksert');
+  window.setPanel(panel, PANEL_STYLES[panel].name);
+  window.setAccent(accent, accent === 'brass' ? 'Messing' : (accent === 'black' ? 'Matt Sort' : 'Sølv Alu'));
+  window.setSlot(slot);
+};
+
+window.pickCombo = (frame, panel, accent) => {
+  window.applyPreset(frame, panel, accent, 'clean');
+  document.getElementById('konfigurer').scrollIntoView({ behavior: 'smooth' });
+};
+
+window.toggleDoor = () => {
+  if (curMode === 'exp') { curMode = 'asm'; document.getElementById('btnExp').classList.remove('on'); loadActive(); }
+  doorOpen = !doorOpen;
+  doorTargetRot = doorOpen ? -Math.PI * 0.56 : 0;
+  document.getElementById('btnDoor').classList.toggle('on', doorOpen);
+  document.getElementById('btnDoor').textContent = doorOpen ? 'Lukk dør' : 'Åpne dør';
+};
+
+window.toggleExplode = () => {
+  curMode = curMode === 'asm' ? 'exp' : 'asm';
+  document.getElementById('btnExp').classList.toggle('on', curMode === 'exp');
+  loadActive();
+};
+
+window.toggleRaw = () => {
+  window.setSlot(curSlot === 'clean' ? 'raw' : 'clean');
+};
+
+// === CART & CHECKOUT ===
+function showToast(msg) {
+  const t = document.getElementById('toast');
+  t.textContent = msg;
+  t.classList.add('show');
+  setTimeout(() => t.classList.remove('show'), 2200);
+}
+
+window.toggleCart = (open) => {
   document.getElementById('drawer').classList.toggle('open', open);
   document.getElementById('drawerBg').classList.toggle('open', open);
 };
 
-window.mockCheckout = () => {
-  const cart = getCart();
-  if (!cart.length) return;
-  const orderNo = 'AM-' + Math.floor(100000 + Math.random() * 900000);
-  const msg = document.getElementById('checkoutMsg');
-  msg.style.display = 'block';
-  msg.innerHTML = `<strong>Ordrebekreftelse ${orderNo} (MVP-demo)</strong><br>Takk! Produksjons-BOM for ${cart.length} varelinje(r) er klar for kapping i 20×20/30×30 mm.`;
+window.addToCart = () => {
+  const basePrice = curPack === 1 ? 3990 : 7490;
+  const shipPrice = curDelivery === 'flat' ? 179 : 0;
+  const key = `${curPack}-${curPanel}-${curFrame}-${curAccent}-${curSlot}-${curDelivery}`;
+  const existing = cart.find(i => i.key === key);
+  if (existing) {
+    existing.qty += 1;
+  } else {
+    cart.push({
+      key,
+      title: curPack === 1 ? 'KUBE20 P1-SPLIT (1 stk)' : 'KUBE20 P1-SPLIT — Par (2 stk)',
+      panel: curPanelName,
+      frame: curFrameName,
+      accent: curAccentName,
+      slot: curSlot === 'clean' ? 'Fylt spor (Clean)' : 'Åpent T-spor (Raw)',
+      delivery: curDelivery === 'flat' ? 'Flatpakket Norgespakke' : 'Ferdig montert (Oslo)',
+      unitPrice: basePrice + shipPrice,
+      qty: 1
+    });
+  }
+  renderCart();
+  window.toggleCart(true);
+  showToast('Lagt i handlekurven!');
 };
 
-document.querySelectorAll('#catChips .chip').forEach(b => {
-  b.onclick = () => {
-    document.querySelectorAll('#catChips .chip').forEach(x => x.classList.remove('active'));
-    b.classList.add('active');
-    activeCat = b.dataset.cat;
-    renderProducts();
-  };
+window.chgQty = (idx, delta) => {
+  cart[idx].qty += delta;
+  if (cart[idx].qty <= 0) cart.splice(idx, 1);
+  renderCart();
+};
+
+function renderCart() {
+  const box = document.getElementById('cartItems');
+  const count = cart.reduce((s, i) => s + i.qty, 0);
+  document.getElementById('openCartBtn').textContent = `Handlekurv (${count})`;
+  const total = cart.reduce((s, i) => s + i.unitPrice * i.qty, 0);
+  const vat = Math.round(total * 0.2);
+  document.getElementById('cartTotal').textContent = fmtKr(total);
+  document.getElementById('cartVat').textContent = fmtKr(vat);
+
+  if (!cart.length) {
+    box.innerHTML = '<p style="font-size:13px; color:var(--muted); text-align:center; padding:40px 10px;">Handlekurven er tom.<br>Konfigurer din P1-SPLIT og legg til!</p>';
+    document.getElementById('checkoutForm').style.display = 'none';
+    document.getElementById('goCheckoutBtn').style.display = 'flex';
+    return;
+  }
+
+  box.innerHTML = cart.map((it, idx) => `
+    <div class="c-item">
+      <div class="c-item-top">
+        <strong>${it.title}</strong>
+        <span class="mono" style="font-weight:700; font-size:13.5px;">${fmtKr(it.unitPrice * it.qty)}</span>
+      </div>
+      <div class="meta">
+        ${it.panel} · ${it.frame} · ${it.accent}<br>
+        ${it.slot} · ${it.delivery}
+      </div>
+      <div class="c-item-bot">
+        <div class="qty-grp">
+          <button class="qty-btn" onclick="chgQty(${idx}, -1)">−</button>
+          <span class="mono" style="font-size:12.5px;">${it.qty}</span>
+          <button class="qty-btn" onclick="chgQty(${idx}, 1)">+</button>
+        </div>
+        <button onclick="chgQty(${idx}, -99)" style="border:none;background:none;font-size:11.5px;color:var(--muted);cursor:pointer;text-decoration:underline;">Fjern</button>
+      </div>
+    </div>
+  `).join('');
+}
+
+window.openCheckoutForm = () => {
+  if (!cart.length) { showToast('Legg til P1-SPLIT først!'); return; }
+  document.getElementById('goCheckoutBtn').style.display = 'none';
+  document.getElementById('checkoutForm').style.display = 'block';
+  document.getElementById('orderOk').style.display = 'none';
+};
+
+window.submitOrder = () => {
+  const name = document.getElementById('custName').value.trim();
+  const email = document.getElementById('custEmail').value.trim();
+  const addr = document.getElementById('custAddr').value.trim();
+  if (!name || !email) { showToast('Fyll inn navn og e-post'); return; }
+  const ref = 'KUBE20-FB-' + Math.floor(1000 + Math.random() * 9000);
+  const total = cart.reduce((s, i) => s + i.unitPrice * i.qty, 0);
+  const lines = cart.map(i => `- ${i.qty}× ${i.title} (${i.panel}, ${i.frame}, ${i.accent}, ${i.slot}, ${i.delivery}): ${fmtKr(i.unitPrice * i.qty)}`).join('\n');
+  const summary = `Bestilling ${ref}\nKunde: ${name} (${email})\nAdresse: ${addr || 'Ikke oppgitt'}\n\n${lines}\n\nTotalt inkl. MVA: ${fmtKr(total)}`;
+  if (navigator.clipboard) navigator.clipboard.writeText(summary).catch(() => {});
+  const ok = document.getElementById('orderOk');
+  ok.style.display = 'block';
+  ok.innerHTML = `<strong>Takk, ${name}! Reservasjon ${ref} er opprettet.</strong><br>Ordresammendraget (${fmtKr(total)}) er kopiert til utklippstavlen. Vi tar kontakt på <strong>${email}</strong> med bekreftet produksjonsuke og Vipps/faktura.`;
+  showToast(`Reservasjon ${ref} opprettet!`);
+};
+
+// === RENDER LOOP ===
+window.addEventListener('resize', () => {
+  camera.aspect = stage.clientWidth / stage.clientHeight;
+  camera.updateProjectionMatrix();
+  renderer.setSize(stage.clientWidth, stage.clientHeight);
 });
 
-renderProducts();
-renderCart();
-if (new URLSearchParams(window.location.search).get('openCart') === '1') toggleCart(true);
-
-// Interactive Before/After Slot Slider
-const abSlider = document.getElementById('abSlider');
-const abTop = document.getElementById('abTop');
-const abLine = document.getElementById('abLine');
-const abKnob = document.getElementById('abKnob');
-let abDrag = false;
-function moveAB(clientX) {
-  const r = abSlider.getBoundingClientRect();
-  const pct = Math.max(4, Math.min(96, ((clientX - r.left) / r.width) * 100));
-  abTop.style.clipPath = `inset(0 ${100 - pct}% 0 0)`;
-  abLine.style.left = pct + '%';
-  abKnob.style.left = pct + '%';
+function animate() {
+  requestAnimationFrame(animate);
+  if (activeRoot && activeRoot.userData.doorPivot && curMode === 'asm') {
+    const dp = activeRoot.userData.doorPivot;
+    dp.rotation.y += (doorTargetRot - dp.rotation.y) * 0.14;
+  }
+  controls.update();
+  renderer.render(scene, camera);
 }
-abSlider.addEventListener('pointerdown', e => { abDrag = true; abSlider.setPointerCapture(e.pointerId); moveAB(e.clientX); });
-abSlider.addEventListener('pointermove', e => { if (abDrag) moveAB(e.clientX); });
-abSlider.addEventListener('pointerup', () => { abDrag = false; });
+
+renderCart();
+updatePriceUI();
+loadActive();
+animate();
 </script>
 </body>
 </html>
