@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="nb">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>KUBE20 P1-SPLIT — 360° Studio (3D Gaussian Splat)</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body { font-family: -apple-system, BlinkMacSystemFont, "Inter", sans-serif; background: #eae8e3; overflow: hidden; }
+    .hud {
+      position: fixed; top: 16px; left: 16px; right: 16px; z-index: 10;
+      display: flex; justify-content: space-between; align-items: center; gap: 12px; pointer-events: none;
+    }
+    .pill {
+      pointer-events: auto; background: rgba(255,255,255,0.92); backdrop-filter: blur(10px);
+      border: 1px solid rgba(0,0,0,0.08); border-radius: 10px; padding: 10px 14px;
+      font-size: 12.5px; color: #181c20; box-shadow: 0 6px 20px rgba(0,0,0,0.06);
+    }
+    .pill strong { display: block; font-size: 13.5px; margin-bottom: 2px; }
+    .pill span { color: #5a646e; }
+    .back {
+      pointer-events: auto; background: #181c20; color: #fff; text-decoration: none;
+      padding: 10px 16px; border-radius: 8px; font-size: 12.5px; font-weight: 600;
+    }
+    .back:hover { background: #2c3138; }
+  </style>
+  <script type="importmap">
+  {
+    "imports": {
+      "three": "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js",
+      "@mkkellogg/gaussian-splats-3d": "https://cdn.jsdelivr.net/npm/@mkkellogg/gaussian-splats-3d@0.4.7/build/gaussian-splats-3d.module.js"
+    }
+  }
+  </script>
+</head>
+<body>
+  <div class="hud">
+    <div class="pill">
+      <strong>KUBE20 P1-SPLIT · 360° Studio (3D Gaussian Splat)</strong>
+      <span id="status">Laster 3D Gaussian Splat (3,2 MB · 103k gaussians)…</span>
+    </div>
+    <a class="back" href="index.html">← Tilbake til konfigurator</a>
+  </div>
+  <script type="module">
+    import * as GaussianSplats3D from '@mkkellogg/gaussian-splats-3d';
+    const viewer = new GaussianSplats3D.Viewer({
+      cameraUp: [0, 1, 0],
+      initialCameraPosition: [0.82, 0.52, 0.82],
+      initialCameraLookAt: [0, 0.27, 0],
+      sharedMemoryForWorkers: false,
+      gpuAcceleratedSort: false,
+    });
+    viewer.addSplatScene('./exports/splat/p1_split_v10_2_prod.splat?v=18', {
+      splatAlphaRemovalThreshold: 5,
+      showLoadingUI: false,
+    }).then(() => {
+      document.getElementById('status').textContent = 'Klar! Dra for å rotere 360° · Scroll for zoom';
+      viewer.start();
+    }).catch(err => {
+      document.getElementById('status').textContent = 'Kunne ikke laste 3DGS: ' + err.message;
+    });
+  </script>
+</body>
+</html>
