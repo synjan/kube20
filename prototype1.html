@@ -386,9 +386,9 @@
       <img src="proto1_img/v4_split_ruby_hero.jpg?v=11" alt="CAD v8 P1-SPLIT Ruby Hero" loading="lazy" />
       <div class="gcap">★ CAD v8 · P1-SPLIT Hero<span>Sidehengslet</span></div>
     </div>
-    <div class="gcard" data-cat="cad" onclick="openLb('proto1_img/v4_split_open_interior.jpg?v=11','CAD v8 (1600×1200) · Åpen sidehengslet dør (100°), justerbar midthylle &amp; 2× Motedis H-20x20-L hengsler')">
-      <img src="proto1_img/v4_split_open_interior.jpg?v=11" alt="CAD v8 Åpen innredning" loading="lazy" />
-      <div class="gcap">★ CAD v8 · Åpen dør (100°)<span>Ingen klaffestopper</span></div>
+    <div class="gcard" data-cat="cad" onclick="openLb('proto1_img/v4_split_open_interior.jpg?v=12','CAD v9 (1600×1200) · Åpen sidehengslet dør (100°) med 2-delt Motedis Internal Hinge 20')">
+      <img src="proto1_img/v4_split_open_interior.jpg?v=12" alt="CAD v9 Åpen innredning" loading="lazy" />
+      <div class="gcap">★ CAD v9 · Åpen dør (100°)<span>Internal Hinge 20</span></div>
     </div>
     <div class="gcard" data-cat="cad" onclick="openLb('proto1_img/v4_foot_and_bracket_macro.jpg?v=5','CAD v4 Macro (1920×1440) · Ekte Motedis D19 M6×40 fot, SW10 mutter &amp; S6BBR20 hjørnebrakett')">
       <img src="proto1_img/v4_foot_and_bracket_macro.jpg?v=5" alt="CAD v4 Fot og brakett macro" loading="lazy" />
@@ -615,7 +615,7 @@ function loadActive() {
   };
 
   if (cache[key]) { finish(cache[key]); return; }
-  loader.load(`exports/glb/${key}.glb?v=11`, gltf => {
+  loader.load(`exports/glb/${key}.glb?v=12`, gltf => {
     const root = gltf.scene;
     root.userData.doorPivot = null;
     root.userData.valetRoot = null;
