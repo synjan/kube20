@@ -18,12 +18,12 @@
 | **4 stk** | Profile 20×20 B-type slot 6 (nedre stolper) | **320 mm** + **Thread M6 begge ender** | https://www.motedis-no.com/en/Profile-20x20-B-type-slot-6 |
 | **4 stk** | Profile 20×20 B-type slot 6 (øvre stolper) | **130 mm** + **Thread M6 begge ender** | https://www.motedis-no.com/en/Profile-20x20-B-type-slot-6 |
 | **12 stk** | Profile 20×20 B-type slot 6 (horisontale skinner) | **350 mm** + **Thread M6 begge ender** | https://www.motedis-no.com/en/Profile-20x20-B-type-slot-6 |
-| **12 stk** | Cube connector 20 B-type slot 6 (**velg 3D**) | Én felles kubetype for alle 12 kryss (topp/midt/bunn) | https://www.motedis-no.com/en/Cube-connector-20-B-type-slot-6 |
+| **12 stk** | Cube connector 20 B-type slot 6 (**velg 3D**) | Én felles kubetype for alle 12 kryss (**+ 28× M6×16 DIN 7984** lavhode-skruer — sjekk om inkludert!) | https://www.motedis-no.com/en/Cube-connector-20-B-type-slot-6 |
 | **6 m** | Cover profile Aluminium B-type slot 6 | Anodisert alu dekklist for synlige ytterspor | https://www.motedis-no.com/en/Cover-profile-Aluminium-B-type-slot-6 |
 | **10 m** | Profile lip / rubber gasket B-type slot 6 | Gummipakning som holder 3 mm plater stramme & lydløse | https://www.motedis-no.com/en/ |
 | **4 stk** | Levelling foot D19 M6×40 | Skrus rett opp gjennom bunn-kubene inn i 320 mm stolpene | https://www.motedis-no.com/en/Levelling-foot-D19-M640 |
-| **2 stk** | Hinge 20 B-type slot 6 (`H-20x20-L` / Internal Hinge 20) | Monteres vertikalt på venstre stolpe | https://www.motedis-no.com/en/Internal-Hinge-20-as-set-removable |
-| **14 stk** | T-nut B-type slot 6 M4 (`S6BHASNM4`) | 4 til hengsler + 2 til magnetlås + 8 til trinnløs midthylle | https://www.motedis-no.com/en/T-nut-B-type-slot-6-M4 |
+| **2 stk** | Internal Hinge 20 (set, removable) | 2-delt skjult innvendig hengsel på venstre stolpe | https://www.motedis-no.com/en/Internal-Hinge-20-as-set-removable |
+| **14 + 14** | T-nut B-type slot 6 M4 (`S6BHASNM4`) + `M4×10` skruer | 4 til hengsler + 2 til magnetlås + 8 til trinnløs midthylle | https://www.motedis-no.com/en/T-nut-B-type-slot-6-M4 |
 
 ---
 
