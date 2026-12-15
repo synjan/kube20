@@ -7,7 +7,7 @@
   <title>KUBE20 P1-SPLIT — 360° Studio (3D Gaussian Splat)</title>
   <style>
     * { box-sizing: border-box; margin: 0; padding: 0; }
-    body { font-family: -apple-system, BlinkMacSystemFont, "Inter", sans-serif; background: #eae8e3; overflow: hidden; }
+    body { font-family: -apple-system, BlinkMacSystemFont, "Inter", sans-serif; background: #f2f0eb; overflow: hidden; }
     .hud {
       position: fixed; top: 16px; left: 16px; right: 16px; z-index: 10;
       display: flex; justify-content: space-between; align-items: center; gap: 12px; pointer-events: none;
@@ -37,8 +37,8 @@
 <body>
   <div class="hud">
     <div class="pill">
-      <strong>KUBE20 P1-SPLIT · 360° Studio (3D Gaussian Splat)</strong>
-      <span id="status">Laster 3D Gaussian Splat (3,2 MB · 103k gaussians)…</span>
+      <strong>KUBE20 P1-SPLIT v10.2 · 360° Studio (3D Gaussian Splat · 39,7 dB)</strong>
+      <span id="status">Laster skarp 3D Gaussian Splat (5,5 MB · 180k gaussians)…</span>
     </div>
     <a class="back" href="index.html">← Tilbake til konfigurator</a>
   </div>
@@ -51,7 +51,7 @@
       sharedMemoryForWorkers: false,
       gpuAcceleratedSort: false,
     });
-    viewer.addSplatScene('./exports/splat/p1_split_v10_2_prod.splat', {
+    viewer.addSplatScene('./exports/splat/p1_split_v10_2_sharp.splat', {
       format: GaussianSplats3D.SceneFormat.Splat,
       splatAlphaRemovalThreshold: 5,
       showLoadingUI: false,
