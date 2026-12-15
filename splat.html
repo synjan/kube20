@@ -3,6 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'><rect width='16' height='16' rx='3' fill='%23b08a4c'/></svg>" />
   <title>KUBE20 P1-SPLIT — 360° Studio (3D Gaussian Splat)</title>
   <style>
     * { box-sizing: border-box; margin: 0; padding: 0; }
@@ -50,7 +51,8 @@
       sharedMemoryForWorkers: false,
       gpuAcceleratedSort: false,
     });
-    viewer.addSplatScene('./exports/splat/p1_split_v10_2_prod.splat?v=18', {
+    viewer.addSplatScene('./exports/splat/p1_split_v10_2_prod.splat', {
+      format: GaussianSplats3D.SceneFormat.Splat,
       splatAlphaRemovalThreshold: 5,
       showLoadingUI: false,
     }).then(() => {
